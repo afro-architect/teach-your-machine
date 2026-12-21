@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach a Computer! – Learn How Machines Learn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Teach a Computer!</h1>
+  <p>Learn how computers learn, one small step at a time.</p>
+</header>
+
+<nav role="tablist" aria-label="Lessons">
+  <button role="tab" id="t-home" aria-controls="p-home" aria-selected="true">🏠 Home</button>
+  <button role="tab" id="t-build" aria-controls="p-build" aria-selected="false" tabindex="-1">1 · Build a Model</button>
+  <button role="tab" id="t-server" aria-controls="p-server" aria-selected="false" tabindex="-1">2 · Local Server</button>
+  <button role="tab" id="t-train" aria-controls="p-train" aria-selected="false" tabindex="-1">3 · Train a Model</button>
+  <button role="tab" id="t-bias" aria-controls="p-bias" aria-selected="false" tabindex="-1">4 · Fair Data</button>
+</nav>
+
+<main>
+<!-- HOME -->
+<section role="tabpanel" id="p-home" aria-labelledby="t-home">
+  <div class="card">
+    <h2>Hi! What is this site?</h2>
+    <p class="big">This site shows you how to teach a computer. It is a lot like growing a garden!</p>
+    <p>A computer can learn from <b>examples</b>. You learn from examples too! When you see lots of roses, you learn what a rose looks like.</p>
+    <p>A <span class="word">model</span> is what the computer learns. It is like a plant that grows from the seeds you give it. The seeds are the examples.</p>
+  </div>
+  <div class="card">
+    <h2>Pick a lesson</h2>
+    <div class="grid">
+      <button class="tile" data-go="t-build"><div class="ico">🌱</div><h3>1. Build a Model</h3><p>Plant some dots. Watch it grow!</p></button>
+      <button class="tile" data-go="t-server"><div class="ico">🛖</div><h3>2. Local Server</h3><p>Open your own toolshed, where the seeds are kept.</p></button>
+      <button class="tile" data-go="t-train"><div class="ico">🌸</div><h3>3. Train a Model</h3><p>Teach the computer to know flowers.</p></button>
+      <button class="tile" data-go="t-bias"><div class="ico">🌈</div><h3>4. Fair Data</h3><p>What if the computer only sees some examples?</p></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>What you need</h2>
+    <ul>
+      <li>A computer or tablet</li>
+      <li>A grown-up helper for lessons 2 and 3</li>
+      <li>Your brain and lots of questions!</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Your flowers 🌼</h2>
+    <p>You grow a flower for each step and each right answer.</p>
+    <div class="bar" role="progressbar" aria-label="All lessons" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="barAll"></div></div>
+    <p id="starTxt">0 flowers so far.</p>
+    <button class="btn alt" id="reset">Start over</button>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section role="tabpanel" id="p-build" aria-labelledby="t-build" hidden>
+  <div class="card">
+    <h2>1. Build a Model</h2>
+    <p class="big">A model is like a plant. Examples are the seeds. The computer grows a guess rule from them.</p>
+    <div class="bar" role="progressbar" aria-label="Lesson 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="build"></div></div>
+  </div>
+  <div class="card">
+    <h3>The 5 steps</h3>
+    <div class="step"><input type="checkbox" id="b1" data-l="build"><label for="b1"><b>Ask a question.</b> What do you want the computer to guess? Like: "Is this flower a rose or a daisy?"</label></div>
+    <div class="step"><input type="checkbox" id="b2" data-l="build"><label for="b2"><b>Get examples.</b> These are called <span class="word">data</span>. Like a packet of seeds with names on them.</label></div>
+    <div class="step"><input type="checkbox" id="b3" data-l="build"><label for="b3"><b>Pick a way to learn.</b> Some ways draw a line. Some ways ask yes-or-no questions.</label></div>
+    <div class="step"><input type="checkbox" id="b4" data-l="build"><label for="b4"><b>Water it.</b> The computer looks at the examples again and again. This is called <span class="word">training</span>.</label></div>
+    <div class="step"><input type="checkbox" id="b5" data-l="build"><label for="b5"><b>Test it.</b> Show it a new flower it has never seen. Does it guess right?</label></div>
+  </div>
+  <div class="card">
+    <h3>Try it! Teach the line</h3>
+    <ol>
+      <li>Pick a color.</li>
+      <li>Tap the box to plant dot seeds.</li>
+      <li>Press <b>Learn!</b> and watch.</li>
+    </ol>
+    <div style="text-align:center">
+      <button class="btn red" id="cRed" aria-pressed="true">Red dots</button>
+      <button class="btn blue" id="cBlue" aria-pressed="false">Blue dots</button>
+    </div>
+    <canvas id="cv" width="520" height="520" aria-label="Tap to add dots. The computer draws a line to split red from blue."></canvas>
+    <div class="legend"><span><span class="dot" style="background:#f6c9c5"></span>computer thinks red</span><span><span class="dot" style="background:#c9d8f6"></span>computer thinks blue</span></div>
+    <div role="group" aria-label="How big are the steps?" style="text-align:center">
+      <p style="margin:8px 0 0">How big are the steps?</p>
+      <button class="btn alt" data-speed="1" aria-pressed="false">Small</button>
+      <button class="btn alt" data-speed="2" aria-pressed="true">Medium</button>
+      <button class="btn alt" data-speed="3" aria-pressed="false">Big</button>
+    </div>
+    <div style="text-align:center">
+      <button class="btn" id="learn">Learn!</button>
+      <button class="btn alt" id="sample">Add sample dots</button>
+      <button class="btn alt" id="clear">Clear</button>
+    </div>
+    <p id="score" aria-live="polite" style="text-align:center;font-weight:bold"></p>
+    <p class="helper">💡 Try this: put a red dot deep in the blue side. Can the line get every dot right? Sometimes it can't. That's okay. Models make mistakes too.</p>
+  </div>
+  <div class="card" id="quiz-build"></div>
+</section>
+
+<!-- SERVER -->
+<section role="tabpanel" id="p-server" aria-labelledby="t-server" hidden>
+  <div class="card">
+    <h2>2. Local Server</h2>
+    <p class="big">A <span class="word">server</span> is like a toolshed where the seeds are kept. You ask for a seed packet. The gardener finds it and hands it to you.</p>
+    <p>A web page asks the server for things. The server sends them back. Your seeds are your files. A <b>local</b> server is a toolshed inside <b>your own</b> computer. With <code>localhost</code>, you visit it from this computer.</p>
+    <div class="bar" role="progressbar" aria-label="Lesson 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="server"></div></div>
+  </div>
+  <div class="card">
+    <p class="helper">📱 <b>On a phone or iPad?</b> You can read the lesson and take the quiz. The code only runs on a laptop or desktop. Ask a grown-up to help you send it there.</p>
+    <p class="helper">👩‍🏫 Do these steps with a grown-up. You will type in a special window called the <span class="word">terminal</span>. On a Mac it is called Terminal. On Windows it is called PowerShell.</p>
+    <div class="step"><input type="checkbox" id="s1" data-l="server"><label for="s1"><b>Check for Python.</b> Python is a language the computer understands. Type this and press Enter:</label></div>
+    <pre><button class="copy">Copy</button><code>python3 --version</code></pre>
+    <p>You should see a number like 3.12. If not, ask your grown-up to get Python from python.org.</p>
+    <div class="step"><input type="checkbox" id="s2" data-l="server"><label for="s2"><b>Open the toolshed.</b> Go to the folder with this site. Then type:</label></div>
+    <pre><button class="copy">Copy</button><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+    <div class="step"><input type="checkbox" id="s3" data-l="server"><label for="s3"><b>Visit your toolshed.</b> Open a web browser. Type this in the top bar:</label></div>
+    <pre><button class="copy">Copy</button><code>http://localhost:8000</code></pre>
+    <p><b>localhost</b> means "this computer." <b>8000</b> is the shed door number.</p>
+    <div class="step"><input type="checkbox" id="s4" data-l="server"><label for="s4"><b>Close the toolshed.</b> Go back to the terminal. Hold <b>Ctrl</b> and press <b>C</b>. The toolshed is closed!</label></div>
+  </div>
+  <div class="card">
+    <h3>Uh oh! Something went wrong</h3>
+    <ul>
+      <li><b>"command not found"</b>: Try <code>python</code> instead of <code>python3</code>.</li>
+      <li><b>"address already in use"</b>: That door is busy. Try door 8001.</li>
+      <li><b>The page is blank</b>: Make sure you are in the right folder.</li>
+    </ul>
+  </div>
+  <div class="card" id="quiz-server"></div>
+</section>
+
+<!-- TRAIN -->
+<section role="tabpanel" id="p-train" aria-labelledby="t-train" hidden>
+  <div class="card">
+    <h2>3. Train a Model</h2>
+    <p class="big">Now we teach the computer to know 3 kinds of iris flowers.</p>
+    <p>We give it 150 flowers. Each one has its <b>petal size</b> and its <b>name</b>. The computer looks for a pattern.</p>
+    <div class="bar" role="progressbar" aria-label="Lesson 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="train"></div></div>
+  </div>
+  <div class="card">
+    <h3>Study and test</h3>
+    <p>We split the flowers into two garden beds:</p>
+    <ul>
+      <li><b>Study bed</b> (most flowers): the computer learns from these.</li>
+      <li><b>Test bed</b> (a few flowers): the computer has never seen these. We check its guesses.</li>
+    </ul>
+    <p>Why? If the computer sees the test flowers first, it can just remember their names. That is not real learning!</p>
+  </div>
+  <div class="card">
+    <p class="helper">📱 <b>On a phone or iPad?</b> Tap <b>Copy code</b> to save it. The code only runs on a laptop or desktop computer.</p>
+    <p class="helper">👩‍🏫 Do this with a grown-up. First, get the tools. Type in the terminal:</p>
+    <pre><button class="copy">Copy</button><code>pip install scikit-learn</code></pre>
+    <div class="step"><input type="checkbox" id="r1" data-l="train"><label for="r1"><b>Write the planting plan.</b> Make a file named <code>flowers.py</code>. Put this inside:</label></div>
+<pre><button class="copy">Copy</button><code># 1. Get the flowers
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+flowers = load_iris()
+
+# 2. Make a study bed and a test bed
+study_x, test_x, study_y, test_y = train_test_split(
+    flowers.data, flowers.target, test_size=0.2)
+
+# 3. Water it! (training)
+model = DecisionTreeClassifier()
+model.fit(study_x, study_y)
+
+# 4. Take the test
+score = model.score(test_x, test_y)
+print("Right answers:", round(score * 100), "out of 100")</code></pre>
+    <div class="step"><input type="checkbox" id="r2" data-l="train"><label for="r2"><b>Run it.</b> Type:</label></div>
+    <pre><button class="copy">Copy</button><code>python3 flowers.py</code></pre>
+    <div class="step"><input type="checkbox" id="r3" data-l="train"><label for="r3"><b>Read the score.</b> You might see 93 or 100 out of 100. Run it again. Does the number change? (It can, because the flower beds get mixed up each time!)</label></div>
+  </div>
+  <div class="card">
+    <h3>Too much, too little, just right</h3>
+    <p>Think about watering a plant!</p>
+    <ul>
+      <li><b>Too little water (too little learning):</b> The model only knows "flowers are purple." It guesses wrong a lot.</li>
+      <li><b>Too much water (too much remembering):</b> The model memorized every study flower. New flowers confuse it.</li>
+      <li><b>Just right:</b> The plant is strong. The model learned the pattern. It does well on new flowers too.</li>
+    </ul>
+  </div>
+  <div class="card" id="quiz-train"></div>
+</section>
+
+<!-- BIAS -->
+<section role="tabpanel" id="p-bias" aria-labelledby="t-bias" hidden>
+  <div class="card">
+    <h2>4. Fair Data</h2>
+    <p class="big">A computer only learns from the examples we give it.</p>
+    <p>If you plant only red seeds, only red flowers grow. If we leave some examples out, the computer may not know them. This is called <span class="word">bias</span>. Bias means the model is not fair to everyone.</p>
+    <div class="bar" role="progressbar" aria-label="Lesson 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="bias"></div></div>
+  </div>
+  <div class="card">
+    <h3>Try it! The Garden Robot</h3>
+    <p>Robot wants to learn what a flower looks like. Flowers come in many colors.</p>
+    <p><b>Step 1.</b> Tap the flowers you want to plant in Robot's garden.</p>
+    <div id="pick" style="text-align:center"></div>
+    <p style="text-align:center"><button class="btn" id="teach">Teach Robot!</button></p>
+    <p><b>Step 2.</b> Now Robot looks at new flowers. Can it tell they are flowers?</p>
+    <div id="test" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"></div>
+    <p id="biasMsg" aria-live="polite" style="text-align:center;font-weight:bold"></p>
+    <p class="helper">💡 Try this: show Robot only red flowers. Then show it all the colors. What changes?</p>
+  </div>
+  <div class="card">
+    <h3>Why does this matter?</h3>
+    <p>Real computers learn from pictures of people, voices, and words. If the pictures only show some kinds of people, the computer may not work well for everyone.</p>
+    <p>A camera might not see some skin colors well. A voice helper might not understand some ways of talking. That is not fair!</p>
+    <div class="step"><input type="checkbox" id="f1" data-l="bias"><label for="f1"><b>Ask:</b> Who is in the examples?</label></div>
+    <div class="step"><input type="checkbox" id="f2" data-l="bias"><label for="f2"><b>Ask:</b> Who is missing?</label></div>
+    <div class="step"><input type="checkbox" id="f3" data-l="bias"><label for="f3"><b>Fix it:</b> Add examples so everyone is there. Then test again with lots of people.</label></div>
+  </div>
+  <div class="card">
+    <h3>Talk about it 💬</h3>
+    <ul>
+      <li>Has a computer or app ever not worked for you?</li>
+      <li>Who should help pick the examples?</li>
+    </ul>
+  </div>
+  <div class="card" id="quiz-bias"></div>
+</section>
+</main>
+<footer>Your flowers are saved only on this device.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
