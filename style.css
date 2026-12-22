@@ -54,3 +54,4 @@ button,.q label,.step label{-webkit-user-select:none;user-select:none}
 .codemsg{margin:4px 0 12px;font-weight:bold;min-height:1.2em}
 .shed{display:block;width:100%;max-width:200px;margin:0 auto;border-radius:12px}
 .big-shed{max-width:420px;margin:12px auto}
+.scene{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0}

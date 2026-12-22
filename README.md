@@ -2,6 +2,8 @@
 
 A website that teaches students in grades 2 to 4 how computers learn from examples. It uses a garden story, short sentences, and large touch controls.
 
+**Open the site:** https://afro-architect.github.io/teach-your-machine/
+
 By Monica Leslie, built with AI help (see "Use of AI assistance").
 
 ## What is inside
@@ -9,10 +11,10 @@ By Monica Leslie, built with AI help (see "Use of AI assistance").
 | Tab | What students do |
 |---|---|
 | Home | Read what the site is for, pick a lesson, see their flowers (progress) |
-| 1. Build a Model | Follow 5 steps, plant red and blue dots, watch the computer learn a line, take a quiz |
+| 1. Build a Model | Learn why and how machines learn, follow 5 steps, plant red and blue dots, watch the computer learn a line, take a quiz |
 | 2. Local Server | Run a small server on their own computer, take a quiz |
-| 3. Train a Model | Teach your machine to name 3 kinds of iris flowers with Python, take a quiz |
-| 4. Fair Data | Teach the Garden Robot, notice what it misses, talk about bias, take a quiz |
+| 3. Train a Model | Learn why we train and test (basil and a succulent), teach your machine to name 3 kinds of iris flowers with Python, take a quiz |
+| 4. Fair Data | Teach the Pepper Picking Robot, notice what it misses, talk about bias, take a quiz |
 
 ## The garden story
 
@@ -21,11 +23,13 @@ By Monica Leslie, built with AI help (see "Use of AI assistance").
 | Model | A plant that grows from seeds |
 | Data | Seeds, or a seed packet with names |
 | Training | Watering |
-| Server | A toolshed where the seeds are kept, with a gardener who hands them to you |
+| Server | A toolshed, where the gardener gets things and puts things back |
+| Stored files, code, and information | Seeds and tools |
+| Website instructions | The gardener |
 | Port 8000 | The shed door number |
 | Study set and test set | Two garden beds |
 | Too little or too much learning | Too little or too much water |
-| Bias | Plant only red seeds and only red flowers grow |
+| Bias | Teach a machine to pick only red peppers, and it may leave orange ones behind |
 
 ## Files
 
@@ -33,22 +37,27 @@ By Monica Leslie, built with AI help (see "Use of AI assistance").
 - `style.css`: the colors, sizes, and touch styles
 - `app.js`: tabs, quizzes, progress, copy and send buttons, and the two activities
 - `toolshed.svg`: the toolshed drawing
+- `why-teach.jpg` and `how-learn.jpg`: AI-made pictures of the tween characters
+- `gardener.jpg`: AI-made picture of the adult gardener
+- `hero.jpg`: AI-made home page picture with the helper robot
+- `why-train.jpg` and `why-test.jpg`: AI-made pictures for lesson 3
+- `peppers.jpg`: AI-made picture for lesson 4
 - `LICENSE` and `LICENSE-CONTENT.txt`: the open licenses
 - `docs/`: test pictures at phone width
 
-Keep `index.html`, `style.css`, `app.js`, and `toolshed.svg` in the same folder.
+Keep `index.html`, `style.css`, `app.js`, `toolshed.svg`, `why-teach.jpg`, `how-learn.jpg`, `gardener.jpg`, `hero.jpg`, `why-train.jpg`, `why-test.jpg`, and `peppers.jpg` in the same folder.
 
 ## How to open it
 
-On a laptop or desktop, unzip the folder and open `index.html` in a web browser.
+On phones, iPads, or computers, use the [live site](https://afro-architect.github.io/teach-your-machine/). To work from a copy on a laptop or desktop, download the repository and open `index.html` in a web browser.
 
 To run it as a local server, open a terminal in the folder and type:
 
     python3 -m http.server 8000 --bind 127.0.0.1
 
-Then visit `http://localhost:8000`. Press Ctrl and C to stop. On Windows, you may need `python` instead of `python3`. The `--bind 127.0.0.1` part keeps other people on your Wi-Fi from opening the folder.
+Then visit `http://localhost:8000`. To stop, close the terminal window, or press Ctrl and C. On Windows, you may need `python` instead of `python3`. The `--bind 127.0.0.1` part keeps other people on your Wi-Fi from opening the folder.
 
-For phones and iPads, put those four files on a web host and share the link. Opening them straight from a zip file often does not work well on iPad. The site has not been put online yet.
+The live site is published with GitHub Pages from the `main` branch, so changes pushed there go online.
 
 ## What you need for the code lessons
 
@@ -62,7 +71,8 @@ Get Python and scikit-learn ready before class. School computers may need permis
 ## Notes for teachers
 
 - The dot activity uses a real learning method (logistic regression). It can only draw a straight line, so some dot patterns cannot be solved. That is a good thing to talk about.
-- The Garden Robot is a pretend model. It only checks which colors you picked. It shows the idea of bias but does not train anything.
+- Green peppers are often picked before they fully ripen, which is a good talk about what "ready to pick" means.
+- The Pepper Picking Robot is a pretend model. It only checks which colors you picked. It shows the idea of bias but does not train anything.
 - The flower score changes each run because the study and test flowers are mixed up each time. In 8 test runs it ranged from 87 to 100.
 - Flowers (progress) are saved in one browser on one device. On a shared iPad, press "Start over" between students.
 - "Send code" only appears on devices and browsers that support sharing. School settings may turn it off.
@@ -92,6 +102,15 @@ All work below is from December 21, 2026.
 13. Changed the garden bench to a potting bench.
 14. Organized the potting bench: nursery pots on top, seed tray in the middle, mulch bag below, hand tools on the wall.
 15. Renamed the site to "Teach Your Machine!" and updated the matching lesson wording.
+16. Added a short explanation and quiz question to Build a Model: the steps are how the computer learns, and the model is what grows.
+17. Added "Why teach a machine to learn?" and "How does a machine learn?" with 3D pictures of four tween characters. The first pictures looked flat, so they were re-made in 3D. One picture was then fixed so clothes and skin tone matched.
+18. Rewrote the server explanation using Monica Leslie's wording: the gardener is the website's instructions and the server is the toolshed.
+19. Added a 3D picture of a woman gardener to the server lesson.
+20. Replaced the Ctrl and C step with "close the terminal window" and added a phone note. Added a home page picture of a helper robot digging for a friend who uses a wheelchair.
+21. Added "Why do we train?" and "Why do we test?" using a basil plant and a succulent. The first test picture put the wrong child in the wheelchair, and it was fixed. Watering facts were checked against [Iowa State Extension](https://yardandgarden.extension.iastate.edu/how-to/growing-succulents-indoors) and [Penn State Extension](https://extension.psu.edu/basil-a-summer-favorite).
+22. Changed the Fair Data activity from flowers to peppers, using Monica Leslie's red and orange pepper example.
+23. Added a picture of the gardener showing the robot an orange pepper it missed.
+24. Updated this README and published the current files and pictures to the GitHub repository.
 
 ## Not tested yet
 
@@ -104,7 +123,7 @@ The dot box needs touch or a mouse. Keyboard users can use "Add sample dots".
 
 ## Use of AI assistance
 
-This project was made with Perplexity Computer, an AI assistant. In the later work sessions it ran on the Claude Sonnet 5.6 model. Perplexity Computer wrote all of the code and the first drafts of all site text and this README. Monica Leslie directed the work and made the teaching choices.
+This project was made with Perplexity Computer, an AI assistant. In the later work sessions it ran on the Claude Sonnet 5.6 model. Perplexity Computer wrote all of the code and the first drafts of all site text and this README. The pictures of the tween characters, the adult gardener, and the helper robot were made with Nano Banana Pro, a Google image model. The characters are invented and are not real people. Monica Leslie directed the work and made the teaching choices.
 
 The table uses the 14 roles in [CRediT, the Contributor Role Taxonomy](https://credit.niso.org/). CRediT was designed for research outputs, so it is adapted here for a curriculum website. Perplexity Computer is listed to show how AI was used, not as an author. The [Committee on Publication Ethics](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools) says AI tools cannot be authors because they cannot take responsibility for the work.
 
@@ -116,14 +135,14 @@ The table uses the 14 roles in [CRediT, the Contributor Role Taxonomy](https://c
 | Data curation | None needed | None needed (the iris data comes ready-made with scikit-learn) |
 | Formal analysis | None needed | None needed |
 | Funding acquisition | None | None |
-| Investigation | None recorded | Support: looked up CRediT and AI authorship guidance |
+| Investigation | None recorded | Support: looked up CRediT, AI authorship guidance, and plant watering needs |
 | Methodology | Lead: grade 2 to 4 reading level, garden metaphor, touch-first use | Support: lesson steps, quizzes, and activity design |
 | Project administration | Lead: set priorities and the order of changes | Support: kept the build log |
 | Resources | None recorded | Support: provided the testing workspace |
 | Software | None (did not write code) | Lead: HTML, CSS, JavaScript, and Python example |
 | Supervision | Lead: directed each round of changes | None |
 | Validation | None recorded yet | Lead: simulated touch tests and runs of the flower code |
-| Visualization | Support: asked for touch-friendly controls and described the toolshed drawing | Lead: layout, colors, activity graphics, and test pictures |
+| Visualization | Support: asked for touch-friendly controls, described the toolshed drawing, and asked for diverse tween characters | Lead: layout, colors, activity graphics, AI character pictures, and test pictures |
 | Writing - original draft | Support: supplied key ideas and wording, such as the toolshed and gardener | Lead: site text and README |
 | Writing - review and editing | Lead: feedback on reading level, metaphors, and mobile wording | Support: made the edits and corrected errors |
 

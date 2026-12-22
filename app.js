@@ -11,13 +11,15 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(document.ge
 // Quizzes
 const Q={
 build:[["What is a model?",["A toy car","A rule that grows from examples","A kind of flower"],1,"Yes! A model is the rule the computer learns."],
-["Why do we test with NEW examples?",["To see if it really learned","To make it slower","To make it pretty"],0,"Right! New examples show if it really learned."]],
+["Why do we test with NEW examples?",["To see if it really learned","To make it slower","To make it pretty"],0,"Right! New examples show if it really learned."],
+["Which one is the model?",["The watering steps","The plant that grows"],1,"Yes! The model is what grows from learning."]],
 server:[["A server is like a…",["Toolshed where seeds are kept","Pillow","Shoe"],0,"Yes! You ask, and it sends things back."],
 ["What does localhost mean?",["Far away","This computer","The moon"],1,"Right! localhost means this computer."],
-["How do you close the server?",["Yell at it","Hold Ctrl and press C","Turn off the lights"],1,"Yes! Ctrl + C closes the toolshed."]],
+["How do you close the server?",["Yell at it","Close the terminal window","Turn off the lights"],1,"Yes! Closing the terminal window closes the toolshed."]],
 train:[["Why do we keep a test bed?",["So the computer can't just remember answers","Because we lost them","To save paper"],0,"Yes! The test needs flowers it has never seen."],
-["A model memorized every study flower. New flowers confuse it. This is…",["Just right","Too much remembering","Too little learning"],1,"Right! It remembered instead of learning the pattern."]],
-bias:[["Robot only saw red flowers. What happens with a yellow flower?",["It knows it is a flower","It may not know it is a flower","It turns red"],1,"Yes! It never saw a yellow flower."],
+["A model memorized every study flower. New flowers confuse it. This is…",["Just right","Too much remembering","Too little learning"],1,"Right! It remembered instead of learning the pattern."],
+["A machine only practiced with thirsty basil. What might it do to a succulent?",["Give it too much water","Know just what to do","Turn it into basil"],0,"Yes! It needs to practice with dry-loving plants too."]],
+bias:[["Robot only learned to pick red peppers. What happens with an orange pepper?",["It knows to pick it","It may not know to pick it","It turns red"],1,"Yes! It never learned about orange peppers."],
 ["How can we make a model more fair?",["Use fewer examples","Add examples of everyone and test with lots of people","Never test it"],1,"Right! Include everyone, then test."]]};
 for(const L in Q){const box=document.getElementById('quiz-'+L);box.innerHTML='<h3>Quick check ✅</h3>';
 Q[L].forEach(([q,opts,ans,yay],qi)=>{const id=L+'q'+qi;const d=document.createElement('div');d.className='q';
@@ -71,15 +73,16 @@ document.getElementById('sample').onclick=()=>{for(let i=0;i<8;i++){pts.push([-.
 draw();update();
 
 // Bias demo
-const FLOWERS=[["red","#d6453d"],["purple","#8a56c2"],["yellow","#e8c21c"],["pink","#e87aa8"],["striped","repeating-linear-gradient(45deg,#d6453d 0 8px,#e8c21c 8px 16px)"]];
+const PEPPERS=[["red","#d6453d"],["orange","#f08a1d"],["yellow","#f2c81f"],["green","#4f9a32"],["purple","#6f3f9c"]];
+const pepper=(c,n)=>`<svg viewBox="0 0 40 44" width="${n}" height="${n}" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M9 12C1 15 3 30 9 38q5 6 11 1q6 5 11-1c6-8 8-23 0-26q-6-3-11 1q-5-4-11-1z" fill="${c}" stroke="#2b2b2b" stroke-width="2"/><path d="M20 13q-1-7 5-10" fill="none" stroke="#2f6b25" stroke-width="4" stroke-linecap="round"/></svg>`;
 const chosen=new Set(["red"]);let learned=null;
 const pick=document.getElementById('pick'),test=document.getElementById('test');
-FLOWERS.forEach(([n,c])=>{const b=document.createElement('button');b.className='btn alt';b.setAttribute('aria-pressed',chosen.has(n));
-b.innerHTML=`<span class="dot" style="background:${c};width:26px;height:26px"></span>${n}`;
+PEPPERS.forEach(([n,c])=>{const b=document.createElement('button');b.className='btn alt';b.setAttribute('aria-pressed',chosen.has(n));
+b.innerHTML=`${pepper(c,30)}${n}`;
 b.onclick=()=>{chosen.has(n)?chosen.delete(n):chosen.add(n);b.setAttribute('aria-pressed',chosen.has(n))};pick.appendChild(b)});
-document.getElementById('teach').onclick=()=>{const m=document.getElementById('biasMsg');if(!chosen.size){m.textContent='Pick at least one flower first!';return}
+document.getElementById('teach').onclick=()=>{const m=document.getElementById('biasMsg');if(!chosen.size){m.textContent='Pick at least one pepper first!';return}
 learned=new Set(chosen);test.innerHTML='';let ok=0;
-FLOWERS.forEach(([n,c])=>{const y=learned.has(n);if(y)ok++;const d=document.createElement('div');d.className='card';d.style.cssText='margin:0;text-align:center;min-width:120px';
-d.innerHTML=`<span class="dot" style="background:${c};width:44px;height:44px"></span><p style="margin:6px 0">${n} flower</p><b style="color:${y?'var(--ok)':'var(--bad)'}">${y?'✔ Flower!':'✘ Not a flower?'}</b>`;test.appendChild(d)});
-m.textContent=ok===FLOWERS.length?'Robot knows every flower! You gave it fair examples. 🎉':`Robot knew ${ok} of ${FLOWERS.length} flowers. It only learned the colors you showed it.`};
+PEPPERS.forEach(([n,c])=>{const y=learned.has(n);if(y)ok++;const d=document.createElement('div');d.className='card';d.style.cssText='margin:0;text-align:center;min-width:120px';
+d.innerHTML=`${pepper(c,48)}<p style="margin:6px 0">${n} pepper</p><b style="color:${y?'var(--ok)':'var(--bad)'}">${y?'✔ Picked!':'✘ Left behind'}</b>`;test.appendChild(d)});
+m.textContent=ok===PEPPERS.length?'Robot picked every pepper! You gave it fair examples. 🎉':`Robot picked ${ok} of ${PEPPERS.length} peppers. It only learned the colors you showed it.`};
 
