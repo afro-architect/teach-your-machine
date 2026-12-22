@@ -6,6 +6,10 @@ A website that teaches students in grades 2 to 4 how computers learn from exampl
 
 By Monica Leslie, built with AI help (see "Use of AI assistance").
 
+## Teen Lab (draft)
+
+A separate version for teens: [open it](https://afro-architect.github.io/teach-your-machine/teen/) or [read its README](teen/README.md).
+
 ## What is inside
 
 | Tab | What students do |
