@@ -16,7 +16,7 @@ The site for younger students (grades 2 to 4) is [one folder up](../README.md).
 | Words | Next word and token prediction, hallucinations, chatbot cast party, sticky note truth test | Bid for care, discernment, check it then ask early |
 | Seeing | Confidence ratings, binary pixels, pretend camera classifier, style sorter, wrong labels | Edited photo in the group chat, retraining after a setback |
 | Picks | Pretend reels, weights, Story ranking, "The Score" | Body and mind check-in, five senses break |
-| Make | 4 bar beat lab, GAN, exam and hiring arms races | Skills a screener can miss |
+| Make | 8 bar beat lab, GAN, exam and hiring arms races | Skills a screener can miss |
 | Learning | Neuron weights, study-break coach, yarn network game | Baseline and growth tracker |
 | Agents & Fairness | Agent permissions, bias, sneaky screens | Boundaries, college basics, support map |
 
@@ -91,6 +91,8 @@ All work is from December 21 and 22, 2026.
 19. Used Monica’s wording to define an agent, rewrote the signup question with trans-affirming choices, and grew one sneaky screen example into eight.
 20. The six Start page buttons had no pictures. Added the matching word pictures to each one.
 21. Added own one-shot sound uploads to the beat lab (up to 4 seconds, kept on the device). Fixed while testing: a repeated name in the code stopped the page script, and an unreadable file raised an error. Tested in desktop Chromium at phone width, not on a real phone. Own loops are not supported yet.
+22. Beat lab: added bar, beat and count headings with grid lines, 8 bars, a key picker, stem switches (drums, bass, melody, vocals), loops and beat jumps, and explanations of tempo and key. Removed the filter and echo sliders. The vocal is synthesized. Tested in desktop Chromium at phone width, not on a real phone.
+23. Added loop chopping: upload a 1, 2 or 4 bar loop, cut it into one slice per beat and rearrange it on a Chops row. Fixed while testing: the new stem buttons shared a name with the sentence starters, so they appeared in the wrong place.
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
