@@ -318,3 +318,17 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.d
 document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d||e.target.closest('.close'))d.close()}});
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const [tab,title]=b.dataset.jump.split('|');b.closest('dialog').close();show($('t-'+tab));
 const h=[...$('p-'+tab).querySelectorAll('h3')].find(x=>x.textContent===title);h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView()});
+
+/* word bank filter */
+{let topic='';
+const cards=[...document.querySelectorAll('.word')],chips=[...document.querySelectorAll('#topics .chip')],
+plain=s=>s.replace(/\u00ad/g,'').toLowerCase(),
+run=()=>{const q=plain($('find').value.trim());let n=0;
+cards.forEach(c=>{const text=plain([...c.querySelectorAll('b,em,span')].map(e=>e.textContent).join(' '));
+c.hidden=!!(topic&&c.dataset.go!==topic)||!text.includes(q);if(!c.hidden)n++});
+chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===topic));
+$('found').textContent=n?`Showing ${n} of ${cards.length} words.`:'No words match. Try fewer letters, or tap Show all words.'};
+chips.forEach(b=>b.onclick=()=>{topic=b.dataset.f;run()});
+$('find').oninput=run;
+$('findAll').onclick=()=>{topic='';$('find').value='';run()};
+run()}
