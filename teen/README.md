@@ -96,6 +96,7 @@ All work is from December 21 and 22, 2026.
 24. Added Save as MP3 and Open a saved beat. The MP3 holds the pattern and uploaded sounds in its file tag. MP3 encoding uses [lamejs](https://github.com/zhuker/lamejs) (`lame.min.js`, license in `lame.LICENSE.txt`), which is not covered by this project’s MIT license.
 25. New pictures for edge case, GAN and misclassification (made with Google’s Nano Banana image model), zeros and ones drawn over the computer vision picture with code, and a new Classification word card. The first edge case tries showed two hands or a pointing finger and were redone.
 26. Misclassification picture is now an ID tool that only knows three animals. The Classification picture shows soda, boba and water. Added a pretend drinks test for edge cases, where clear sparkling water comes out unsure until examples of it are added.
+27. The binary digits looked black over the dark screen, so the screen now shows the teal background and each digit is a darker shade of the color behind it.
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
