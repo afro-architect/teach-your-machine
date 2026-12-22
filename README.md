@@ -111,6 +111,7 @@ All work below is from December 21, 2026.
 22. Changed the Fair Data activity from flowers to peppers, using Monica Leslie's red and orange pepper example.
 23. Added a picture of the gardener showing the robot an orange pepper it missed.
 24. Updated this README and published the current files and pictures to the GitHub repository.
+25. Pictures spilled off the screen on a phone right after the update. A likely cause was the phone keeping the old style file. Added a version number to the style and script links, and a rule that keeps pictures no wider than the screen.
 
 ## Not tested yet
 

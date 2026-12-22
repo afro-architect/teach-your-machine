@@ -55,3 +55,6 @@ button,.q label,.step label{-webkit-user-select:none;user-select:none}
 .shed{display:block;width:100%;max-width:200px;margin:0 auto;border-radius:12px}
 .big-shed{max-width:420px;margin:12px auto}
 .scene{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0}
+/* Pictures never get wider than the screen */
+img,svg,canvas{max-width:100%}
+img{height:auto}
