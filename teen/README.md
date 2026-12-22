@@ -99,6 +99,7 @@ All work is from December 21 and 22, 2026.
 27. The binary digits looked black over the dark screen, so the screen now shows the teal background and each digit is a darker shade of the color behind it.
 28. The darker digits still did not read as color matched, so the inside of the box is now a color map: small tiles of the picture, each with a digit 40% darker than its tile.
 29. The color tiles hid the sneaker, so they were removed. The sharp sneaker is back, and each digit now uses a set hex color picked by the owner for the color behind it: 5A899D to 316275, C2866D to 854E38, 716360 to 332E2C, FCE5C3 to B09B7B, 9F3B28 to 5C241A, 484553 to 2B2442, and 579992 to 30706A (chosen to match the others).
+30. The hex-coded digits still read as black on a phone, and bigger or lighter digits did not give the look wanted. The final picture draws the sneaker itself from 0s and 1s in its own colors, with #316275 digits around it inside the frame. The owner approved it.
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
