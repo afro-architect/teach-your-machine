@@ -4,7 +4,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};updat
 
 // Tabs
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus();window.scrollTo(0,0);if(t.id==='t-build')draw()}
+function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});document.getElementById('cover').hidden=t.id!=='t-home';t.focus();window.scrollTo(0,0);if(t.id==='t-build')draw()}
 tabs.forEach((t,i)=>{t.onclick=()=>show(t);t.onkeydown=e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();show(tabs[j])}}});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(document.getElementById(b.dataset.go)));
 
