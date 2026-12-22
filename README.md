@@ -113,6 +113,7 @@ All work below is from December 21, 2026.
 24. Updated this README and published the current files and pictures to the GitHub repository.
 25. Pictures spilled off the screen on a phone right after the update. A likely cause was the phone keeping the old style file. Added a version number to the style and script links, and a rule that keeps pictures no wider than the screen.
 26. Moved the helper robot picture to the top of the home page, above the site title, as a cover.
+27. Removed the caption under the cover picture and moved its words into the picture's alt text.
 
 ## Not tested yet
 
