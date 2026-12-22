@@ -49,3 +49,6 @@ footer{max-width:860px;margin:auto;padding:0 14px 24px}.foot{display:grid;grid-t
 dialog{width:min(560px,92vw);max-height:85vh;overflow-y:auto;border:2px solid var(--line);border-radius:18px;padding:18px;color:var(--ink)}dialog::backdrop{background:rgba(32,28,46,.6)}
 dialog h3:focus{outline:none}
 #cam{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 8px;border-radius:10px}.tone{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #555}
+
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin-bottom:8px}.pics img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.own{margin:10px 0}.own summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:bold}.own select,.own input{display:block;width:100%;min-height:44px;margin-bottom:8px;font:inherit}

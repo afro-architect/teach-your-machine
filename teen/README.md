@@ -89,6 +89,8 @@ All work is from December 21 and 22, 2026.
 17. The picture tool often swapped or changed props between tries, so each picture was checked and some were re-made.
 18. Published to this repository under `teen/`, with test pictures.
 19. Used Monica’s wording to define an agent, rewrote the signup question with trans-affirming choices, and grew one sneaky screen example into eight.
+20. The six Start page buttons had no pictures. Added the matching word pictures to each one.
+21. Added own one-shot sound uploads to the beat lab (up to 4 seconds, kept on the device). Fixed while testing: a repeated name in the code stopped the page script, and an unreadable file raised an error. Tested in desktop Chromium at phone width, not on a real phone. Own loops are not supported yet.
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
