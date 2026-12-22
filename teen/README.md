@@ -10,17 +10,17 @@ The site for younger students (grades 2 to 4) is [one folder up](../README.md).
 
 ## What is inside
 
-| Tab | What students do |
-|---|---|
-| Start | Read the big idea and explore a picture word bank of 18 terms |
-| Words | Predict the next word and token, spot hallucinations, play the chatbot cast party and the sticky note truth test |
-| Seeing | Read confidence ratings, draw with binary pixels, train a style sorter, reflect on wrong labels |
-| Picks | Like pretend reels, change weights, try a Story ranking simulator, act out "The Score" |
-| Make | Build a 4 bar beat, explore a GAN and two AI arms races (exam trap, hiring screen) |
-| Learning | Adjust a neuron's weights, train a study-break coach, play the yarn network game |
-| Agents & Fairness | Decide what an AI agent may do, find and fix bias |
-| You | Teen brain facts, boundaries, signs of overwhelm, asking adults for care, help lines |
-| What's Next | Practice skills and track growth from a starting point |
+| Tab | What students do | You + AI activities woven in |
+|---|---|---|
+| Start | Big idea and a picture word bank of 18 terms | |
+| Words | Next word and token prediction, hallucinations, chatbot cast party, sticky note truth test | Bid for care, discernment, check it then ask early |
+| Seeing | Confidence ratings, binary pixels, style sorter, wrong labels | Edited photo in the group chat, retraining after a setback |
+| Picks | Pretend reels, weights, Story ranking, "The Score" | Body and mind check-in, five senses break |
+| Make | 4 bar beat lab, GAN, exam and hiring arms races | Skills a screener can miss |
+| Learning | Neuron weights, study-break coach, yarn network game | Baseline and growth tracker |
+| Agents & Fairness | Agent permissions, bias, sneaky screens | Boundaries, college basics, support map |
+
+A footer on every tab opens three cards: 988 help, your growing brain, and strategies for success beyond this tool.
 
 All AI behavior is a small pretend version that runs on the page. The page does not send or save what students type. The people, scores, chatbot characters and hiring results are made up.
 
@@ -30,7 +30,7 @@ All AI behavior is a small pretend version that runs on the page. The page does 
 - The chatbot characters are caricatures for acting, not test results.
 - Story ranking: Instagram describes how Stories are ordered, but we found no official rule for the viewer list, so the page calls that rule a theory. The points are made up.
 - The exam and hiring activities are for talking about fairness and honesty. Hidden exam text can also be read aloud by screen readers and catch a student by mistake.
-- Ask a school counselor to review the "You" tab before using it. In the US, anyone can call or text 988.
+- Ask a school counselor to review the wellbeing activities (marked "You + AI") before using it. In the US, anyone can call or text 988.
 - Ask people who share the identities shown to check how the characters are portrayed.
 
 ## Files
@@ -88,19 +88,22 @@ All work is from December 21 and 22, 2026.
 16. Fixed: overlapping labels on the neuron drawing and a cut-off menu choice in the reinforcement learning activity.
 17. The picture tool often swapped or changed props between tries, so each picture was checked and some were re-made.
 18. Published to this repository under `teen/`, with test pictures.
+19. Used Monica’s wording to define an agent, rewrote the signup question with trans-affirming choices, and grew one sneaky screen example into eight.
+20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
+21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 
 ## Not tested yet
 
 - Real phones and tablets for this newest version (checks were simulated in a desktop browser at 320, 375 and 1024 pixels wide)
 - The beat lab sounds have not been listened to by the AI that built them
 - Real students, a formal reading-level score, and screen readers
-- A counselor has not reviewed the wellbeing section
+- A counselor has not reviewed the wellbeing activities
 
 ## Use of AI assistance
 
 Perplexity Computer, an AI assistant, wrote the code and first drafts of the page text and this README. The pictures were made with Nano Banana Pro, a Google image model. The characters are invented.
 
-Monica Leslie chose the topics, teen audience, reading level and Studio Ghibli inspired 3D style; designed the cast changes; gave the wording for the LLM and neuron explanations; designed the sticky note truth test, the sentence starters and token examples, the Story ranking activity, the exam and hiring scenarios, the chatbot role play and the yarn persona game; and reviewed each round. Monica is responsible for the final content.
+Monica Leslie chose the topics, teen audience, reading level and Studio Ghibli inspired 3D style; designed the cast changes; gave the wording for the LLM and neuron explanations; designed the sticky note truth test, the sentence starters and token examples, the Story ranking activity, the exam and hiring scenarios, the chatbot role play and the yarn persona game; wrote the agent definition; asked for trans-affirming signup choices and more sneaky screen examples; decided to weave the personal growth sections into the AI tabs; designed the three footer cards; and reviewed each round. Monica is responsible for the final content.
 
 ## License
 
