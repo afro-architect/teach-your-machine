@@ -52,3 +52,5 @@ button,.q label,.step label{-webkit-user-select:none;user-select:none}
 .btn:active,nav button:active,.tile:active{transform:scale(.96)}
 .coderow{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
 .codemsg{margin:4px 0 12px;font-weight:bold;min-height:1.2em}
+.shed{display:block;width:100%;max-width:200px;margin:0 auto;border-radius:12px}
+.big-shed{max-width:420px;margin:12px auto}
