@@ -192,6 +192,46 @@ say('hire','Pick a company rule to screen Maya, Dev and Rio.');
 const asks=['What should I eat for lunch?','How do I ask a teacher for more time?','Is a hot dog a sandwich?','What shoes go with this outfit?','How do I get better at free throws?','Should I text my friend back right now?'];
 let ask=-1;say('cast','Draw a question, then stay in character.');
 $('castGo').onclick=()=>{ask=(ask+1+Math.random()*(asks.length-1)|0)%asks.length;say('cast',el('b',asks[ask]))};
+/* pretend camera classifier */
+const things=[['Mug','Bowl'],['Sneaker','Loaf of bread'],['Plant','Broccoli'],['Water bottle','Candle']];
+const tones=['#f6d3b8','#e8b48f','#c98e62','#a5683f','#7a4a2b','#4a2c1b'];
+const camOpts=[['obj','Object',things.map(t=>t[0])],['light','Light',['Bright','Dim','Glare']],['view','View',['Side','Top','Far away']],['bg','Background',['Plain','Busy']],['hand','Hand holding it',['No hand','Tone 1','Tone 2','Tone 3','Tone 4','Tone 5','Tone 6']]];
+const packs=[['light','Dim and glare photos'],['view','Top and far photos'],['bg','Busy room photos'],['hand','Many skin tones']];
+let cam,taught;
+function camScore(c){let p=96;const hit=(k,n)=>p-=taught.has(k)?3:n;
+if(c.light)hit('light',c.light===1?44:26);if(c.view)hit('view',c.view===1?72:34);if(c.bg)hit('bg',24);
+if(c.hand)hit('hand',[8,12,28,40,48,54][c.hand-1]);return Math.max(8,p)}
+function camGuess(c){const p=camScore(c),[name,other]=things[c.obj];return p>=60?{label:name,p,ok:true}:p>=40?{label:'Not sure',p,ok:false}:{label:other,p:92-p,ok:false}}
+function camDraw(){const x=$('cam').getContext('2d'),g=camGuess(cam),far=cam.view===2,top=cam.view===1;
+const dot=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()},box=(a,b,w,h,f,r=8)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
+box(0,0,320,240,'#dfe8f2',0);box(0,170,320,70,'#c9a47a',0);
+if(cam.bg)for(let i=0;i<40;i++)box(i*83%310-10,i*47%225,18+i%4*9,14+i%3*11,`hsl(${i*67%360} 55% 60%)`,i%2*9);
+x.save();x.translate(160,130);if(far)x.scale(.45,.45);x.lineCap='round';
+if(cam.obj===0){x.strokeStyle='#c4453c';x.lineWidth=12;x.beginPath();x.arc(48,top?0:5,24,-1.6,1.6);x.stroke();
+ if(top){dot(0,0,52,'#c4453c');dot(0,0,40,'#5b3522')}else box(-45,-45,90,100,'#c4453c',14)}
+if(cam.obj===1){if(top){box(-32,-72,64,144,'#3f6fb5',32);box(-18,-22,36,70,'#223a63',18);for(let i=0;i<4;i++)box(-14,-55+i*11,28,5,'#fff',2)}
+ else{box(-70,-20,75,55,'#3f6fb5',14);box(-20,2,95,33,'#3f6fb5',16);box(-74,30,154,18,'#fff',9);for(let i=0;i<3;i++)box(-8+i*17,4+i*4,6,18,'#fff',2)}}
+if(cam.obj===2){const leaf='#2f8a4c';if(top){dot(0,0,50,'#b5653b');[0,1,2,3,4,5].forEach(i=>dot(36*Math.cos(i),36*Math.sin(i),27,i%2?leaf:'#49a862'));dot(0,0,24,'#2f8a4c')}
+ else{box(-34,15,68,55,'#b5653b',8);[[-30,-12],[30,-12],[0,-48],[-14,-24],[16,-28],[0,2]].forEach(([a,b],i)=>dot(a,b,24,i%2?leaf:'#49a862'))}}
+if(cam.obj===3){if(top){dot(0,0,46,'#2a9d9a');dot(0,0,20,'#173f46')}else{box(-32,-45,64,115,'#2a9d9a',20);box(-16,-68,32,28,'#173f46',6);box(-32,-5,64,30,'#e9f6f5',0)}}
+if(cam.hand){const t=tones[cam.hand-1];box(22,32,95,48,t,22);for(let i=0;i<4;i++)box(-30,8+i*17,70,15,t,8);x.strokeStyle='#0004';x.lineWidth=2;for(let i=0;i<4;i++)x.strokeRect(-24,9+i*17,8,12)}
+x.restore();
+if(cam.light===1)box(0,0,320,240,'rgba(8,10,35,.68)',0);
+if(cam.light===2){const r=x.createRadialGradient(175,100,5,175,100,150);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,320,240)}
+const w=far?90:200,h=far?88:178;x.strokeStyle=g.ok?'#0b7a4b':'#c0261c';x.lineWidth=4;x.strokeRect(160-w/2,132-h/2,w,h);
+x.font='bold 15px sans-serif';const t=`${g.label} ${g.p}%`;box(160-w/2-2,132-h/2-22,x.measureText(t).width+14,22,x.strokeStyle,3);x.fillStyle='#fff';x.fillText(t,160-w/2+5,132-h/2-6);
+const truth=things[cam.obj][0],msg=g.ok?'Correct.':g.label==='Not sure'?`The camera says “Not sure.” It is really a ${truth.toLowerCase()}. Asking a person is a good move.`:`Wrong. It is really a ${truth.toLowerCase()}.${g.p>=60?' The camera sounds sure anyway.':''}`;
+say('camOut',conf(g.p,`Guess: ${g.label}`),msg);$('cam').setAttribute('aria-label',`Pretend camera view of a ${truth}. The camera guesses ${g.label}, ${g.p} percent.`)}
+function camPaint(){camOpts.forEach(([k])=>[...$('cam-'+k).children].forEach((b,i)=>press(b,cam[k]===i)));[...$('camTrain').children].forEach((b,i)=>press(b,taught.has(packs[i][0])));camDraw()}
+function camReset(){cam={obj:0,light:0,view:0,bg:0,hand:0};taught=new Set();$('camScore').replaceChildren();camPaint()}
+camOpts.forEach(([k,label,list])=>{const r=el('div',null,'row');r.id='cam-'+k;r.setAttribute('role','group');r.setAttribute('aria-label',label);
+list.forEach((n,i)=>{const b=btn(n,()=>{cam[k]=i;camPaint()});if(k==='hand'&&i){b.textContent='';const s=el('span',null,'tone');s.style.background=tones[i-1];b.append(s,String(i));b.setAttribute('aria-label',`Hand, skin tone ${i} of 6`)}r.append(b)});
+$('camPick').append(el('b',label),r)});
+packs.forEach(([k,n])=>$('camTrain').append(btn(n,()=>{taught.has(k)?taught.delete(k):taught.add(k);camPaint()})));
+$('camTest').onclick=()=>{const base={light:0,view:0,bg:0,hand:0},sets=[['Like the starter photos',{}],['Dim light',{light:1}],['Seen from the top',{view:1}],['Busy room',{bg:1}],['Darkest skin tone hand',{hand:6}]];
+let n=0;const lines=sets.map(([name,ch])=>{const k=[0,1,2,3].filter(o=>camGuess({...base,...ch,obj:o}).ok).length;n+=k;return `${name}: ${k} of 4`});
+say('camScore',el('b',`Test score: ${n} of 20`),...lines)};
+$('camReset').onclick=camReset;camReset();
 /* footer cards */
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);d.showModal();d.scrollTop=0});
 document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d||e.target.closest('.close'))d.close()}});

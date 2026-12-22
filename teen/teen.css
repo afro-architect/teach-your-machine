@@ -48,3 +48,4 @@ footer{max-width:860px;margin:auto;padding:0 14px 24px}.foot{display:grid;grid-t
 .fcard{text-align:left;min-height:64px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;cursor:pointer}.fcard b,.fcard span{display:block}.fcard.sos{border:3px solid #b3261e}
 dialog{width:min(560px,92vw);max-height:85vh;overflow-y:auto;border:2px solid var(--line);border-radius:18px;padding:18px;color:var(--ink)}dialog::backdrop{background:rgba(32,28,46,.6)}
 dialog h3:focus{outline:none}
+#cam{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 8px;border-radius:10px}.tone{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #555}

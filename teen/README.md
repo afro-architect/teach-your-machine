@@ -14,7 +14,7 @@ The site for younger students (grades 2 to 4) is [one folder up](../README.md).
 |---|---|---|
 | Start | Big idea and a picture word bank of 18 terms | |
 | Words | Next word and token prediction, hallucinations, chatbot cast party, sticky note truth test | Bid for care, discernment, check it then ask early |
-| Seeing | Confidence ratings, binary pixels, style sorter, wrong labels | Edited photo in the group chat, retraining after a setback |
+| Seeing | Confidence ratings, binary pixels, pretend camera classifier, style sorter, wrong labels | Edited photo in the group chat, retraining after a setback |
 | Picks | Pretend reels, weights, Story ranking, "The Score" | Body and mind check-in, five senses break |
 | Make | 4 bar beat lab, GAN, exam and hiring arms races | Skills a screener can miss |
 | Learning | Neuron weights, study-break coach, yarn network game | Baseline and growth tracker |
@@ -91,6 +91,8 @@ All work is from December 21 and 22, 2026.
 19. Used Monica’s wording to define an agent, rewrote the signup question with trans-affirming choices, and grew one sneaky screen example into eight.
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
+22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
+23. Added six research-backed strategies, each with a source and one thing to try, to the growing brain card.
 
 ## Not tested yet
 
@@ -103,7 +105,7 @@ All work is from December 21 and 22, 2026.
 
 Perplexity Computer, an AI assistant, wrote the code and first drafts of the page text and this README. The pictures were made with Nano Banana Pro, a Google image model. The characters are invented.
 
-Monica Leslie chose the topics, teen audience, reading level and Studio Ghibli inspired 3D style; designed the cast changes; gave the wording for the LLM and neuron explanations; designed the sticky note truth test, the sentence starters and token examples, the Story ranking activity, the exam and hiring scenarios, the chatbot role play and the yarn persona game; wrote the agent definition; asked for trans-affirming signup choices and more sneaky screen examples; decided to weave the personal growth sections into the AI tabs; designed the three footer cards; and reviewed each round. Monica is responsible for the final content.
+Monica Leslie chose the topics, teen audience, reading level and Studio Ghibli inspired 3D style; designed the cast changes; gave the wording for the LLM and neuron explanations; designed the sticky note truth test, the sentence starters and token examples, the Story ranking activity, the exam and hiring scenarios, the chatbot role play and the yarn persona game; wrote the agent definition; asked for trans-affirming signup choices and more sneaky screen examples; decided to weave the personal growth sections into the AI tabs; designed the three footer cards; asked for the camera classifier simulation and research-backed strategies on the growing brain card; and reviewed each round. Monica is responsible for the final content.
 
 ## License
 
