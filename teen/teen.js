@@ -181,15 +181,15 @@ $('bpm').value=d.bpm;$('bpm').oninput();$('keyRoot').value=d.root;$('keyMode').v
 catch(err){saveSay('This saved beat could not be opened.')}};
 sliceButtons();reset(4);
 /* edge case test: drinks. Pretend ratings. */
-const drinkList=[['soda','Orange soda','#f39a1f',1],['boba','Boba milk tea','#d9b38c',0],['still','Still water','#d8eefc',0],['fizz','Clear sparkling water','#d8eefc',1]];
-const before={soda:{soda:96,water:2,boba:2},boba:{boba:97,soda:2,water:1},still:{water:98,soda:1,boba:1},fizz:{water:52,soda:46,boba:2}};
-const after={soda:{soda:96,water:1,'sparkling water':2,boba:1},boba:{boba:97,soda:1,water:1,'sparkling water':1},still:{water:95,'sparkling water':4,soda:1,boba:0},fizz:{'sparkling water':91,water:5,soda:4,boba:0}};
+const drinkList=[['soda','Orange soda','#f39a1f',1],['still','Still water','#d8eefc',0],['fizz','Clear sparkling water','#d8eefc',1]];
+const before={soda:{soda:97,water:3},still:{water:98,soda:2},fizz:{water:52,soda:48}};
+const after={soda:{soda:97,water:1,'sparkling water':2},still:{water:95,'sparkling water':4,soda:1},fizz:{'sparkling water':91,water:5,soda:4}};
 let drink='soda',fizzAdded=false;
-function cup([id,name,color,fizz]){const dots=fizz?[[42,100],[58,82],[47,62],[62,108],[55,45]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#3b6f9a"/>`).join(''):'',pearls=id==='boba'?[[36,118],[50,120],[64,117],[43,107],[58,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#3a241a"/>`).join('')+'<rect x="54" y="4" width="8" height="90" rx="3" fill="#5b3fb8"/>':'';
-return `<svg viewBox="0 0 100 140" width="100" height="140" role="img" aria-label="${name}"><path d="M20 20 L80 20 L72 132 L28 132 Z" fill="#fff" stroke="#221b3a" stroke-width="3"/><path d="M23 36 L77 36 L71 129 L29 129 Z" fill="${color}"/>${pearls}${dots}</svg>`}
+function cup([id,name,color,fizz]){const dots=fizz?[[42,100],[58,82],[47,62],[62,108],[55,45]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#3b6f9a"/>`).join(''):'';
+return `<svg viewBox="0 0 100 140" width="100" height="140" role="img" aria-label="${name}"><path d="M20 20 L80 20 L72 132 L28 132 Z" fill="#fff" stroke="#221b3a" stroke-width="3"/><path d="M23 36 L77 36 L71 129 L29 129 Z" fill="${color}"/>${dots}</svg>`}
 function drinkShow(){const d=drinkList.find(x=>x[0]===drink),scores=Object.entries((fizzAdded?after:before)[drink]).sort((a,b)=>b[1]-a[1]),[label,top]=scores[0];
 $('drinkCup').innerHTML=cup(d);[...$('drinkPick').children].forEach((b,i)=>press(b,drinkList[i][0]===drink));
-const out=$('drinkOut');out.replaceChildren(el('p',top<60?`Unsure. Best guess: ${label}, ${top}%.`:`Label: ${label}, ${top}% confidence.`,'big'),...scores.filter(s=>s[1]>0).map(([n,v])=>{const r=el('div'),bar=el('div',null,'bar');bar.style.width=v+'%';r.append(el('span',`${n} ${v}%`),bar);return r}),el('p',drink==='fizz'&&!fizzAdded?'It is clear like the water examples and bubbly like the soda examples. It does not fully match either one. This is an edge case.':drink==='fizz'?'With examples of sparkling water, the model has a group that fits.':'This drink looks like the examples the model learned from.','small'))}
+const out=$('drinkOut');out.replaceChildren(el('p',top<60?`Unsure. Best guess: ${label}, ${top}%.`:`Label: ${label}, ${top}% confidence.`,'big'),...scores.filter(s=>s[1]>0).map(([n,v])=>{const r=el('div'),bar=el('div',null,'bar');bar.style.width=v+'%';r.append(el('span',`${n} ${v}%`),bar);return r}),el('p',drink==='fizz'&&!fizzAdded?'Sparkling water was not in the training examples. It is clear like still water and bubbly like soda, so it does not fully match either one. This is an edge case.':drink==='fizz'?'With examples of sparkling water, the model has a group that fits.':'This drink looks like the examples the model learned from.','small'))}
 drinkList.forEach(([id,name])=>$('drinkPick').append(btn(name,()=>{drink=id;drinkShow()},'chip')));
 $('drinkTrain').onclick=()=>{fizzAdded=!fizzAdded;$('drinkTrain').textContent=fizzAdded?'Take out the sparkling water examples':'Add sparkling water examples';drinkShow()};drinkShow();
 /* gan */
