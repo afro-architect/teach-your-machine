@@ -54,3 +54,4 @@ dialog h3:focus{outline:none}
 .own{margin:10px 0}.own summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:bold}.own select,.own input{display:block;width:100%;min-height:44px;margin-bottom:8px;font:inherit}
 .seq .r.head{margin-bottom:2px}.seq .r.head i{overflow:hidden;white-space:nowrap;line-height:22px}.seq .r.head i.bl{text-align:left;padding-left:6px}.seq .r.head i.bt,.seq .r.head i.bl{border-left:3px solid var(--ink)}.seq .r button.alt2:not([aria-pressed=true]){background:#e4dff3}.seq .r button.bt{border-left:4px solid #6b6490}.seq .r button.bl{border-left:7px solid var(--ink)}.seq .r.head i.in{background:#ffd9a8}.seq .r.head i.now{background:#e07a1f;color:#fff}.seq .r.dim button{opacity:.35}
 .seq .r button:not(.name){font-weight:bold;font-size:13px}.seq .r button[aria-pressed=true]:not(.name){color:#fff}#slices .chip{min-width:52px}
+#openMp3{display:block;width:100%;min-height:44px;font:inherit}

@@ -153,7 +153,33 @@ STEMS.forEach((n,s)=>{const b=btn(n,x=>{off.has(s)?off.delete(s):off.add(s);pres
 $('bpm').oninput=()=>{const v=+$('bpm').value;$('bpmV').textContent=`${v} BPM`;$('bpmNote').textContent=`At ${v} BPM, one beat lasts ${(60/v).toFixed(2)} seconds and one bar lasts ${(240/v).toFixed(1)} seconds.`};$('bpm').oninput();
 $('copyBar').onclick=()=>{const n=4*div;grid.forEach(r=>r.forEach((v,j)=>r[j]=r[j%n]));paint()};
 $('remix').onclick=()=>{grid.forEach((r,i)=>r.forEach((v,j)=>{if(i===CHOP){if(v&&Math.random()<.2)r[j]=1+(Math.random()*slices()|0);return}if(Math.random()<(v?.15:i>4?.02:.06))r[j]=v^1}));paint()};
-$('wipe').onclick=()=>{grid.forEach(r=>r.fill(0));paint()};sliceButtons();reset(4);
+$('wipe').onclick=()=>{grid.forEach(r=>r.fill(0));paint()};/* save a beat as an MP3 that carries its own pattern, and open it again */
+const TAG='TML-BEAT1:',RATE=44100,saveSay=m=>$('saveMsg').textContent=m;
+function pack(b,secs){const d=b.getChannelData(0).subarray(0,Math.floor(b.sampleRate*secs)),p=new Int16Array(d.length);for(let n=0;n<d.length;n++)p[n]=Math.max(-1,Math.min(1,d[n]))*32767;const u=new Uint8Array(p.buffer);let s='';for(let n=0;n<u.length;n+=32768)s+=String.fromCharCode(...u.subarray(n,n+32768));return {r:b.sampleRate,d:btoa(s)}}
+function unpack(o){const s=atob(o.d),u=new Uint8Array(s.length);for(let n=0;n<s.length;n++)u[n]=s.charCodeAt(n);const p=new Int16Array(u.buffer),b=ac.createBuffer(1,p.length,o.r),d=b.getChannelData(0);for(let n=0;n<p.length;n++)d[n]=p[n]/32767;return b}
+async function renderBeat(){initAudio();stopBeat();const beat=60/$('bpm').value,off8=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,Math.ceil(RATE*(BARS*4*beat+1.5)),RATE),live=[ac,master,noise,chopSrc];
+try{ac=off8;chopSrc=null;const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);master=ac.createGain();master.gain.value=.55;master.connect(comp);noise=ac.createBuffer(1,RATE,RATE);const nd=noise.getChannelData(0);for(let n=0;n<nd.length;n++)nd[n]=Math.random()*2-1;
+for(let j=0;j<len();j++){const t=j*beat/div;grid.forEach((r,i)=>{if(r[j]&&!muted.has(i)&&!off.has(stemOf[i]))i===CHOP?chop(r[j],t):hit(i,t,j/(4*div)|0)})}}finally{[ac,master,noise,chopSrc]=live}
+return off8.startRendering()}
+function tag(json){const body=new TextEncoder().encode(TAG+json),frame=body.length+3,all=new Uint8Array(10+10+frame),safe=(n,at)=>[21,14,7,0].forEach((s,i)=>all[at+i]=n>>s&127);
+all.set([73,68,51,4,0,0]);safe(frame+10,6);all.set([84,88,88,88],10);safe(frame,14);all[20]=3;all.set([66,0],21);all.set(body,23);return all.subarray(0,23+body.length)}
+function readTag(u){if(u[0]!==73||u[1]!==68||u[2]!==51)return null;const size=at=>u[at]<<21|u[at+1]<<14|u[at+2]<<7|u[at+3],text=new TextDecoder().decode(u.subarray(10,10+size(6))),at=text.indexOf(TAG);return at<0?null:JSON.parse(text.slice(at+TAG.length).replace(/\0+$/,''))}
+$('saveMp3').onclick=async()=>{const button=$('saveMp3');button.disabled=true;saveSay('Making your MP3. This can take a few seconds.');
+try{const data={div,bpm:+$('bpm').value,root:+$('keyRoot').value,mode:$('keyMode').value,bars:+$('loopBars').value,grid,muted:[...muted],off:[...off],own:Object.fromEntries(Object.entries(own).map(([i,b])=>[i,pack(b,4)])),loop:loopBuf&&grid[CHOP].some(v=>v)?pack(loopBuf,30):null};
+const audio=(await renderBeat()).getChannelData(0),pcm=new Int16Array(audio.length);for(let n=0;n<audio.length;n++)pcm[n]=Math.max(-1,Math.min(1,audio[n]))*32767;
+const enc=new lamejs.Mp3Encoder(1,RATE,128),parts=[tag(JSON.stringify(data))];for(let n=0;n<pcm.length;n+=1152){const out=enc.encodeBuffer(pcm.subarray(n,n+1152));if(out.length)parts.push(new Uint8Array(out));if(n%(1152*200)===0)await new Promise(ok=>setTimeout(ok))}parts.push(new Uint8Array(enc.flush()));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));a.download='my-beat.mp3';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);saveSay('Saved my-beat.mp3. Look in your downloads.')}
+catch(err){saveSay('The MP3 could not be made on this device.')}button.disabled=false};
+$('openMp3').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>20e6)return saveSay('That file is too big to be a beat saved here.');
+try{const d=readTag(new Uint8Array(await f.arrayBuffer()));if(!d)return saveSay('This MP3 has no saved pattern. To use it as a loop, open “Chop your own loop.”');
+const parts=4*BARS*d.div,int=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+if(![3,4].includes(d.div)||!['minor','major'].includes(d.mode)||!int(d.root,11)||![1,2,4].includes(d.bars)||!Array.isArray(d.grid)||d.grid.length!==rows.length||!d.grid.every((r,i)=>Array.isArray(r)&&r.length===parts&&r.every(v=>int(v,i===CHOP?d.bars*4:1))))throw 0;
+initAudio();stopBeat();const sounds=Object.entries(d.own).filter(([i])=>int(+i,CHOP-1)).map(([i,o])=>[i,unpack(o)]),loop=d.loop?unpack(d.loop):null;
+Object.keys(own).forEach(i=>delete own[i]);sounds.forEach(([i,b])=>own[i]=b);loopBuf=loop;muted.clear();d.muted.forEach(i=>muted.add(i));off.clear();d.off.forEach(i=>off.add(i));
+$('bpm').value=d.bpm;$('bpm').oninput();$('keyRoot').value=d.root;$('keyMode').value=d.mode;$('loopBars').value=d.bars;d.grid.forEach((r,i)=>grids[d.div][i]=r.slice());sliceButtons();reset(d.div);
+[...$('stemBtns').children].forEach((b,s)=>{press(b,!off.has(s));b.textContent=`${STEMS[s]}: ${off.has(s)?'off':'on'}`});saveSay('Your beat is back. Keep building.')}
+catch(err){saveSay('This saved beat could not be opened.')}};
+sliceButtons();reset(4);
 /* gan */
 let real,fake,round;
 function gan(reset){if(reset){real=Math.random()*360|0;fake=(real+180)%360;round=0}
