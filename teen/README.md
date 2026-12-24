@@ -13,7 +13,7 @@ The site for younger students (grades 2 to 4) is [one folder up](../README.md).
 | Tab | What students do | You + AI activities woven in |
 |---|---|---|
 | Start | Big idea and a picture word bank of 18 terms | |
-| Words | Next word and token prediction, hallucinations, chatbot cast party, sticky note truth test | Bid for care, discernment, check it then ask early |
+| Words | Next word and token prediction, hallucinations, chatbot cast party, sticky note truth test | Bid for care, discernment, check it then ask early, know it to catch it (fact check, debug, flag bias), small now or big later |
 | Seeing | Confidence ratings, binary pixels, pretend camera classifier, style sorter, wrong labels | Edited photo in the group chat, retraining after a setback |
 | Picks | Pretend reels, weights, Story ranking, "The Score" | Body and mind check-in, five senses break |
 | Make | 8 bar beat lab, GAN, exam and hiring arms races | Skills a screener can miss |
@@ -130,3 +130,8 @@ Monica Leslie chose the topics, teen audience, reading level and Studio Ghibli i
 Code is under the [MIT License](../LICENSE). Lesson text, this README and pictures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: Monica Leslie, 2026.
 
 Much of this project was drafted by AI. Copyright may not cover material with no human authorship, so these licenses apply to whatever rights Monica Leslie holds.
+
+## Change notes
+
+- New subtitle: "Test it on the bench, try it in life."
+- Added two Words tab activities so students see why knowing a subject matters and why asking early keeps a problem small. The math timeline is a made-up example.
