@@ -168,3 +168,4 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 
 - Story added: Gardener Rosa goes from a first model to fair data, one tab at a time.
 - Story added to How the Web Works: each tab follows one order, from Jo asking for a popcorn page to the finished page.
+- Train a Model: the Python code now has a plain walk-through, a labeled iris picture and three real rows of flower data.

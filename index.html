@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teach Your Machine! – Learn How Machines Learn</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="cover">
@@ -181,7 +181,7 @@
   <div class="card">
     <h2>3. Train a Model</h2>
     <p class="big">Now you teach your machine to know 3 kinds of iris flowers.</p>
-    <p>We give it 150 flowers. Each one has its <b>petal size</b> and its <b>name</b>. The computer looks for a pattern.</p>
+    <p>We give it 150 flowers. Each one has <b>4 size numbers</b> and its <b>name</b>. The computer looks for a pattern.</p>
     <div class="bar" role="progressbar" aria-label="Lesson 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="train"></div></div>
   </div>
   <div class="card">
@@ -210,8 +210,25 @@
     <p>Why? If the computer sees the test flowers first, it can just remember their names. That is not real learning!</p>
   </div>
   <div class="card">
+    <h3>Meet the iris flower</h3>
+    <figure class="iris"><div><img src="iris.jpg" width="900" height="900" alt="A purple iris. Three petals stand up and three sepals hang down." loading="lazy"><span style="left:74%;top:25%">Petal</span><span style="left:50%;top:75%">Sepal</span></div></figure>
+    <p>A <b>petal</b> is a colorful part of a flower. A <b>sepal</b> is an outer part that covers the flower bud. On an iris, the petals stand up and the sepals hang down. Sepals look a lot like petals!</p>
+    <p>Someone measured how <b>long</b> and how <b>wide</b> they are, in <b>centimeters</b> (cm). A centimeter is about as wide as a fingernail. Here are 3 of the 150 flowers:</p>
+    <table class="rows"><tr><th>Size (cm)</th><th>setosa</th><th>versicolor</th><th>virginica</th></tr><tr><th>Petal long</th><td>1.4</td><td>4.7</td><td>6.0</td></tr><tr><th>Petal wide</th><td>0.2</td><td>1.4</td><td>2.5</td></tr><tr><th>Sepal long</th><td>5.1</td><td>7.0</td><td>6.3</td></tr><tr><th>Sepal wide</th><td>3.5</td><td>3.2</td><td>3.3</td></tr></table>
+    <p><b>Look:</b> which number is very different for setosa?</p>
+    <p class="small">The picture shows a garden iris. The 3 kinds in the data look a bit different. Grown-ups: facts from the <a href="https://www.fs.usda.gov/wildflowers/beauty/iris/flower.shtml">U.S. Forest Service</a> and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn</a>.</p>
+  </div>
+  <div class="card">
+    <h3>What does the code do?</h3>
+    <p><b>Code</b> is a list of steps for the computer. We use a code language called <b>Python</b>. Read the 5 parts before you run it. A line that starts with <b>#</b> is a note for people. The computer skips it.</p>
+<div class="part"><h4>1. Get the flowers</h4><pre><code>from sklearn.datasets import load_iris
+flowers = load_iris()</code></pre><p><b>import</b> means “bring in a tool.” This opens the list of 150 flowers. The computer writes each name as a number: 0 is setosa, 1 is versicolor, 2 is virginica.</p></div><div class="part"><h4>2. Make two garden beds</h4><pre><code>study_x, test_x, study_y, test_y = train_test_split(
+    flowers.data, flowers.target, test_size=0.2)</code></pre><p>This mixes the flowers and splits them. <b>x</b> means the 4 sizes. <b>y</b> means the names. <b>0.2</b> means 2 out of every 10 go to the test. So 120 flowers are for study and 30 are for the test.</p></div><div class="part"><h4>3. Pick a way to learn</h4><pre><code>model = DecisionTreeClassifier()</code></pre><p>A <b>decision tree</b> sorts by asking yes-or-no questions. Here is one question it might ask:</p><div class="tree"><b>Is the petal shorter than 2.5 cm?</b><div><span>Yes: it is setosa</span><span>No: ask another question</span></div></div></div><div class="part"><h4>4. Train</h4><pre><code>model.fit(study_x, study_y)</code></pre><p><b>fit</b> means “learn.” The tree looks at the study flowers and picks its questions.</p></div><div class="part"><h4>5. Take the test</h4><pre><code>score = model.score(test_x, test_y)
+print("Right answers:", round(score * 100), "out of 100")</code></pre><p>The model names the 30 flowers it did not study. The computer counts how many are right. It turns that into a number out of 100. <b>print</b> shows it on the screen.</p></div>
+  </div>
+  <div class="card">
     <p class="helper">📱 <b>On a phone or iPad?</b> Tap <b>Copy code</b> to save it. The code only runs on a laptop or desktop computer.</p>
-    <p class="helper">👩‍🏫 Do this with a grown-up. First, get the tools. Type in the terminal:</p>
+    <p class="helper">👩‍🏫 Do this with a grown-up. First, get the tools. <b>scikit-learn</b> is a free box of learning tools. <b>pip install</b> adds it to your computer. Type in the terminal:</p>
     <pre><button class="copy">Copy</button><code>pip install scikit-learn</code></pre>
     <div class="step"><input type="checkbox" id="r1" data-l="train"><label for="r1"><b>Write the planting plan.</b> Make a file named <code>flowers.py</code>. Put this inside:</label></div>
 <pre><button class="copy">Copy</button><code># 1. Get the flowers
