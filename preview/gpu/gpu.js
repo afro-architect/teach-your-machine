@@ -1,3 +1,8 @@
+const all=s=>[...document.querySelectorAll(s)];
+function show(k){all('section').forEach(x=>x.hidden=x.id!=='p-'+k);all('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===k));scrollTo(0,0)}
+all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+function find(){const q=document.getElementById('find').value.trim().toLowerCase(),c=all('.word');let n=0;c.forEach(w=>{w.hidden=!w.textContent.toLowerCase().includes(q);if(!w.hidden)n++});document.getElementById('found').textContent=n?`Showing ${n} of ${c.length} words.`:'No word found. Tap Show all words.'}
+document.getElementById('find').oninput=find;document.getElementById('findAll').onclick=()=>{document.getElementById('find').value='';find()};find();
 (()=>{const $=id=>document.getElementById(id),mk=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e},press=(all,one)=>all.forEach(b=>b.setAttribute('aria-pressed',b===one));
 let job='paint',timers=[];
 const jobs=[...document.querySelectorAll('#jobs .chip')];
