@@ -78,7 +78,7 @@ dict(k='js',n='Move Floor',sub='JavaScript: make it move',col='#ffa94d',img='bjs
  learn=['JavaScript waits for an event, like a tap.','Then it does the tasks inside the { } marks, one by one.'],
  syntax=[c([('p','start'),('b','.addEventListener('),('o','"click"'),('r',', '),('b','() => '),('y','{'),('n',''),('p','  wave'),('b','()'),('y',';'),('n',''),('y','}'),('b',')'),('y',';')]),'<p>Read it like this: when start is clicked, wave. <b>wave()</b> is a task we made for this bot.</p>'],
  src=[MDN('Web/API/EventTarget/addEventListener','MDN: events')],
- paper=('Code the move','<p>Cut out the blocks. Line up three or more. One kid is the bot and does them in order.</p><div class="cut"><span>WHEN tap</span><span>wave</span><span>step</span><span>spin</span><span>blink</span><span>stop</span></div><p>Draw your bot before and after:</p><div class="draw two"></div>')),
+ paper=('Code the move','<p>Cut out the blocks. Line up three or more. One kid is the bot and does them in order.</p><div class="cut"><span>WHEN tap</span><span>wave</span><span>light up</span><span>spin</span><span>blink</span><span>stop</span></div><p>Draw your bot before and after:</p><div class="draw two"></div>')),
 dict(k='python',n='Stock Room',sub='Python: run the stock',col='#3ddc84',img='bpython',alt='A helper robot pulls a bin of parts from a shelf.',
  idea='Python runs the stock room. It can keep a list of parts, add to it, and get things back. On websites, it often works on the server, out of sight.',
  learn=['A <b>list</b> keeps things in order, inside [ ].','Python starts counting at 0.','Spaces at the start of a line matter.'],
@@ -103,7 +103,7 @@ secs=''
 for i,s in enumerate(ST,1):
     secs+=f'<section id="p-{s["k"]}" aria-label="{s["n"]}" hidden style="--room:{s["col"]}"><p class="tag">Room {i} · {s["sub"]}</p><h2 tabindex="-1">{s["n"]}</h2><img class="hero" src="img/{s["img"]}.jpg" width="720" height="720" alt="{s["alt"]}"><p class="idea">{s["idea"]}</p><ul class="learn">{"".join(f"<li>{x}</li>" for x in s["learn"])}</ul><div class="slip"><h3>How it is written</h3>{"".join(s["syntax"])}</div><div class="play">{PLAY[s["k"]]}</div>{src(s["src"])}</section>'
 HEAD=lambda t,css:f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{t}</title><link rel="stylesheet" href="{css}"></head>'
-open('index.html','w').write(HEAD('How Code Works','code.css?v=7')+f'<body><header><h1>How Code Works</h1><p>Build a Bot Store</p></header><main>{home}{secs}</main><nav id="dock" hidden aria-label="Rooms"><button type="button" id="back">Back</button><button type="button" data-go="home">Map</button><button type="button" id="fwd">Next</button></nav><script src="code.js?v=92"></script></body></html>')
+open('index.html','w').write(HEAD('How Code Works','code.css?v=9')+f'<body><header><h1>How Code Works</h1><p>Build a Bot Store</p></header><main>{home}{secs}</main><nav id="dock" hidden aria-label="Rooms"><button type="button" id="back">Back</button><button type="button" data-go="home">Map</button><button type="button" id="fwd">Next</button></nav><script src="code.js?v=10"></script></body></html>')
 sheets=f'<div class="sheet"><h1>How Code Works</h1><p class="name">Name: ____________________</p><h2>What is code?</h2><p>{DEF}</p><p>Write 3 steps to stack three blocks. A partner follows just what you wrote.</p><ol class="lines"><li></li><li></li><li></li></ol></div>'
 for i,s in enumerate(ST,1):
     t,body=s['paper']

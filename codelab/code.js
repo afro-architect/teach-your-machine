@@ -49,9 +49,9 @@ function drawCss(){const code=[['b','.block'],['y',' {'],['n']];for(const [p,v] 
 /* 5 js */
 let prog=[],runId=0;
 $('jsView').append(bot(FULL.concat()));
-function drawJs(){$('prog').replaceChildren(...(prog.length?prog.map((m,i)=>el('span',`${i+1}. ${m}`,'snap')):[el('span','No blocks yet.')]));
+function drawJs(){$('prog').replaceChildren(...(prog.length?prog.map((m,i)=>el('span',`${i+1}. ${m==='lightUp'?'light up':m}`,'snap')):[el('span','No blocks yet.')]));
  const code=[['p','start'],['b','.addEventListener('],['o','"click"'],['r',', '],['b','async () => '],['y','{'],['n']];prog.forEach(m=>code.push(['b','  await '],['p',m],['b','()'],['y',';'],['n']));code.push(['y','}'],['b',')'],['y',';']);paint($('jsCode'),code)}
-['wave','spin','roll','blink'].forEach(m=>$('moves').append(btn(m,()=>{if(prog.length<6)prog.push(m);drawJs()})));
+['wave','spin','roll','blink','lightUp'].forEach(m=>$('moves').append(btn(m==='lightUp'?'light up':m,()=>{if(prog.length<6)prog.push(m);drawJs()})));
 $('wipe').onclick=()=>{runId++;prog=[];drawJs();$('jsView').firstElementChild.className='bot'};
 $('run').onclick=async()=>{const id=++runId,b=$('jsView').firstElementChild;for(const m of prog){b.className='bot';void b.offsetWidth;b.className='bot '+m;await new Promise(r=>setTimeout(r,850));if(id!==runId)return}b.className='bot'};
 drawJs();
