@@ -33,10 +33,10 @@ label{display:block;margin:10px 0 4px}select{width:100%}
 .bot{display:flex;flex-direction:column;align-items:center;padding-top:14px}
 .block{--c:#e8eef7;position:relative;width:110px;border-radius:40px;background-color:var(--c);background-image:radial-gradient(ellipse at 32% 22%,rgba(255,255,255,.85),rgba(255,255,255,0) 48%);box-shadow:inset -10px -12px 18px rgba(10,20,50,.38),inset 6px 6px 12px rgba(255,255,255,.45),0 8px 10px rgba(0,0,0,.45);margin-top:8px}
 .block.face{height:86px}
-.face::after{content:"";position:absolute;left:14%;right:14%;top:22px;height:42px;border-radius:22px;background:radial-gradient(circle at 30% 45%,#6ff3ff 0 6px,transparent 7px),radial-gradient(circle at 70% 45%,#6ff3ff 0 6px,transparent 7px),radial-gradient(ellipse 14px 6px at 50% 82%,#6ff3ff 90%,transparent),linear-gradient(#26304f,#070b1a);box-shadow:inset 0 3px 6px #000,0 1px 1px rgba(255,255,255,.7)}
+.face::after{content:"";position:absolute;left:14%;right:14%;top:22px;height:42px;border-radius:22px;background:radial-gradient(ellipse 14px 6px at 50% 82%,#6ff3ff 90%,transparent),linear-gradient(#26304f,#070b1a);box-shadow:inset 0 3px 6px #000,0 1px 1px rgba(255,255,255,.7)}
 .mid{display:flex;justify-content:center;align-items:flex-start;gap:3px}
 .block.chest{height:104px;border-radius:40px}
-.chest::after{content:"";position:absolute;left:50%;top:28px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#6ff3ff 35%,#1577a8);box-shadow:0 0 0 5px rgba(10,20,50,.25),0 0 14px #6ff3ff}
+.chest::after{content:"";position:absolute;left:50%;top:28px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9bc4d2,#2f6f86 45%,#12394d);box-shadow:0 0 0 5px rgba(10,20,50,.25)}
 .block.arm{width:30px!important;height:96px;margin-top:20px}
 .arm::after{content:"";position:absolute;left:-3px;bottom:-10px;width:36px;height:34px;border-radius:50%;background:inherit;box-shadow:inset -6px -7px 10px rgba(10,20,50,.4),inset 4px 4px 7px rgba(255,255,255,.55)}
 .arm.left{rotate:14deg;transform-origin:top}.arm.right{rotate:-14deg;transform-origin:top}
@@ -46,8 +46,14 @@ label{display:block;margin:10px 0 4px}select{width:100%}
 .face::before,.chest::before{content:"";position:absolute;top:-8px;left:50%;width:30px;height:12px;margin-left:-15px;border-radius:8px 8px 3px 3px;background:#8592ab;box-shadow:inset -4px -3px 5px rgba(0,0,0,.4)}
 .sortrow{border:2px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.sortrow b{display:block;margin-bottom:6px}
 #add button:disabled{opacity:.4}
-.wave .arm.left{animation:wave .8s}.spin{animation:spin .8s}.roll{animation:roll .8s}.blink .face{animation:flash .4s 2}
+.wave .arm.left{animation:wave .8s}.spin{animation:spin .8s}.roll{animation:roll .8s}.blink .face::before{animation:eyes .4s 2}
 @keyframes wave{25%,75%{rotate:55deg}50%{rotate:15deg}}@keyframes spin{to{transform:rotateY(360deg)}}@keyframes roll{50%{transform:translateX(90px)}}
 .snap{border:2px solid var(--orange);border-radius:6px;padding:6px 12px;font-family:ui-monospace,monospace}
 @media(prefers-reduced-motion:reduce){.bot,.bot .block{animation:none!important}}
-.face::before{display:none}.arm.left{margin-right:-9px}.arm.right{margin-left:-9px}.block.arm{margin-top:26px}
+.arm.left{margin-right:-9px}.arm.right{margin-left:-9px}.block.arm{margin-top:26px}
+
+/* eyes are their own layer so they can close */
+.block.face::before{content:"";display:block;position:absolute;z-index:1;top:22px;left:14%;right:14%;width:auto;height:42px;margin:0;border-radius:0;box-shadow:none;background:radial-gradient(circle at 30% 45%,#6ff3ff 0 6px,transparent 7px),radial-gradient(circle at 70% 45%,#6ff3ff 0 6px,transparent 7px);transform-origin:50% 45%}
+@keyframes eyes{40%,60%{transform:scaleY(.08)}}
+.lightUp .chest::after{animation:glow .8s}
+@keyframes glow{20%,85%{background:radial-gradient(circle at 38% 32%,#fff,#fff7a8 30%,#ffd21f);box-shadow:0 0 0 5px #ffe66b,0 0 34px 14px #ffd83d}}
