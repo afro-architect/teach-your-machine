@@ -102,7 +102,10 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
   game.replaceChildren(row,el('p',say,'clue'),big(next,()=>k<3?travel(k+1):see()))}
  const picks=(label,list,key,draw)=>{const row=el('div','','row');row.append(el('b',label));list.forEach(([v,name])=>{const b=btn(name,()=>{toy[key]=v;[...row.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});b.setAttribute('aria-pressed',toy[key]===v);row.append(b)});return row};
  const widget={
-  menu(pg){const im=el('img','','snack');im.src='img/popcorn.png';im.alt='Popcorn';const out=el('p');pg.append(im,btn('Pick popcorn',()=>out.textContent='Yum. You picked popcorn.','plain'),out)},
+  menu(pg){const screen=el('div','','screen'),v=el('video'),out=el('p');
+   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster='img/vid_popcorn.jpg';v.src='img/clip_popcorn.mp4';v.setAttribute('aria-label','A boy eats popcorn at the movies');
+   out.setAttribute('aria-live','polite');screen.append(v);
+   pg.append(screen,btn('Pick popcorn',()=>{out.textContent='Yum. You picked popcorn.';v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})},'plain'),out)},
   toy(pg){const NS='http://www.w3.org/2000/svg',box=el('div'),say=el('p');
    const mk=(t,a,to)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);to.append(e);return e};
    /* each letter is one block space: C top, H head, E eye, B body, Y belly, F fin, T tail */
@@ -122,19 +125,15 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
       x+=n}})};
    const set=()=>draw(false);
    pg.append(box,say,btn('Snap it together again',()=>draw(true),'plain'),picks('Color',[['#3fb6a8','Teal'],['#f08a4b','Orange'],['#9b7ae0','Purple']],'body',set),picks('Fin',[['#ffd23f','Yellow'],['#ff6fae','Pink']],'fin',set),picks('Top',[['spikes','Spikes'],['crown','Crown']],'top',set),picks('Tail',[['curly','Curly'],['long','Long']],'tail',set));draw(true)},
-  video(pg){const V=[['dance','Rooftop dance','spark'],['puppy','Puppy and bubble','bubble'],['robot','Robot waters a plant','drop']];
-   const screen=el('div','','screen'),v=el('video'),fx=el('div','','fx'),cap=el('b'),row=el('div','','row');
-   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';screen.append(v,fx,cap);
-   const play=btn('',()=>{if(v.paused){fx.hidden=true;screen.classList.remove('after');if(v.ended)v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()},'plain'),heart=btn('',()=>{loved.has(vid)?loved.delete(vid):loved.add(vid);like()},'plain');
+  video(pg){const V=[['dance','Rooftop dance'],['puppy','Puppy and bubble'],['robot','Robot waters a plant']];
+   const screen=el('div','','screen'),v=el('video'),cap=el('b'),row=el('div','','row');
+   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';screen.append(v,cap);
+   const play=btn('',()=>{if(v.paused){if(v.ended)v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()},'plain'),heart=btn('',()=>{loved.has(vid)?loved.delete(vid):loved.add(vid);like()},'plain');
    const like=()=>{heart.textContent=loved.has(vid)?'♥ Liked':'♡ Like';heart.setAttribute('aria-pressed',loved.has(vid))};
    v.onplay=()=>play.textContent='Pause';v.onpause=()=>play.textContent=v.ended?'Play again':'Play';
-   v.onended=()=>{play.textContent='Play again';fx.hidden=false;screen.classList.add('after')};
-   function load(){const [f,name,kind]=V[vid];v.pause();v.poster=`img/vid_${f}.jpg`;v.src=`img/clip_${f}.mp4`;v.setAttribute('aria-label',name);cap.textContent=name;screen.className='screen';play.textContent='Play';
-    fx.className='fx '+kind;fx.hidden=true;fx.setAttribute('aria-hidden','true');fx.replaceChildren();
-    for(let n=0,N=kind==='drop'?7:14;n<N;n++){const d=el('i'),r=m=>(n*m%14)/14;
-     d.style.left=(kind==='drop'?60+(n*3%7)*1.9:6+r(5)*86)+'%';d.style.top=(kind==='spark'?5+r(9)*80:kind==='drop'?53+n%2*3:92)+'%';
-     d.style.animationDelay=`-${(kind==='drop'?n/7:r(11))*(kind==='bubble'?5:kind==='drop'?1:1.8)}s`;d.style.setProperty('--size',(kind==='bubble'?12+r(3)*28:kind==='spark'?10+r(3)*14:7)+'px');fx.append(d)}like()}
-   row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;load()},'plain'));pg.append(screen,row,el('p','Tap Play. When the video stops, watch what keeps moving.'));load()},
+   v.onended=()=>play.textContent='Play again';
+   function load(){const [f,name]=V[vid];v.pause();v.poster=`img/vid_${f}.jpg`;v.src=`img/clip_${f}.mp4`;v.setAttribute('aria-label',name);cap.textContent=name;screen.className='screen';play.textContent='Play';like()}
+   row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;load()},'plain'));pg.append(screen,row,el('p','Tap Play to watch. Tap Next for a new video.'));load()},
   music(pg){const M=[['Sleepy Moon','calm',[262,330,392,330,294,349,330,262],.5],['Soft Rain','calm',[392,330,294,262,294,330,294,262],.5],['Frog Hop','bouncy',[262,392,262,440,330,523,392,523],.22],['Sunny Skip','bouncy',[330,392,440,523,440,392,330,392],.22]];
    const now=el('p','No song is playing.'),rec=el('div','','rec');now.setAttribute('aria-live','polite');
    function start(i){hush();last=i;const [name,mood,notes,len]=M[i];now.textContent=`Playing: ${name}. It is a ${mood} song.`;
