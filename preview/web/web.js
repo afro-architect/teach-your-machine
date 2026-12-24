@@ -17,7 +17,7 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
 [['https://','This keeps your visit private on the way. It does not mean the site is good.'],['example.com','The domain name. It is like the name on the building.'],['/menu.html','The page. It is like one door in the building.']].forEach(([p,t])=>$('url').append(btn(p,b=>{all('#url .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('urlOut').textContent=t})));
 [['example.com','192.0.2.10'],['example.org','192.0.2.25'],['example.edu','192.0.2.44']].forEach(([n,ip])=>$('dns').append(btn(n,()=>$('dnsOut').textContent=`The number for ${n} is ${ip}.`)));
 /* path */
-[['browser','Your tablet','You ask for a page here.'],['wifi','Wi-Fi','Your ask goes through the air.'],['router','Router','This box sends it the right way.'],['cable','Long wires','It can go far. Even under the sea.'],['datacenter','Data center','A big building full of computers.'],['server','Server','It finds the page and sends it back.']].forEach(([img,name,text],i)=>{
+[['browser','Your tablet','You ask for a page here.'],['wifi','Wi-Fi','Your ask goes through the air.'],['router','Router','This box sends it to the right place.'],['cable','Long wires','It can go far. Even under the sea.'],['datacenter','Data center','A big building full of computers.'],['server','Server','It finds the page and sends it back.']].forEach(([img,name,text],i)=>{
  const b=btn('',()=>{$('pathOut').textContent=`Stop ${i+1}, ${name}: ${text}`;all('#path .word').forEach(x=>x.setAttribute('aria-current',x===b))},'word'),im=el('img');im.src=`img/${img}.jpg?v=4`;im.alt='';b.append(im,el('b',`${i+1}. ${name}`));$('path').append(b)});
 /* request simulation */
 const files={'menu.html':'<h1>Snack Menu</h1>\n<p>Mango cups: $2</p>\n<p>Popcorn: $1</p>','hours.html':'<h1>Hours</h1>\n<p>Open after school, 3 to 5.</p>'};
@@ -35,3 +35,23 @@ $('next').onclick=()=>{const f=$('addr').value,ok=f in files;
   $('bar').textContent='https://example.com/'+f;
   $('view').srcdoc=`<body style="font-family:sans-serif;background:${ok?color:'#eee'}">${ok?files[f]:'<h1>404</h1><p>Page not found.</p>'}`;$('next').disabled=true}
  step++};
+
+/* look inside the server: folders hold files, files make the page */
+{const on={words:false,looks:false,works:false,pics:false};
+ const c=(k,t)=>`<span class="c-${k}">${t}</span>`;
+ const F=[['words','Words','words.html','This file has the words. The img tag names a picture. src tells where to find it.',c('b','&lt;h1&gt;')+c('g','Snack Shop')+c('r','&lt;/h1&gt;')+'<br>'+c('b','&lt;img')+' '+c('p','src')+c('r','=')+c('o','"pictures/popcorn.png"')+' '+c('p','alt')+c('r','=')+c('o','"Popcorn"')+c('b','&gt;')],
+  ['pics','Pictures','popcorn.png','This is the popcorn picture.',''],
+  ['looks','Looks','looks.css','This file has the colors.',c('p','background')+c('r',':')+' '+c('o','yellow')+c('y',';')],
+  ['works','Works','works.js','This file makes the button work.',c('b','button')+c('r','.')+c('p','onclick')+' '+c('r','=')+' '+c('b','sayYum')]];
+ function draw(){const m=$('mini');m.replaceChildren();m.classList.toggle('styled',on.looks);
+  if(!on.words){m.append(el('p',on.pics?'The picture is in its folder. Add the Words file to show it.':on.looks?'A color, but no words yet.':on.works?'It can work, but there is nothing to tap yet.':'Nothing here yet. Open a folder.'));return}
+  const out=el('p');let pic;if(on.pics){pic=el('img','','snack');pic.src='img/popcorn.png';pic.alt='Popcorn'}else pic=el('p','Picture is missing. Open the Pictures folder.','missing');
+  m.append(el('h4','Snack Shop'),pic,el('p','Popcorn: $1'),btn('Pick popcorn',()=>out.textContent=on.works?'Yum. You picked popcorn.':'Nothing happens. Add the Works file.','plain'),out)}
+ F.forEach(([k,name,file,say,code])=>{const box=el('div','','folder-box'),inside=el('div','','inside');inside.hidden=true;
+  const head=btn('',b=>{inside.hidden=!inside.hidden;b.setAttribute('aria-expanded',!inside.hidden)},'folder');head.setAttribute('aria-expanded','false');
+  head.append(el('i'),el('b',name+' folder'));
+  const f=btn('',b=>{on[k]=!on[k];b.classList.toggle('used',on[k]);note.textContent=on[k]?say+(k==='pics'&&!on.words?' Add the Words file to show it.':' It is on the page. Tap again to take it off.'):'You took it off the page.';draw()},'file');
+  f.append(el('i'),el('span',file));
+  const src=el('code','','code');src.innerHTML=code;src.hidden=!code;const note=el('p','','small');
+  inside.append(f,src,note);box.append(head,inside);$('folders').append(box)});
+ draw();}
