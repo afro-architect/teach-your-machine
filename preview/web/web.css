@@ -35,7 +35,7 @@ input,select,textarea,.bar,#dnsOut{color:var(--orange)}.pack{border-color:var(--
 /* Spider-Verse inspired colors: ink violet, hot pink, electric blue. Colors only, no characters. */
 :root{--blue:#38d5ff;--green:#4dffa6;--red:#ff4d5e;--purple:#c58cff;--orange:#ff9f43;--yellow:#ffe14d;--pink:#ff3d9a}
 body{background:#0c0722 radial-gradient(rgba(255,61,154,.22) 1.4px,transparent 1.6px) 0 0/14px 14px;color:#f6f1ff}
-h1{color:#fff;text-shadow:-3px 0 var(--pink),3px 0 var(--blue)}h2,h3{color:var(--blue)}
+h1{color:#fff;text-shadow:none}h2,h3{color:var(--blue)}
 .card{background:#18103d;border-color:#4a3796;border-left:5px solid var(--yellow);box-shadow:5px 5px 0 var(--pink)}
 nav button,.chip,input,select,textarea,.word{background:#1d1447;border-color:#5b46b0}
 .word{border-top:4px solid var(--pink)}.fold,.bar{background:#251a57}.code{background:#070316}iframe{border-color:#4a3796}
