@@ -44,4 +44,4 @@ open('index.html','w').write(f'''<!DOCTYPE html>
 <nav role="tablist" aria-label="Lessons">{nav}</nav>
 <main>{main}</main>
 {HELP}
-<script src="lame.min.js"></script><script src="teen.js?v=20"></script></body></html>''')
+<script src="lame.min.js"></script><script src="teen.js?v=21"></script></body></html>''')
