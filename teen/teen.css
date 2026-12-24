@@ -56,3 +56,4 @@ dialog h3:focus{outline:none}
 .seq .r button:not(.name){font-weight:bold;font-size:13px}.seq .r button[aria-pressed=true]:not(.name){color:#fff}#slices .chip{min-width:52px}
 #openMp3{display:block;width:100%;min-height:44px;font:inherit}
 .word[hidden]{display:none}#topics{margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:420px}.tiles i{aspect-ratio:1;background:#e4e0ef;border-radius:3px}.tiles i.on{background:var(--a)}.tiles.small4{grid-template-columns:repeat(8,1fr);max-width:240px;margin-bottom:10px}input[type=range]{width:100%;min-height:44px}
