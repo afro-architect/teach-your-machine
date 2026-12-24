@@ -23,7 +23,7 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
 const files={'menu.html':'<h1>Snack Menu</h1>\n<p>Mango cups: $2</p>\n<p>Popcorn: $1</p>','hours.html':'<h1>Hours</h1>\n<p>Open after school, 3 to 5.</p>'};
 let color='#fff3d6',step=0;
 $('html').value=files['menu.html'];
-const cssText=()=>$('css').textContent=`Code for the color: background: ${$('color').value};`;$('color').onchange=cssText;cssText();
+const cssText=()=>$('css').innerHTML=`Code for the color: <code class="code"><span class="c-b">body</span> <span class="c-y">{</span> <span class="c-p">background</span><span class="c-r">:</span> <span class="c-o">${$('color').value}</span><span class="c-y">;</span> <span class="c-y">}</span></code>`;$('color').onchange=cssText;cssText();
 $('save').onclick=()=>{files['menu.html']=$('html').value;color=$('color').value;reset();$('saved').textContent='Saved. Go up and tap Next step.'};
 function reset(){step=0;$('steps').replaceChildren();$('packs').replaceChildren();$('next').disabled=false;$('bar').textContent='No page yet';$('view').srcdoc=''}
 $('again').onclick=reset;$('addr').onchange=reset;
