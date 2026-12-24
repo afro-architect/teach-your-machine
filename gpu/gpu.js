@@ -57,7 +57,7 @@ adds.forEach(b=>b.onclick=()=>{add=+b.dataset.add;press(adds,b);$('kern').textCo
 $('one').onclick=()=>{const i=order[next%order.length];next++;pick=i;run(i);paintPx();$('pxOut').textContent=`1 pixel changed: ${base[i][0]} + ${add} = ${now[i]}. 63 pixels still wait for their turn.`};
 $('bright').onclick=()=>{pick=null;base.forEach((_,i)=>run(i));paintPx();$('pxOut').textContent=add<50?'All 64 changed together. It is still hard to see. Try adding more.':add>150?'All 64 changed together. Now it is washed out and looks like day. Try adding less.':'All 64 changed together. Nia can see the yellow key, and it still looks like night. She opens the gate. Level fixed.'};
 $('dark').onclick=()=>{next=0;darken()};darken();
-[16,24,31].forEach(v=>{const b=mk('button',v);b.type='button';b.className='chip';b.onclick=()=>{const ok=v===24;$('sb').textContent=ok?'24':'?';$('sc').textContent=ok?'7':'?';$('sa').textContent=ok?'11':'?';
+[16,24,31].forEach(v=>{const b=mk('button',v);b.type='button';b.className='chip';b.onclick=()=>{const ok=v===24;$('sb').textContent=ok?'24':'?';$('sc').textContent=ok?'7':'?';
  $('sumOut').textContent=ok?'Yes: 8 + 15 + 1 = 24. The GPU scored Spot C too: 7. Spot B has the top score, so the guide says the key is there. Now light it up.':'Not yet. Multiply each pair, then add.'};$('sum').append(b)});
 function design(){const c=+$('cores').value,l=+$('lanes').value,area=c*.6+l*5,power=c*.5+l*6;$('coresV').textContent=c;$('lanesV').textContent=l;$('budget').textContent=`Space used: ${Math.round(area)} of 100. Power used: ${Math.round(power)} of 100.`;return{c,l,area,power}}
 $('cores').oninput=$('lanes').oninput=design;design();
