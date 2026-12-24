@@ -86,9 +86,9 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
 /* try it: pick, send, see */
 {const pages={menu:['Snack Menu','Mango cups: $2'],toy:['Build a Toy','Snap blocks to build a seahorse.'],video:['Short Videos','Play a video. Then tap Next.'],music:['Music Player','Tap a song to hear it.']};
  let color='#f1e5b4',pick='';
- const toy={body:'#3fb6a8',fin:'#ffd23f',top:'spikes',tail:'curly'};let vid=0,playing=false;const loved=new Set();let last=-1,audio=null;
+ const toy={body:'#3fb6a8',fin:'#ffd23f',top:'spikes',tail:'curly'};let vid=0;const loved=new Set();let last=-1,audio=null;
  const hush=()=>{if(audio){audio.close();audio=null}};
- all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{hush();playing=false;all('.screen').forEach(x=>x.classList.remove('play'))}));
+ all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{hush();all('.screen video').forEach(x=>x.pause())}));
  const game=$('game');
  const bar=k=>all('#stepbar li').forEach((l,i)=>l.setAttribute('aria-current',i===k));
  const big=(t,fn,cls='btn')=>btn(t,fn,cls+' big');
@@ -122,11 +122,19 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
       x+=n}})};
    const set=()=>draw(false);
    pg.append(box,say,btn('Snap it together again',()=>draw(true),'plain'),picks('Color',[['#3fb6a8','Teal'],['#f08a4b','Orange'],['#9b7ae0','Purple']],'body',set),picks('Fin',[['#ffd23f','Yellow'],['#ff6fae','Pink']],'fin',set),picks('Top',[['spikes','Spikes'],['crown','Crown']],'top',set),picks('Tail',[['curly','Curly'],['long','Long']],'tail',set));draw(true)},
-  video(pg){const V=[['dance','Rooftop dance'],['puppy','Puppy and bubble'],['robot','Robot waters a plant']];
-   const screen=el('div','','screen'),im=el('img'),cap=el('b'),row=el('div','','row');screen.append(im,cap);
-   const play=btn('',()=>{playing=!playing;draw()},'plain'),heart=btn('',()=>{loved.has(vid)?loved.delete(vid):loved.add(vid);draw()},'plain');
-   function draw(){const [f,name]=V[vid];im.src=`img/vid_${f}.jpg`;im.alt=name;cap.textContent=name;screen.className=`screen ${f}${playing?' play':''}`;play.textContent=playing?'Pause':'Play';heart.textContent=loved.has(vid)?'♥ Liked':'♡ Like';heart.setAttribute('aria-pressed',loved.has(vid))}
-   row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;draw()},'plain'));pg.append(screen,row,el('p','These are moving pictures made for play.'));playing=false;draw()},
+  video(pg){const V=[['dance','Rooftop dance','spark'],['puppy','Puppy and bubble','bubble'],['robot','Robot waters a plant','drop']];
+   const screen=el('div','','screen'),v=el('video'),fx=el('div','','fx'),cap=el('b'),row=el('div','','row');
+   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';screen.append(v,fx,cap);
+   const play=btn('',()=>{if(v.paused){fx.hidden=true;screen.classList.remove('after');if(v.ended)v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()},'plain'),heart=btn('',()=>{loved.has(vid)?loved.delete(vid):loved.add(vid);like()},'plain');
+   const like=()=>{heart.textContent=loved.has(vid)?'♥ Liked':'♡ Like';heart.setAttribute('aria-pressed',loved.has(vid))};
+   v.onplay=()=>play.textContent='Pause';v.onpause=()=>play.textContent=v.ended?'Play again':'Play';
+   v.onended=()=>{play.textContent='Play again';fx.hidden=false;screen.classList.add('after')};
+   function load(){const [f,name,kind]=V[vid];v.pause();v.poster=`img/vid_${f}.jpg`;v.src=`img/clip_${f}.mp4`;v.setAttribute('aria-label',name);cap.textContent=name;screen.className='screen';play.textContent='Play';
+    fx.className='fx '+kind;fx.hidden=true;fx.setAttribute('aria-hidden','true');fx.replaceChildren();
+    for(let n=0,N=kind==='drop'?7:14;n<N;n++){const d=el('i'),r=m=>(n*m%14)/14;
+     d.style.left=(kind==='drop'?60+(n*3%7)*1.9:6+r(5)*86)+'%';d.style.top=(kind==='spark'?5+r(9)*80:kind==='drop'?53+n%2*3:92)+'%';
+     d.style.animationDelay=`-${(kind==='drop'?n/7:r(11))*(kind==='bubble'?5:kind==='drop'?1:1.8)}s`;d.style.setProperty('--size',(kind==='bubble'?12+r(3)*28:kind==='spark'?10+r(3)*14:7)+'px');fx.append(d)}like()}
+   row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;load()},'plain'));pg.append(screen,row,el('p','Tap Play. When the video stops, watch what keeps moving.'));load()},
   music(pg){const M=[['Sleepy Moon','calm',[262,330,392,330,294,349,330,262],.5],['Soft Rain','calm',[392,330,294,262,294,330,294,262],.5],['Frog Hop','bouncy',[262,392,262,440,330,523,392,523],.22],['Sunny Skip','bouncy',[330,392,440,523,440,392,330,392],.22]];
    const now=el('p','No song is playing.'),rec=el('div','','rec');now.setAttribute('aria-live','polite');
    function start(i){hush();last=i;const [name,mood,notes,len]=M[i];now.textContent=`Playing: ${name}. It is a ${mood} song.`;
