@@ -10,17 +10,17 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(document.ge
 
 // Quizzes
 const Q={
-build:[["What is a model?",["A toy car","A rule that grows from examples","A kind of flower"],1,"Yes! A model is the rule the computer learns."],
+build:[["What is a model?",["A toy car","What the computer learns","A kind of flower"],1,"Yes! A model is the rule the computer learns."],
 ["Why do we test with NEW examples?",["To see if it really learned","To make it slower","To make it pretty"],0,"Right! New examples show if it really learned."],
 ["Which one is the model?",["The watering steps","The plant that grows"],1,"Yes! The model is what grows from learning."]],
 server:[["A server is like a…",["Toolshed where seeds are kept","Pillow","Shoe"],0,"Yes! You ask, and it sends things back."],
 ["What does localhost mean?",["Far away","This computer","The moon"],1,"Right! localhost means this computer."],
 ["How do you close the server?",["Yell at it","Close the terminal window","Turn off the lights"],1,"Yes! Closing the terminal window closes the toolshed."]],
-train:[["Why do we keep a test bed?",["So the computer can't just remember answers","Because we lost them","To save paper"],0,"Yes! The test needs flowers it has never seen."],
-["A model memorized every study flower. New flowers confuse it. This is…",["Just right","Too much remembering","Too little learning"],1,"Right! It remembered instead of learning the pattern."],
-["A machine only practiced with thirsty basil. What might it do to a succulent?",["Give it too much water","Know just what to do","Turn it into basil"],0,"Yes! It needs to practice with dry-loving plants too."]],
+train:[["Why do we keep a test bed?",["So it can't just know them by heart","Because we lost them","To save paper"],0,"Yes! The test needs flowers it has never seen."],
+["A model knows each study flower by heart. New flowers mix it up. This is…",["Just right","Too much knowing by heart","Too little learning"],1,"Right! It did not learn the pattern."],
+["A machine only saw basil. Basil likes a lot of water. What might it do to a succulent?",["Give it too much water","Know just what to do","Turn it into basil"],0,"Yes! It needs to practice with dry-loving plants too."]],
 bias:[["Robot only learned to pick red peppers. What happens with an orange pepper?",["It knows to pick it","It may not know to pick it","It turns red"],1,"Yes! It never learned about orange peppers."],
-["How can we make a model more fair?",["Use fewer examples","Add examples of everyone and test with lots of people","Never test it"],1,"Right! Include everyone, then test."]]};
+["How can we make a model more fair?",["Use fewer examples","Show it all kinds, then test with many people","Never test it"],1,"Right! Show all kinds, then test."]]};
 for(const L in Q){const box=document.getElementById('quiz-'+L);box.innerHTML='<h3>Quick check ✅</h3>';
 Q[L].forEach(([q,opts,ans,yay],qi)=>{const id=L+'q'+qi;const d=document.createElement('div');d.className='q';
 d.innerHTML=`<fieldset><legend>${qi+1}. ${q}</legend>${opts.map((o,oi)=>`<label><input type="radio" name="${id}" value="${oi}">${o}</label>`).join('')}</fieldset><p class="fb" aria-live="polite"></p>`;

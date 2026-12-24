@@ -61,7 +61,7 @@ dict(k='parts',n='Shop Window',sub='Parts you can see',col='#f0c93b',img='bshop'
  syntax=[c([('b','<h1>'),('g','Bot Store'),('r','</h1>'),('n',''),('b','<a '),('p','href'),('r','='),('o','"/parts"'),('b','>'),('g','Parts'),('r','</a>')]),'<p>The tag name tells what kind of part it is. <b>h1</b> is a big heading. <b>a</b> is a link.</p>'],
  src=[MDN('Glossary/UI','MDN: UI'),MDN('Web/HTML','MDN: HTML')],
  paper=('Label the store page',LABEL)),
-dict(k='html',n='Build Table',sub='HTML: how it is put together',col='#6ea8ff',img='bhtml',alt='Hands snap a block robot together in order.',
+dict(k='html',n='Build Table',sub='HTML: what goes where',col='#6ea8ff',img='bhtml',alt='Hands snap a block robot together in order.',
  idea='HTML is like the build steps for a block bot. It says which blocks there are, what fits inside what, and in what order.',
  learn=['HTML names each part.','Parts can fit inside other parts.','Parts show up in the order you write them.'],
  syntax=[c([('b','<body>'),('n',''),('b','  <div '),('p','class'),('r','='),('o','\"bot\"'),('b','>'),('n',''),('b','    <div '),('p','class'),('r','='),('o','\"face\"'),('b','>'),('r','</div>'),('n',''),('r','  </div>'),('n',''),('r','</body>')]),'<p>The face is inside the bot. The bot is inside the body. A <b>div</b> is a box that holds things.</p>'],
