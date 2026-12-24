@@ -18,7 +18,7 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
 [['snacks.example','192.0.2.10'],['library.example','192.0.2.25'],['soccer.example','192.0.2.44']].forEach(([n,ip])=>$('dns').append(btn(n,()=>$('dnsOut').textContent=`The number for ${n} is ${ip}.`)));
 /* path */
 [['browser','Your tablet','You ask for a page here.'],['wifi','Wi-Fi','Your ask goes through the air.'],['router','Router','This box sends it the right way.'],['cable','Long wires','It can go far. Even under the sea.'],['datacenter','Data center','A big building full of computers.'],['server','Server','It finds the page and sends it back.']].forEach(([img,name,text],i)=>{
- const b=btn('',()=>{$('pathOut').textContent=`Stop ${i+1}, ${name}: ${text}`;all('#path .word').forEach(x=>x.setAttribute('aria-current',x===b))},'word'),im=el('img');im.src=`img/${img}.jpg`;im.alt='';b.append(im,el('b',`${i+1}. ${name}`));$('path').append(b)});
+ const b=btn('',()=>{$('pathOut').textContent=`Stop ${i+1}, ${name}: ${text}`;all('#path .word').forEach(x=>x.setAttribute('aria-current',x===b))},'word'),im=el('img');im.src=`img/${img}.jpg?v=2`;im.alt='';b.append(im,el('b',`${i+1}. ${name}`));$('path').append(b)});
 /* request simulation */
 const files={'menu.html':'<h1>Snack Menu</h1>\n<p>Mango cups: $2</p>\n<p>Popcorn: $1</p>','hours.html':'<h1>Hours</h1>\n<p>Open after school, 3 to 5.</p>'};
 let color='#fff3d6',step=0;

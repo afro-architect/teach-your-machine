@@ -17,8 +17,8 @@ W=[('pair','browser','Browser','it asks','An app. You use it to see web pages.')
 ('send','code','Code','page rules','Words that tell a page what to show and how to look.')]
 TOPIC=[('pair','Ask and send'),('net','Internet'),('addr','Names'),('real','Real stuff'),('send','Parts')]
 def card(t,b): return f'<div class="card"><h3>{t}</h3>{b}</div>'
-bank=''.join(f'<button type="button" class="word" data-topic="{k}" data-go="{k}"><img src="img/{i}.jpg" width="360" height="360" alt="" loading="lazy"><b>{n}</b><em>{s}</em><span>{d}</span></button>' for k,i,n,s,d in W)
-def pics(*n): return '<div class="pair">'+''.join(f'<img src="img/{x}.jpg" width="360" height="360" alt="">' for x in n)+'</div>'
+bank=''.join(f'<button type="button" class="word" data-topic="{k}" data-go="{k}"><img src="img/{i}.jpg?v=2" width="360" height="360" alt="" loading="lazy"><b>{n}</b><em>{s}</em><span>{d}</span></button>' for k,i,n,s,d in W)
+def pics(*n): return '<div class="pair">'+''.join(f'<img src="img/{x}.jpg?v=2" width="360" height="360" alt="">' for x in n)+'</div>'
 MDN='<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN</a>'
 CF='<a href="https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/">Cloudflare</a>'
 ITU='<a href="https://www.itu.int/itu-d/reports/statistics/global-connectivity-report-2025/">ITU</a>'
@@ -33,4 +33,4 @@ P['send']=card('1. Ask for a page','<label for="addr">Pick a page</label><select
 tabs=[('home','Start'),('pair','Ask &amp; Send'),('net','Internet'),('addr','Addresses'),('real','Real Stuff'),('send','Try It')]
 nav=''.join(f'<button type="button" id="t-{k}" data-tab="{k}" aria-pressed="{str(k=="home").lower()}">{n}</button>' for k,n in tabs)
 main=''.join(f'<section id="p-{k}" aria-label="{n}"{"" if k=="home" else " hidden"}>{P[k]}</section>' for k,n in tabs)
-open('index.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How the Web Works</title><link rel="stylesheet" href="web.css"></head><body><header><h1>How the Web Works</h1><p>You ask. A computer sends. You see it.</p></header><nav aria-label="Lessons">{nav}</nav><main>{main}</main><script src="web.js"></script></body></html>')
+open('index.html','w').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How the Web Works</title><link rel="stylesheet" href="web.css?v=2"></head><body><header><h1>How the Web Works</h1><p>You ask. A computer sends. You see it.</p></header><nav aria-label="Lessons">{nav}</nav><main>{main}</main><script src="web.js?v=2"></script></body></html>')
