@@ -125,4 +125,5 @@ figure{margin:0}figcaption{font-size:.85em;line-height:1.4}
 .meter{margin:4px 0}.meter div.over{background:var(--red)}
 .town{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;padding:8px;background:#030a08;border-radius:12px}.town i{aspect-ratio:3/4;border-radius:50% 50% 2px 2px;background:#24342d}.town i.lit{background:#ffd56b;box-shadow:0 0 5px #ffd56b}
 
-.pxwrap{position:relative;max-width:360px;margin:10px 0}.pxwrap .scenepx{margin:0}#keyIcon{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+
+.callout{margin:10px 0}.callout div{position:relative;overflow:hidden;border-radius:12px}.callout img{display:block;width:100%;height:auto}.callout i{position:absolute;border:3px solid #ffd56b;border-radius:3px;box-shadow:0 0 0 2px #000}.callout figcaption,.zoomlab{font-size:.8em;margin:6px 0}.scenepx{grid-template-columns:repeat(16,1fr);border-color:#ffd56b;gap:1px}

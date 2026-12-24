@@ -32,4 +32,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - All tabs now follow one story: Nia's night bakery, the locked gate and the slow lights, with a button to the next stop.
 - Chip Designer and Tested or built? had no context or pictures. They now follow the town lights story, with a chip diagram, two pictures and reasons for each answer.
 
-- The key in the dark picture was two yellow squares and did not read as a key. It is now drawn as a key shape that gets brighter with the light.
+- The key in the dark picture was two yellow squares and did not read as a key. A drawn key icon was tried first. It is now a zoomed box from a detailed picture of the locked gate. 64 pixels turned the real key into a blur, so the zoom uses 256 pixels (16 by 16).
