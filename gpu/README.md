@@ -9,3 +9,12 @@ Fix: the Chip card first called a chip "a tiny circuit board," which was wrong. 
 Not tested yet: real phones and tablets, and use with students.
 
 Added the six code annotation colors from the earlier code lessons to the buttons, labels and headings, plus a color key card, so students meet them before writing code.
+
+## Rework: Paint Race and pixel game
+
+- The race moved every 0.09 seconds, too fast to see. It now moves one tick per tap, or one every 1.4 seconds, with numbers on finished squares.
+- Added a short video of two baking teams and a plain "what one square means" list.
+- The video does not show exact speeds or 32 bakers, so the page says the boards keep the exact count. The last two seconds were cut because both teams cheered together, which looked like a tie.
+- The first video request failed with a connection error. The second worked.
+- The pixel game had no role or reason. Students now brighten a too-dark game level to find a key.
+- Checked in a phone-sized browser. Not tested on a real phone or with students.

@@ -4,18 +4,43 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-go]')
 function find(){const q=document.getElementById('find').value.trim().toLowerCase(),c=all('.word');let n=0;c.forEach(w=>{w.hidden=!w.textContent.toLowerCase().includes(q);if(!w.hidden)n++});document.getElementById('found').textContent=n?`Showing ${n} of ${c.length} words.`:'No word found. Tap Show all words.'}
 document.getElementById('find').oninput=find;document.getElementById('findAll').onclick=()=>{document.getElementById('find').value='';find()};find();
 (()=>{const $=id=>document.getElementById(id),mk=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e},press=(all,one)=>all.forEach(b=>b.setAttribute('aria-pressed',b===one));
-let job='paint',timers=[];
+let job='paint',t=0,timer=null;
 const jobs=[...document.querySelectorAll('#jobs .chip')];
-function reset(){timers.forEach(clearInterval);const n=job==='paint'?64:16;['cpuG','gpuG'].forEach(g=>$(g).replaceChildren(...Array.from({length:n},()=>mk('i'))));$('cpuT').textContent=$('gpuT').textContent=$('raceOut').textContent=''}
+/* pretend time: a CPU baker takes 1 tick per cupcake, a GPU baker takes 3. A cake step needs the one before it. */
+const size=()=>job==='paint'?64:8;
+const team={cpu:{n:4,ticks:1,name:'CPU'},gpu:{n:32,ticks:3,name:'GPU'}};
+const per=k=>job==='chain'?1:team[k].n;
+const done=(k,at)=>Math.min(size(),Math.floor(at/team[k].ticks)*per(k));
+const end=k=>Math.ceil(size()/per(k))*team[k].ticks;
+const last=()=>Math.max(end('cpu'),end('gpu'));
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play slowly'}
+function draw(){for(const k of ['cpu','gpu']){const d=done(k,t),before=done(k,Math.max(0,t-1)),g=$(k+'G');
+ [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';c.textContent=on?(Math.floor(i/per(k))+1)*team[k].ticks:''});
+ $(k+'T').textContent=d===size()?`Done at tick ${end(k)}`:t===0?`0 of ${size()}`:d>before?`+${d-before} now: ${d} of ${size()}`:`Working: ${d} of ${size()}`}
+ $('tick').textContent=`Tick ${t}`;
+ $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins.`;
+ $('step').disabled=$('play').disabled=t>=last()}
+function reset(){stop();t=0;['cpuG','gpuG'].forEach(g=>{$(g).className='board'+(job==='chain'?' cake':'');$(g).replaceChildren(...Array.from({length:size()},()=>mk('i')))});
+ $('jobInfo').textContent=job==='paint'?'Any baker can frost any cupcake at any time.':'Mix, pour, bake, cool and so on. Each square is one step, and it must wait for the step before it.';draw()}
+const tickOnce=()=>{if(t<last()){t++;draw()}if(t>=last())stop()};
 jobs.forEach(b=>b.onclick=()=>{job=b.dataset.job;press(jobs,b);reset()});
-/* pretend time: a CPU worker takes 1 tick per square, a GPU worker takes 3. A recipe step needs the one before it. */
-function go(grid,label,workers,ticks){const cells=[...$(grid).children],each=job==='chain'?1:workers;let done=0,t=0;
- timers.push(setInterval(()=>{t++;if(t%ticks===0)for(let i=0;i<each&&done<cells.length;i++)cells[done++].className='on';$(label).textContent=`(time: ${t})`;
-  if(done===cells.length){clearInterval(this_);$(raceId).textContent=job==='paint'?'The GPU wins. Many squares can be painted at once.':'The CPU wins. Each step waits for the one before, so extra workers just stand around.'}},90));const this_=timers[timers.length-1],raceId='raceOut'}
-$('race').onclick=()=>{reset();go('cpuG','cpuT',4,1);go('gpuG','gpuT',32,3)};reset();
-const tones=Array.from({length:32},(_, i)=>25+((i*7)%4)*9);let lit=false;
-tones.forEach(()=>$('px').append(mk('i')));const paint=()=>[...$('px').children].forEach((c,i)=>c.style.background=`hsl(20 65% ${tones[i]+(lit?28:0)}%)`);paint();
-$('bright').onclick=()=>{lit=!lit;paint();$('bright').textContent=lit?'Undo':'Brighten all'};
+$('step').onclick=()=>{stop();tickOnce()};$('again').onclick=reset;
+$('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';tickOnce();if(t<last())timer=setInterval(tickOnce,1400)};
+all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{stop();$('raceVid').pause()}));reset();
+/* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
+const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
+const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[60,'48 95%']};
+const base=art.join('').split('').map(c=>look[c]);let add=90,now,pick=null;
+const px=$('px'),adds=[...document.querySelectorAll('#adds .chip')];
+base.forEach((_,i)=>{const c=mk('button');c.type='button';c.onclick=()=>{$('pxOut').textContent=`This pixel’s brightness is ${now[i]}.`};px.append(c)});
+function paintPx(){[...px.children].forEach((c,i)=>{c.style.background=`hsl(${base[i][1]} ${Math.round(now[i]/255*100)}%)`;c.className=i===pick?'pick':'';c.setAttribute('aria-label',`Pixel ${i+1}, brightness ${now[i]}`)})}
+function darken(){now=base.map(b=>b[0]);pick=null;paintPx();$('pxOut').textContent='Too dark. Can you spot the key? Tap a pixel to read its number.'}
+let next=0;const order=[53,54,44,6];
+const run=i=>now[i]=Math.min(255,base[i][0]+add);
+adds.forEach(b=>b.onclick=()=>{add=+b.dataset.add;press(adds,b);$('kern').textContent=`old + ${add}`;next=0;darken()});
+$('one').onclick=()=>{const i=order[next%order.length];next++;pick=i;run(i);paintPx();$('pxOut').textContent=`1 pixel changed: ${base[i][0]} + ${add} = ${now[i]}. 63 pixels still wait for their turn.`};
+$('bright').onclick=()=>{pick=null;base.forEach((_,i)=>run(i));paintPx();$('pxOut').textContent=add<50?'All 64 changed together. It is still hard to see. Try adding more.':add>150?'All 64 changed together. Now it is washed out and looks like day. Try adding less.':'All 64 changed together. You can see the yellow key, and it still looks like night.'};
+$('dark').onclick=()=>{next=0;darken()};darken();
 [13,16,24].forEach(v=>{const b=mk('button',v);b.type='button';b.className='chip';b.onclick=()=>$('sumOut').textContent=v===16?'Yes: 8 + 5 + 3 = 16.':'Not yet. Multiply each pair, then add.';$('sum').append(b)});
 function design(){const c=+$('cores').value,l=+$('lanes').value,area=c*.6+l*5,power=c*.5+l*6;$('coresV').textContent=c;$('lanesV').textContent=l;$('budget').textContent=`Space used: ${Math.round(area)} of 100. Power used: ${Math.round(power)} of 100.`;return{c,l,area,power}}
 $('cores').oninput=$('lanes').oninput=design;design();
