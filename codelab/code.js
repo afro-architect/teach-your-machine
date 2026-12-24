@@ -56,22 +56,24 @@ $('wipe').onclick=()=>{runId++;prog=[];drawJs();$('jsView').firstElementChild.cl
 $('run').onclick=async()=>{const id=++runId,b=$('jsView').firstElementChild;for(const m of prog){b.className='bot';void b.offsetWidth;b.className='bot '+m;await new Promise(r=>setTimeout(r,850));if(id!==runId)return}b.className='bot'};
 drawJs();
 /* 6 python */
-let shelf=[];
+let shelf=[],loopId=0;
 const PARTS={face:'face',chest:'chest',arm:'arms arm',wheel:'wheels'};
 const pic=n=>{const w=el('span',null,'pic'),b=el('span',null,'block '+PARTS[n]);b.setAttribute('aria-hidden','true');w.append(b);return w};
-const py=(code,says)=>{$('pyCode').textContent=code;$('pyOut').textContent=says};
-let loopId=0;
-function boxes(hit=-1){$('shelf').replaceChildren(...Array.from({length:4},(_,i)=>{const n=shelf[i],b=btn('',()=>get(i),'bin'+(i===hit?' on':''));
- b.append(el('b',`bin ${i}`),n?pic(n):el('span',null,'pic'),el('span',n||'empty'));return b}))}
-const bench=(list,say)=>{$('bench').replaceChildren(...list.map(pic));$('benchSay').textContent=say};
-function get(i){loopId++;boxes(i);const n=shelf[i];
- if(!n){bench([],`Bin ${i} is empty. Put a part away first.`);return py(`print(shelf[${i}])`,'IndexError: there is nothing in that bin.')}
- bench([n],`Python got the ${n} from bin ${i}. It stays on the shelf too.`);py(`print(shelf[${i}])`,n)}
-Object.keys(PARTS).forEach(n=>{const b=btn('',()=>{loopId++;if(shelf.length>3){$('benchSay').textContent='The shelf is full. Tap Empty the shelf to start again.';return}
-  shelf.push(n);boxes(shelf.length-1);bench([],`You put the ${n} in bin ${shelf.length-1}.`);py(`shelf.append("${n}")`,`Added "${n}" to the end of the list.`)},'partbtn');
- b.append(pic(n),el('span',n));$('stash').append(b)});
-$('loop').onclick=async()=>{const id=++loopId;if(!shelf.length){bench([],'The shelf is empty. Put a part away first.');return py('for part in shelf:\n    print(part)','(nothing to show)')}
- bench([],'Python is getting each part.');py('for part in shelf:\n    print(part)','');
- for(let i=0;i<shelf.length;i++){boxes(i);$('bench').append(pic(shelf[i]));$('pyOut').textContent=shelf.slice(0,i+1).join('\n');await new Promise(r=>setTimeout(r,800));if(id!==loopId)return}
- boxes();$('benchSay').textContent='Python got every part, one at a time.'};
-$('reset').onclick=()=>{loopId++;shelf=[];boxes();bench([],'The workbench is empty.');py('shelf = []','The list is empty.')};$('reset').click();
+function draw(hit=-1){
+ $('shelf').replaceChildren(...Array.from({length:4},(_,i)=>{const n=shelf[i],row=el('div',null,'pair'+(i===hit?' on':'')),art=el('div',null,'art'),im=el('img'),line=el('div',null,'line');
+  im.src='img/bin.png';im.alt=`bin ${i}: ${n||'empty'}`;art.append(im);if(n)art.append(pic(n));art.append(el('b',`${i}`));
+  line.append(el('b',`${i}`),el('span',n?`"${n}"`:'empty'));row.append(art,el('i','→'),line);return row}))}
+const says=(out,mean)=>{$('pyOut').textContent=out;$('benchSay').textContent=mean};
+const cmd=(box,label,code,fn,part)=>{const b=btn('',()=>{loopId++;all('.cmd').forEach(x=>x.classList.toggle('on',x===b));fn()},'cmd');if(part)b.append(pic(part));b.append(el('b',label),el('code',code));$(box).append(b)};
+Object.keys(PARTS).forEach(n=>cmd('stash',`Append the ${n}`,`shelf.append("${n}")`,()=>{
+ if(shelf.length>3){draw();return says('','All 4 spots are full. Tap Start over.')}
+ shelf.push(n);draw(shelf.length-1);says('',`"${n}" is now at index ${shelf.length-1}. The screen is blank because you did not print.`)},n));
+[0,1,2,3].forEach(i=>cmd('gets',`Print index ${i}`,`print(shelf[${i}])`,()=>{draw(i);const n=shelf[i];
+ if(!n)return says('IndexError',`The list has nothing at index ${i} yet. Append a part first.`);
+ says(n,`Python read index ${i} on the list and showed it. Nothing moved.`)}));
+const sheet=(lines,note)=>{const d=$('sheet');d.hidden=!lines;if(!lines)return;d.replaceChildren(el('b','Stock Room inventory'),...lines.map(n=>el('span',n)),el('small',note))};
+cmd('every','Print the inventory list','for part in shelf:\n    print(part)',async()=>{const id=loopId;if(!shelf.length){draw();sheet();return says('','The list is empty. Append a part first.')}
+ says('','Your inventory list is printing under step 3.');
+ for(let i=0;i<shelf.length;i++){draw(i);sheet(shelf.slice(0,i+1),'Printing…');await new Promise(r=>setTimeout(r,800));if(id!==loopId)return}
+ draw();sheet(shelf,'End of list. Python showed every part, in order.')});
+$('reset').onclick=()=>{loopId++;sheet();all('.cmd').forEach(x=>x.classList.remove('on'));shelf=[];draw();says('','The list is empty.')};$('reset').click();
