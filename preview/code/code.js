@@ -8,8 +8,13 @@ function show(k){here=k;all('main>section').forEach(s=>s.hidden=s.id!=='p-'+k);$
  const i=order.indexOf(k);$('back').disabled=i<1;$('fwd').disabled=i===order.length-1;scrollTo(0,0);if(k!=='home')document.querySelector(`#p-${k} h2`).focus({preventScroll:true})}
 all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$('back').onclick=()=>show(order[order.indexOf(here)-1]);$('fwd').onclick=()=>show(order[order.indexOf(here)+1]);
 /* 1 selectors */
-[['red','fast'],['blue','tall'],['red','tall'],['blue','fast']].forEach(([c,k],i)=>{const d=el('div',`${c} ${k} bot${i===2?' #gold':''}`,`card ${c} ${k}`);if(i===2)d.id='gold';$('rack').append(d)});
-[['.red','every red bot'],['.fast','every fast bot'],['#gold','just the one named gold'],['div','every bot card']].forEach(([s,words])=>$('sel').append(btn(s,()=>{all('#rack .card').forEach(x=>{x.classList.remove('jump');void x.offsetWidth;x.classList.toggle('jump',x.matches(s))});$('selOut').textContent=`${s} picks ${words}.`})));
+const CHEST={'red fast':[19.7,24.8,60.7,34.6],'blue tall':[27.9,19.2,44.6,25.9],'red tall':[29.2,17.6,41.6,23.6],'blue fast':[19.7,25,60.8,34.4]};
+[['red','fast'],['blue','tall'],['red','tall'],['blue','fast']].forEach(([c,k],i)=>{const name=`${c} ${k} bot`,d=el('div',null,`card ${c} ${k}`),fig=el('div',null,'fig'),img=el('img'),ch=el('span',null,'plate'),[l,t,w,h]=CHEST[`${c} ${k}`];
+ img.src=`img/bot-${c}-${k}.webp`;img.alt=name+(i===2?', named gold':'');img.width=420;img.height=504;
+ ch.style.cssText=`left:${l}%;top:${t}%;width:${w}%;height:${h}%`;
+ ['.'+c,'.'+k].concat(i===2?'#gold':[]).forEach(s=>{const x=el('code',s);x.dataset.s=s;ch.append(x)});
+ if(i===2)d.id='gold';fig.append(img,ch);d.append(fig,el('b',name));$('rack').append(d)});
+[['.red','Red bots'],['.fast','Fast bots'],['#gold','Gold'],['div','All bot boxes']].forEach(([s,words])=>$('sel').append(btn(s,()=>{all('#rack .card').forEach(x=>{x.classList.remove('jump');void x.offsetWidth;x.classList.toggle('jump',x.matches(s))});all('#rack code').forEach(t=>t.classList.toggle('on',t.dataset.s===s));$('selOut').textContent=`Simon says, “${words}, jump!” In code, the who is ${s}`})));
 let started=false;
 [['</button>',false],['<button>',true]].forEach(([t,isStart])=>$('tags').append(btn(t,()=>{const o=$('tagOut');
  if(isStart){started=true;o.textContent='<button> Beep … now tap the stop tag.'}
