@@ -30,3 +30,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - Moved the AI grid math card above the pixel game.
 - Pixels & AI had two unconnected tasks. It is now one story: an AI guide scores three spots to find a key, then students light up the dark level so the player can see it.
 - All tabs now follow one story: Nia's night bakery, the locked gate and the slow lights, with a button to the next stop.
+- Chip Designer and Tested or built? had no context or pictures. They now follow the town lights story, with a chip diagram, two pictures and reasons for each answer.

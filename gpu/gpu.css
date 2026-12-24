@@ -115,3 +115,12 @@ header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:10
 .board.cake i svg{width:28px;height:28px;flex:none}.board.cake i b{font-size:14px}.board.cake i em{font-style:normal;font-size:11px;margin-left:auto;white-space:nowrap}
 
 .clues{width:100%;border-collapse:collapse;font-size:.8em;text-align:center}.clues th,.clues td{border:1px solid var(--line);padding:6px 3px}.clues tr>:first-child{text-align:left}
+
+/* stop 3 visuals */
+.pic{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 10px}
+figure{margin:0}figcaption{font-size:.85em;line-height:1.4}
+.chipbox{border:3px solid var(--line);border-radius:14px;padding:10px;background:var(--soft);margin-top:10px}.chipbox p{margin:0 0 4px;font-size:.8em;font-weight:bold}
+#roads{display:grid;gap:4px;margin-bottom:10px}#roads i{height:9px;border-radius:5px;background:repeating-linear-gradient(90deg,var(--a) 0 14px,transparent 14px 22px)}
+#crew{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}#crew i{aspect-ratio:1;border-radius:3px;background:var(--a)}#crew i.wait{background:none;border:2px solid var(--orange)}
+.meter{margin:4px 0}.meter div.over{background:var(--red)}
+.town{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;padding:8px;background:#030a08;border-radius:12px}.town i{aspect-ratio:3/4;border-radius:50% 50% 2px 2px;background:#24342d}.town i.lit{background:#ffd56b;box-shadow:0 0 5px #ffd56b}
