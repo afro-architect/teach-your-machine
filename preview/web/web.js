@@ -108,7 +108,7 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
  const picks=(label,list,key,draw)=>{const row=el('div','','row');row.append(el('b',label));list.forEach(([v,name])=>{const b=btn(name,()=>{toy[key]=v;[...row.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});b.setAttribute('aria-pressed',toy[key]===v);row.append(b)});return row};
  const widget={
   menu(pg){const screen=el('div','','screen'),v=el('video'),out=el('p');
-   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster='img/vid_popcorn.jpg';v.src='img/clip_popcorn.mp4';v.setAttribute('aria-label','A boy eats popcorn at the movies');
+   v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster='img/vid_popcorn.jpg';v.src='img/clip_popcorn.mp4?v=2';v.setAttribute('aria-label','A boy eats popcorn at the movies');
    out.setAttribute('aria-live','polite');screen.append(v);
    pg.append(screen,btn('Pick popcorn',()=>{out.textContent='Yum. You picked popcorn.';v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})},'plain'),out)},
   toy(pg){const NS='http://www.w3.org/2000/svg',box=el('div'),say=el('p');
