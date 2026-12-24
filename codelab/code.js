@@ -9,7 +9,7 @@ function show(k){here=k;all('main>section').forEach(s=>s.hidden=s.id!=='p-'+k);$
 all('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$('back').onclick=()=>show(order[order.indexOf(here)-1]);$('fwd').onclick=()=>show(order[order.indexOf(here)+1]);
 /* 1 selectors */
 [['red','fast'],['blue','tall'],['red','tall'],['blue','fast']].forEach(([c,k],i)=>{const d=el('div',`${c} ${k} bot${i===2?' #gold':''}`,`card ${c} ${k}`);if(i===2)d.id='gold';$('rack').append(d)});
-[['.red','every red bot'],['.fast','every fast bot'],['#gold','just the one named gold'],['div','every bot card']].forEach(([s,words])=>$('sel').append(btn(s,()=>{all('#rack .card').forEach(x=>{x.classList.remove('jump');void x.offsetWidth;x.classList.toggle('jump',x.matches(s))});$('selOut').textContent=`${s} picks ${words}.`})));
+[['.red','Red bots'],['.fast','Fast bots'],['#gold','Gold'],['div','All bot cards']].forEach(([s,words])=>$('sel').append(btn(s,()=>{all('#rack .card').forEach(x=>{x.classList.remove('jump');void x.offsetWidth;x.classList.toggle('jump',x.matches(s))});$('selOut').textContent=`Simon says, “${words}, jump!” In code, the who is ${s}`})));
 let started=false;
 [['</button>',false],['<button>',true]].forEach(([t,isStart])=>$('tags').append(btn(t,()=>{const o=$('tagOut');
  if(isStart){started=true;o.textContent='<button> Beep … now tap the stop tag.'}

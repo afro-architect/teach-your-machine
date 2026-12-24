@@ -19,3 +19,5 @@ A build-a-bot store with six rooms: tags and selectors, page parts, HTML, CSS, J
 - Not yet tried with children.
 
 - Story added: each room is one job needed to open the Build a Bot Store. Done marks last only while the page is open.
+
+- Selector card: the first explanation did not connect well to Simon Says. Now it splits a Simon Says call into WHO (the selector) and WHAT (the move), and matches each call to its code.
