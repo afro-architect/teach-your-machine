@@ -203,7 +203,7 @@ $('drinkTrain').onclick=()=>{fizzAdded=!fizzAdded;$('drinkTrain').textContent=fi
 /* gan */
 let real,fake,round;
 function gan(reset){if(reset){real=Math.random()*360|0;fake=(real+180)%360;round=0}
-$('real').style.background=`hsl(${real} 70% 50%)`;$('fake').style.background=`hsl(${fake} 70% 50%)`;
+$('real').style.filter=`hue-rotate(${real}deg)`;$('fake').style.filter=`hue-rotate(${Math.round(fake)}deg)`;
 const gap=Math.abs(((fake-real+540)%360)-180);
 say('gan',round?`Round ${round}. Color gap: ${Math.round(gap)}.`:'The maker has not learned yet.',gap>40?'Detective: “Easy. That is fake.”':gap>8?'Detective: “Hmm. Close, but I still see it.”':'Detective: “I can’t tell. It is a coin flip.”',conf(50+Math.min(gap,90)/90*49,'Detective’s confidence in its call'))}
 $('ganGo').onclick=()=>{fake=(fake+(((real-fake+540)%360)-180)*.45+360)%360;round++;gan()};$('ganReset').onclick=()=>gan(true);gan(true);

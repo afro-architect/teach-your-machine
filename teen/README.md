@@ -135,3 +135,5 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 
 - New subtitle: "Test it on the bench, try it in life."
 - Added two Words tab activities so students see why knowing a subject matters and why asking early keeps a problem small. The math timeline is a made-up example.
+
+- GAN game: the two plain color squares are now two sneakers, so students can see what the maker is copying. Only the color changes.
