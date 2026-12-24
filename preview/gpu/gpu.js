@@ -43,19 +43,21 @@ all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',stop));reset()
 const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
 all('video.loop').forEach(v=>{v.muted=true;seen.observe(v);v.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)all('video.loop').forEach(v=>{v.dataset.off=1;v.removeAttribute('autoplay');v.pause()});
-/* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
-const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
-const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'48 95%']};
-const base=art.join('').split('').map(c=>look[c]);let add=90,now,pick=null;
+/* night level: 16 by 16 colors taken from the boxed spot in img/gate.jpg. Starting brightness is the lit picture made dark. */
+const lit='464234443f354a43373d38304e453a52473c4b42374a4337302d2a492f1f5335224e32225135245134243b271c3222184742394e483c6c5e4f4f453c5c4f4053493a564d3f534b3d322e2b452d1e5436234a30205034244f34233f291c462f2162563b5a4d375c4d37473d32453d2d45412d484231433f2c292824432c1e4f3323482e1f5135234f33233f2a1c4b33236c5d4d91785fa889685f50407b68518e785b79644f76614f352f2c422b1d4a3021452d1e4e33234d32223e281c493123685f5573675e726557483f3574614d6e583f655646625647312d29402b1e422c1f432d1f472f21482f203a271b452e215e616364666a646669383837545150635f5f5856554a50482829253a281c3a281c3f2b1e442f21452f2036251a3f2c1f454a4b404546494c4f36373a3e4245323e352c392d2a372a20252133241939271c3c2a1e452f22402d2032241939291d615d5a615d5b5754523f3d3d47474650514f4849494a4b49282a292e211834241a30231938291d38281d2e221834251b584132634b35a6844d9a7945553f2c5e4635654b396349384a36294735274533274332264332254432264231254130253e2c1ca9823e3a26154e351b8a6c3a38271c3b281d3e2b1f3f2d21412e22432f223c2b1f39291d36271c34241b34251c74582e7e59282d2016614624aa87445741273f2e1e36271c37281c35271c36261b34251a32241a31241a2f22182d22198f704266533c5f533c81622f533b1f5e42217b5c2e8f70388e733c8b753d7163334b432131301b3432192f2e15292a1546392f7c5b2d7f603346341e3c37343f39344039334135293f2f1d4c3720583e1e7353259a733697773f8e75465447335847364039253a34213c332c3c34303b3430332c282f2c1f2527152f2e1e353424463b26aa7b3790672d543d1e342a164f4b442f351b413d2850494157514e4e4a47463f3a443b3240382c3a32243a3124604b274c3b20a078392723142024142f2c262c2c1d46423c504f4f5151544d4e5248494c4443443c3b3a3b393739353137332f2f2d292a261e28281d2e2e25'.match(/.{6}/g).map(h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)));
+const base=lit.map(([r,g,b])=>Math.round((.3*r+.59*g+.11*b)*.3));let add=90,now,pick=null;
 const px=$('px'),adds=[...document.querySelectorAll('#adds .chip')];
 base.forEach((_,i)=>{const c=mk('button');c.type='button';c.onclick=()=>{$('pxOut').textContent=`This pixel’s brightness is ${now[i]}.`};px.append(c)});
-function paintPx(){[...px.children].forEach((c,i)=>{c.style.background=`hsl(${base[i][1]} ${Math.round(now[i]/255*100)}%)`;c.className=i===pick?'pick':'';c.setAttribute('aria-label',`Pixel ${i+1}, brightness ${now[i]}`)})}
-function darken(){now=base.map(b=>b[0]);pick=null;paintPx();$('pxOut').textContent='Too dark. Can you spot the key? Tap a pixel to read its number.'}
-let next=0;const order=[53,54,44,6];
-const run=i=>now[i]=Math.min(255,base[i][0]+add);
+/* light = how much brightness has been added, where 90 gives the night picture as painted */
+const shade=(a)=>.3+.7*a/90;
+function paintPx(){[...px.children].forEach((c,i)=>{const t=shade(now[i]-base[i]);c.style.background=`rgb(${lit[i].map(v=>Math.round(t<=1?v*t:v+(255-v)*Math.min(1,(t-1)*.55)))})`;c.className=i===pick?'pick':'';c.setAttribute('aria-label',`Pixel ${i+1}, brightness ${now[i]}`)})}
+const scene=(a)=>$('gate').style.filter=`brightness(${shade(a)})`;
+function darken(){now=base.slice();pick=null;paintPx();scene(0);$('pxOut').textContent='Too dark. Can you spot the key? Tap a pixel to read its number.'}
+let next=0;const order=[193,166,235,40];
+const run=i=>now[i]=Math.min(255,base[i]+add);
 adds.forEach(b=>b.onclick=()=>{add=+b.dataset.add;press(adds,b);$('kern').textContent=`old + ${add}`;next=0;darken()});
-$('one').onclick=()=>{const i=order[next%order.length];next++;pick=i;run(i);paintPx();$('pxOut').textContent=`1 pixel changed: ${base[i][0]} + ${add} = ${now[i]}. 63 pixels still wait for their turn.`};
-$('bright').onclick=()=>{pick=null;base.forEach((_,i)=>run(i));paintPx();$('pxOut').textContent=add<50?'All 64 changed together. It is still hard to see. Try adding more.':add>150?'All 64 changed together. Now it is washed out and looks like day. Try adding less.':'All 64 changed together. Nia can see the yellow key, and it still looks like night. She opens the gate. Level fixed.'};
+$('one').onclick=()=>{const i=order[next%order.length];next++;pick=i;run(i);paintPx();$('pxOut').textContent=`1 pixel changed: ${base[i]} + ${add} = ${now[i]}. 255 pixels still wait for their turn.`};
+$('bright').onclick=()=>{pick=null;base.forEach((_,i)=>run(i));paintPx();scene(add);$('pxOut').textContent=add<50?'All 256 changed together. It is still hard to see. Try adding more.':add>150?'All 256 changed together. Now it is washed out and looks like day. Try adding less.':'All 256 changed together. Nia can see the gold key, and it still looks like night. She opens the gate. Level fixed.'};
 $('dark').onclick=()=>{next=0;darken()};darken();
 [16,24,31].forEach(v=>{const b=mk('button',v);b.type='button';b.className='chip';b.onclick=()=>{const ok=v===24;$('sb').textContent=ok?'24':'?';$('sc').textContent=ok?'7':'?';
  $('sumOut').textContent=ok?'Yes: 8 + 15 + 1 = 24. The GPU scored Spot C too: 7. Spot B has the top score, so the guide says the key is there. Now light it up.':'Not yet. Multiply each pair, then add.'};$('sum').append(b)});
