@@ -88,14 +88,16 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pink)!im
 .toy.drop g{animation:snap .35s ease-out both}
 @keyframes snap{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
 .screen{position:relative;max-width:300px;margin:0 auto;aspect-ratio:1;overflow:hidden;border-radius:18px;background:#14041f}
-.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
 .screen b{position:absolute;left:8px;bottom:8px;background:rgba(20,4,31,.82);color:#fff;border-radius:8px;padding:4px 10px}
-.screen.play.dance img{animation:dance 1.1s ease-in-out infinite}
-.screen.play.puppy img{animation:leap 1.6s ease-in-out infinite}
-.screen.play.robot img{animation:pan 5s ease-in-out infinite alternate}
-@keyframes dance{0%,100%{transform:scale(1.14) rotate(-3deg)}50%{transform:scale(1.14) rotate(3deg)}}
-@keyframes leap{0%,100%{transform:scale(1.14) translateY(3%)}50%{transform:scale(1.14) translateY(-4%)}}
-@keyframes pan{from{transform:scale(1)}to{transform:scale(1.35) translate(-6%,4%)}}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.fx[hidden]{display:none}
+.fx i{position:absolute;width:var(--size);height:var(--size)}
+.fx.spark i{background:#fff7b0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite}
+.fx.bubble i{border-radius:50%;border:2px solid rgba(255,255,255,.95);background:radial-gradient(circle at 32% 30%,#fff 0 9%,rgba(170,230,255,.3) 30%,rgba(255,180,240,.35));animation:rise 5s linear infinite}
+.fx.drop i{height:11px;width:6px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#8fe3ff;box-shadow:0 0 4px #fff;animation:fall 1s linear infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(14px,-150px)}100%{transform:translate(-8px,-300px);opacity:0}}
+@keyframes fall{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(58px);opacity:0}}
 .songs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .rec{border-top:2px dashed rgba(20,4,31,.4);margin-top:12px}.rec:empty{display:none}
 .page .row button.chip{background:#ebe6f2;color:#14041f;border:2px solid #14041f}
