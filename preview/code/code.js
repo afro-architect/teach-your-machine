@@ -57,9 +57,21 @@ $('run').onclick=async()=>{const id=++runId,b=$('jsView').firstElementChild;for(
 drawJs();
 /* 6 python */
 let shelf=[];
-const boxes=(hit=-1)=>$('shelf').replaceChildren(...Array.from({length:4},(_,i)=>el('span',`${i}: ${shelf[i]||'empty'}`,i===hit?'on':'')));
-const py=(line,out)=>{$('pyCode').textContent=line;$('pyOut').textContent=out};
-['face','chest','arm','wheel'].forEach(c=>$('stash').append(btn('Stash '+c,()=>{if(shelf.length>3)return py($('pyCode').textContent,'This play shelf is full.');shelf.push(c);boxes(shelf.length-1);py(`shelf.append("${c}")\nprint(shelf)`,'['+shelf.map(x=>`'${x}'`).join(', ')+']')})));
-$('getFirst').onclick=()=>{boxes(0);py('print(shelf[0])',shelf.length?shelf[0]:'IndexError: list index out of range\n(The box is empty. Stash a part first.)')};
-$('loop').onclick=()=>py('for part in shelf:\n    print(part)',shelf.join('\n')||'(nothing to show)');
-$('reset').onclick=()=>{shelf=[];boxes();py('shelf = []','')};$('reset').click();
+const PARTS={face:'face',chest:'chest',arm:'arms arm',wheel:'wheels'};
+const pic=n=>{const w=el('span',null,'pic'),b=el('span',null,'block '+PARTS[n]);b.setAttribute('aria-hidden','true');w.append(b);return w};
+const py=(code,says)=>{$('pyCode').textContent=code;$('pyOut').textContent=says};
+let loopId=0;
+function boxes(hit=-1){$('shelf').replaceChildren(...Array.from({length:4},(_,i)=>{const n=shelf[i],b=btn('',()=>get(i),'bin'+(i===hit?' on':''));
+ b.append(el('b',`bin ${i}`),n?pic(n):el('span',null,'pic'),el('span',n||'empty'));return b}))}
+const bench=(list,say)=>{$('bench').replaceChildren(...list.map(pic));$('benchSay').textContent=say};
+function get(i){loopId++;boxes(i);const n=shelf[i];
+ if(!n){bench([],`Bin ${i} is empty. Put a part away first.`);return py(`print(shelf[${i}])`,'IndexError: there is nothing in that bin.')}
+ bench([n],`Python got the ${n} from bin ${i}. It stays on the shelf too.`);py(`print(shelf[${i}])`,n)}
+Object.keys(PARTS).forEach(n=>{const b=btn('',()=>{loopId++;if(shelf.length>3){$('benchSay').textContent='The shelf is full. Tap Empty the shelf to start again.';return}
+  shelf.push(n);boxes(shelf.length-1);bench([],`You put the ${n} in bin ${shelf.length-1}.`);py(`shelf.append("${n}")`,`Added "${n}" to the end of the list.`)},'partbtn');
+ b.append(pic(n),el('span',n));$('stash').append(b)});
+$('loop').onclick=async()=>{const id=++loopId;if(!shelf.length){bench([],'The shelf is empty. Put a part away first.');return py('for part in shelf:\n    print(part)','(nothing to show)')}
+ bench([],'Python is getting each part.');py('for part in shelf:\n    print(part)','');
+ for(let i=0;i<shelf.length;i++){boxes(i);$('bench').append(pic(shelf[i]));$('pyOut').textContent=shelf.slice(0,i+1).join('\n');await new Promise(r=>setTimeout(r,800));if(id!==loopId)return}
+ boxes();$('benchSay').textContent='Python got every part, one at a time.'};
+$('reset').onclick=()=>{loopId++;shelf=[];boxes();bench([],'The workbench is empty.');py('shelf = []','The list is empty.')};$('reset').click();

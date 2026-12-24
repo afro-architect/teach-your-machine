@@ -57,3 +57,12 @@ label{display:block;margin:10px 0 4px}select{width:100%}
 @keyframes eyes{40%,60%{transform:scaleY(.08)}}
 .lightUp .chest::after{animation:glow .8s}
 @keyframes glow{20%,85%{background:radial-gradient(circle at 38% 32%,#fff,#fff7a8 30%,#ffd21f);box-shadow:0 0 0 5px #ffe66b,0 0 34px 14px #ffd83d}}
+
+/* stock room */
+.parts,.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bins{margin-top:14px;border-bottom:10px solid #8a5a2b;padding-bottom:4px}
+.partbtn,.bin{display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 2px;border-radius:10px;cursor:pointer}
+.partbtn{border:2px solid var(--line);background:var(--panel)}.bin{border:2px dashed var(--line);background:#06181a}.bin.on{border:3px solid var(--green)}
+.pic{display:flex;justify-content:center;align-items:center;width:100%;height:64px}
+.pic .block{display:block;flex:none;margin:0!important;rotate:0deg!important;scale:.5}
+.workbench{border:2px solid var(--yellow);border-radius:10px;padding:10px;margin:12px 0}#bench{display:flex;min-height:64px}#bench .pic{width:25%}.workbench p{margin:6px 0 0}
+.pic .block.wheels{scale:.4}
