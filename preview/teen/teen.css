@@ -58,3 +58,10 @@ dialog h3:focus{outline:none}
 .word[hidden]{display:none}#topics{margin-top:8px}
 .tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:420px}.tiles i{aspect-ratio:1;background:#e4e0ef;border-radius:3px}.tiles i.on{background:var(--a)}.tiles.small4{grid-template-columns:repeat(8,1fr);max-width:240px;margin-bottom:10px}input[type=range]{width:100%;min-height:44px}
 
+/* light eco-futurist palette */
+:root{--bg:#f0f7f1;--ink:#12261d;--line:#aed3bf;--a:#0d6b62;--warm:#ffefc7;--ok:#2f7d44}
+header{background:linear-gradient(120deg,#d3eedd,#d2f1ee);color:#12261d}h2,h3{color:#14523a}
+.card{background:#fbfefc;border-top:6px solid #5a9a5f}.card.move{background:var(--warm);border-top-color:#c97a0a}.card.help{border-top-color:#b3261e}
+.small{color:#3f5a4d}.bridge{background:#ddf3ef}.tiles i,.seq .r button.bt{background:#e2efe6}.seq .r button.alt2:not([aria-pressed=true]){background:#d5ebdf}
+.fold{border-color:#14392b;background:linear-gradient(90deg,#fff 0 48%,#e6f2ea 50%,#fff 52% 100%)}
+dialog::backdrop{background:rgba(10,45,32,.6)}
