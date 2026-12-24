@@ -1,6 +1,6 @@
 # How Code Works (tween lesson)
 
-A sneaker workshop with six rooms: tags and selectors, page parts, HTML, CSS, JavaScript, and Python.
+A build-a-bot store with six rooms: tags and selectors, page parts, HTML, CSS, JavaScript, and Python.
 
 - `python3 build.py` (run in this folder) makes `index.html` and `worksheets.html` from one list of rooms.
 - `how-code-works-worksheets.pdf` is printed from `worksheets.html`, for places with few computers or no Wi-Fi.
@@ -11,3 +11,4 @@ A sneaker workshop with six rooms: tags and selectors, page parts, HTML, CSS, Ja
 
 - The first picture batch for the last seven scenes failed because too many were requested at once. They were made in a second batch.
 - The "When" and "Do this" menus sat on one crowded line on a phone. Each now has its own line.
+- The first theme was a sneaker workshop. It was changed to a build-a-bot store so the block-building idea carries through HTML, CSS, JavaScript and Python. No toy brand is named or copied.
