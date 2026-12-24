@@ -18,3 +18,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - The first video request failed with a connection error. The second worked.
 - The pixel game had no role or reason. Students now brighten a too-dark game level to find a key.
 - Checked in a phone-sized browser. Not tested on a real phone or with students.
+- The one race video is now two team cards that play on their own and loop, with no video controls. A tap pauses one. Devices set to reduce motion show a still picture until tapped.

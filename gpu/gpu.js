@@ -26,7 +26,11 @@ const tickOnce=()=>{if(t<last()){t++;draw()}if(t>=last())stop()};
 jobs.forEach(b=>b.onclick=()=>{job=b.dataset.job;press(jobs,b);reset()});
 $('step').onclick=()=>{stop();tickOnce()};$('again').onclick=reset;
 $('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';tickOnce();if(t<last())timer=setInterval(tickOnce,1400)};
-all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{stop();$('raceVid').pause()}));reset();
+all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',stop));reset();
+/* the two team clips play by themselves while on screen; a tap pauses one */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+all('video.loop').forEach(v=>{v.muted=true;seen.observe(v);v.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)all('video.loop').forEach(v=>{v.dataset.off=1;v.removeAttribute('autoplay');v.pause()});
 /* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
 const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
 const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'48 95%']};
