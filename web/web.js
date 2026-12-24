@@ -37,7 +37,7 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
  draw();}
 
 /* real stuff: picture puzzle */
-{const stops=[['browser','Your tablet','You start here. You tap a link.'],['wifi','Wi-Fi','Next, your ask goes through the air with no cord.'],['router','Router','Next, a box sends it to the right place.'],['cable','Long wires','Next, it goes far, even under the sea.'],['datacenter','Data center','Next, it gets to a big building.'],['server','Server','Last, one computer in the building has your page.']];
+{const stops=[['browser','Your tablet','When you want to view a website, you start here. You tap a link.'],['wifi','Wi-Fi','Next, your ask goes through the air with no cord.'],['router','Router','Next, a box sends it to the right place.'],['cable','Long wires','Next, it goes far, even under the sea.'],['datacenter','Data center','Next, it gets to a big building.'],['server','Server','Last, one computer in the building has your page.']];
  const pic=n=>{const i=el('img');i.src=`img/${n}.jpg?v=4`;i.alt='';return i};
  let at=0;
  function ask(){$('clue').textContent=at<6?`Clue ${at+1} of 6: ${stops[at][2]}`:'You did it. That is the path. Then the page comes back to you.'}
