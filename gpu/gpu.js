@@ -13,9 +13,13 @@ const per=k=>job==='chain'?1:team[k].n;
 const done=(k,at)=>Math.min(size(),Math.floor(at/team[k].ticks)*per(k));
 const end=k=>Math.ceil(size()/per(k))*team[k].ticks;
 const last=()=>Math.max(end('cpu'),end('gpu'));
+/* a cupcake drawing; no color means not frosted yet */
+const frosting=['#ff8ab5','#6fe3b0','#ffd84a','#7fa8ff','#c39bff','#ff8f5e'];
+const cupcake=color=>{const top=color?`<path fill='${color}' d='M1.5 12C0 9 3 7 5 7.2C4.5 4.5 7 3 9 3.6C9 1.8 10.5 .6 11.5 .5C11.300 2 14.5 2.6 14.5 5C17.5 4.8 18.5 7.500 17 8.5C19.5 9 20 11 18.500 12Z'/>`:`<path fill='#c99a5b' d='M2.5 12C3 7.5 17 7.500 17.500 12Z'/>`;
+ return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 23'>${top}<path fill='${color?'#6b4030':'#4f5e55'}' d='M2 12H18L16 22.500H4Z'/></svg>`)}")`};
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play slowly'}
 function draw(){for(const k of ['cpu','gpu']){const d=done(k,t),before=done(k,Math.max(0,t-1)),g=$(k+'G');
- [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';c.textContent=on?(Math.floor(i/per(k))+1)*team[k].ticks:''});
+ [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';const round=Math.floor(i/per(k));c.textContent=on?(round+1)*team[k].ticks:'';c.style.backgroundImage=job==='paint'?cupcake(on?frosting[((round+1)*team[k].ticks-1)%frosting.length]:null):''});
  $(k+'T').textContent=d===size()?`Done at tick ${end(k)}`:t===0?`0 of ${size()}`:d>before?`+${d-before} now: ${d} of ${size()}`:`Working: ${d} of ${size()}`}
  $('tick').textContent=`Tick ${t}`;
  $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins.`;
