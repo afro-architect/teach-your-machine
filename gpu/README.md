@@ -26,3 +26,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - GPU team redone in 3D with exactly 32 bakers, matching the boards. Each has a different frosting color but does the same job, which is how a GPU works on many pieces of data.
 - The cake job is now five steps (mix, pour, bake, cool, frost), each with a drawing and word.
 - Added a third card: four CPU bakers doing different jobs on separate orders. Kept apart from the race so the race stays a fair same-job comparison. Its first picture came out flat and was redone in 3D.
+- First CPU card redone in 3D to match the other two, cut before an extra gesture.
