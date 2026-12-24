@@ -20,3 +20,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - Checked in a phone-sized browser. Not tested on a real phone or with students.
 - The one race video is now two team cards that play on their own and loop, with no video controls. A tap pauses one. Devices set to reduce motion show a still picture until tapped.
 - Race squares for the cupcake job are now drawn cupcakes, with a new frosting color each tick. The cake job keeps numbered squares because its steps are not cupcakes.
+- The cake job now comes first: students see steps that must wait, then 64 jobs that can happen at once.

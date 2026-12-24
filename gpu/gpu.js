@@ -4,7 +4,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-go]')
 function find(){const q=document.getElementById('find').value.trim().toLowerCase(),c=all('.word');let n=0;c.forEach(w=>{w.hidden=!w.textContent.toLowerCase().includes(q);if(!w.hidden)n++});document.getElementById('found').textContent=n?`Showing ${n} of ${c.length} words.`:'No word found. Tap Show all words.'}
 document.getElementById('find').oninput=find;document.getElementById('findAll').onclick=()=>{document.getElementById('find').value='';find()};find();
 (()=>{const $=id=>document.getElementById(id),mk=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e},press=(all,one)=>all.forEach(b=>b.setAttribute('aria-pressed',b===one));
-let job='paint',t=0,timer=null;
+let job='chain',t=0,timer=null;
 const jobs=[...document.querySelectorAll('#jobs .chip')];
 /* pretend time: a CPU baker takes 1 tick per cupcake, a GPU baker takes 3. A cake step needs the one before it. */
 const size=()=>job==='paint'?64:8;
@@ -22,10 +22,11 @@ function draw(){for(const k of ['cpu','gpu']){const d=done(k,t),before=done(k,Ma
  [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';const round=Math.floor(i/per(k));c.textContent=on?(round+1)*team[k].ticks:'';c.style.backgroundImage=job==='paint'?cupcake(on?frosting[((round+1)*team[k].ticks-1)%frosting.length]:null):''});
  $(k+'T').textContent=d===size()?`Done at tick ${end(k)}`:t===0?`0 of ${size()}`:d>before?`+${d-before} now: ${d} of ${size()}`:`Working: ${d} of ${size()}`}
  $('tick').textContent=`Tick ${t}`;
- $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins.`;
+ $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins. Now try Frost 64 cupcakes.`;
  $('step').disabled=$('play').disabled=t>=last()}
 function reset(){stop();t=0;['cpuG','gpuG'].forEach(g=>{$(g).className='board'+(job==='chain'?' cake':'');$(g).replaceChildren(...Array.from({length:size()},()=>mk('i')))});
- $('jobInfo').textContent=job==='paint'?'Any baker can frost any cupcake at any time.':'Mix, pour, bake, cool and so on. Each square is one step, and it must wait for the step before it.';draw()}
+ $('jobInfo').textContent=job==='paint'?'Each little cupcake is one job. Any baker can frost any cupcake at any time.':'Each square is one step: mix, pour, bake, cool and so on. A step must wait for the step before it.';
+ $('boardKey').textContent=job==='paint'?'A number shows the tick when it was finished. Each tick brings a new frosting color. A glowing box means just finished.':'A number shows the tick when that step was finished. Orange means just finished.';draw()}
 const tickOnce=()=>{if(t<last()){t++;draw()}if(t>=last())stop()};
 jobs.forEach(b=>b.onclick=()=>{job=b.dataset.job;press(jobs,b);reset()});
 $('step').onclick=()=>{stop();tickOnce()};$('again').onclick=reset;
