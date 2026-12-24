@@ -21,3 +21,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - The one race video is now two team cards that play on their own and loop, with no video controls. A tap pauses one. Devices set to reduce motion show a still picture until tapped.
 - Race squares for the cupcake job are now drawn cupcakes, with a new frosting color each tick. The cake job keeps numbered squares because its steps are not cupcakes.
 - The cake job now comes first: students see steps that must wait, then 64 jobs that can happen at once.
+- Added a "Why does AI use GPUs?" card under the race, because the faster CPU worker can make the choice seem backwards.
