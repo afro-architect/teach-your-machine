@@ -29,3 +29,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - First CPU card redone in 3D to match the other two, cut before an extra gesture.
 - Moved the AI grid math card above the pixel game.
 - Pixels & AI had two unconnected tasks. It is now one story: an AI guide scores three spots to find a key, then students light up the dark level so the player can see it.
+- All tabs now follow one story: Nia's night bakery, the locked gate and the slow lights, with a button to the next stop.
