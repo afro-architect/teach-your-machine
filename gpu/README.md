@@ -28,3 +28,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - Added a third card: four CPU bakers doing different jobs on separate orders. Kept apart from the race so the race stays a fair same-job comparison. Its first picture came out flat and was redone in 3D.
 - First CPU card redone in 3D to match the other two, cut before an extra gesture.
 - Moved the AI grid math card above the pixel game.
+- Pixels & AI had two unconnected tasks. It is now one story: an AI guide scores three spots to find a key, then students light up the dark level so the player can see it.
