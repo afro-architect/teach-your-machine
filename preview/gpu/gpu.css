@@ -90,3 +90,17 @@ main p b,main li b{color:var(--green)}
 .btn.alt{background:#0f241b;border-color:var(--red);color:var(--red)}
 input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=range]{accent-color:var(--orange)}
 .tiles i.on{background:var(--orange)}
+
+/* slow race and night level */
+.btn:disabled{opacity:.45;cursor:default}
+#raceVid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two p{margin:8px 0;line-height:1.35}
+.tick{font-size:1.4em;font-weight:bold;margin:8px 0 0}
+.board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:340px;align-content:start}
+.board i{aspect-ratio:1;background:var(--soft);border:1px solid var(--line);border-radius:4px;font:bold 11px/1 system-ui,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}
+.board i.on{background:var(--a);color:var(--on);border-color:var(--a)}.board i.new{background:var(--orange);border-color:var(--orange)}
+.board.cake{grid-template-columns:repeat(4,1fr)}.board.cake i{font-size:18px}
+.scenepx{display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;gap:1px;background:#000;border:6px solid #000;border-radius:10px;margin:10px 0}
+.scenepx button{aspect-ratio:1;border:0;padding:0;border-radius:0;min-width:0}.scenepx button.pick{outline:3px solid #fff;outline-offset:-3px}
+.two p span{display:block;min-height:3.2em}.two div>p{font-size:.9em}
+header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:100%;max-width:860px;margin:0 auto 12px;height:auto;aspect-ratio:2/1;object-fit:cover}header h1,header p{padding:0 16px}
