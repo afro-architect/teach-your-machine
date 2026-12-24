@@ -9,3 +9,9 @@ h1,h2{margin:6px 0}pre{font:16px/1.6 ui-monospace,monospace;border:2px solid #11
 .lines li{border-bottom:1px solid #111;height:48px}.ans{font-size:13px;transform:rotate(180deg)}
 @media print{.tools{display:none}.sheet{border:0;padding:0;break-after:page}.sheet:last-of-type{break-after:auto}}
 @page{margin:.6in}
+.parts h2{margin:2px 0}.parts p{margin:4px 0;font-size:15px}.parts h3{margin:6px 0 4px}
+.wire{display:block;width:100%;height:auto;font-family:system-ui,sans-serif}.parts .wire{max-height:5.5in}
+.bank{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #000}
+.bank div{display:flex;gap:8px;align-items:center;padding:3px 6px;border:1px solid #000;font-size:12px;line-height:1.25}.bank svg{width:40px;flex:none}
+.parts .ans{font-size:11px}
+@media(max-width:520px){.bank{grid-template-columns:1fr 1fr}}

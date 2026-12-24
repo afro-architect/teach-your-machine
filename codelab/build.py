@@ -4,6 +4,50 @@ e=html.escape
 MDN=lambda u,t:f'<a href="https://developer.mozilla.org/en-US/docs/{u}">{t}</a>'
 PY='<a href="https://docs.python.org/3/tutorial/datastructures.html">Python docs</a>'
 def c(parts): return '<code class="code">'+''.join('<br>' if k=='n' else f'<span class="c-{k}">{e(t)}</span>' for k,t in parts)+'</code>'
+def wireframe():
+    o=['<svg class="wire" viewBox="0 0 720 690" role="img" aria-label="A store web page drawn as a wireframe, with numbered blank lines for each part">',
+       '<defs><pattern id="h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#000" stroke-width="1.5"/></pattern></defs>']
+    def r(x,y,w,h,fill="#fff",rx=8,extra=""): o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="#000" stroke-width="2" {extra}/>')
+    def t(x,y,txt,size=18,w=400,anchor="start",extra=""): o.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" text-anchor="{anchor}" {extra}>{txt}</text>')
+    def ln(x1,y1,x2,y2,extra=""): o.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#000" stroke-width="2" {extra}/>')
+    def blank(n,y,end): t(0,y+6,f"{n}.",18,700); ln(34,y+8,142,y+8); ln(146,y,end,y,'stroke-dasharray="4 4"'); o.append(f'<circle cx="{end}" cy="{y}" r="4"/>')
+    r(170,2,440,686,rx=14); ln(170,44,610,44)
+    for x in (190,208,226): o.append(f'<circle cx="{x}" cy="23" r="6" fill="#fff" stroke="#000" stroke-width="2"/>')
+    t(244,29,"‹ › ↻",18); r(312,12,280,22)
+    r(188,56,36,30); t(236,78,"Bot Store",20,700); ln(170,98,610,98)
+    for x,w in ((204,"Home"),(284,"Bots"),(364,"Parts"),(444,"Help")): t(x,123,w,16,700)
+    ln(170,136,610,136)
+    r(184,146,412,166,extra='stroke-dasharray="7 5"')
+    t(390,186,"Build your own bot",28,800,"middle")
+    t(390,220,"Pick a head, a body and wheels.",17,400,"middle"); t(390,242,"Then snap them together.",17,400,"middle")
+    r(330,260,120,38,"#000"); t(390,285,"Start",18,700,"middle",'fill="#fff"')
+    r(230,324,320,108,"url(#h)"); t(390,452,"Our newest bot, Zip.",14,400,"middle",'font-style="italic"')
+    for x in (184,325,466):
+        r(x,466,130,86); r(x+10,476,110,36,"url(#h)",4); ln(x+10,528,x+100,528); ln(x+10,540,x+72,540)
+    t(390,580,"See all parts",18,700,"middle",'text-decoration="underline"')
+    r(250,598,280,34,rx=4); t(264,621,"Name your bot |",16)
+    ln(170,646,610,646); t(310,673,"Email",15); t(372,673,"Hours",15); t(436,673,"Map",15)
+    for n,y,end in ((1,71,188),(2,117,184),(3,178,252),(4,230,262),(5,279,330),(6,378,230),(7,447,310),(8,509,184),(9,574,325),(10,615,250),(11,668,300)): blank(n,y,end)
+    o.append('<path d="M602 148 h12 v162 h-12" fill="none" stroke="#000" stroke-width="2"/>'); ln(614,229,628,229)
+    t(628,218,"12.",18,700); ln(628,250,720,250)
+    o.append('</svg>')
+    return "".join(o)
+def icon(body): return f'<svg viewBox="0 0 48 32" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="2">{body}</g></svg>'
+BANK=[('Header','the top, with the name','<rect x="1" y="1" width="46" height="30"/><path d="M1 11h46"/><rect x="5" y="4" width="8" height="4" fill="#000"/>'),
+('Navigation','a row of places to go','<rect x="1" y="9" width="46" height="14"/><path d="M5 16h8M17 16h8M29 16h8"/>'),
+('Heading','a big title','<path d="M4 12h40" stroke-width="7"/><path d="M4 24h24"/>'),
+('Text','words to read','<path d="M4 8h40M4 16h40M4 24h26"/>'),
+('Button','tap it to do a task','<rect x="8" y="8" width="32" height="16" rx="5" fill="#000"/>'),
+('Image','a picture','<rect x="3" y="2" width="42" height="28"/><path d="M6 27l12-13 9 9 6-6 10 10"/><circle cx="34" cy="9" r="3"/>'),
+('Caption','a few words about a picture','<rect x="8" y="1" width="32" height="19"/><path d="M12 27h24" stroke-dasharray="6 2"/>'),
+('Cards','small boxes in a set','<rect x="1" y="6" width="13" height="20"/><rect x="18" y="6" width="13" height="20"/><rect x="35" y="6" width="12" height="20"/>'),
+('Link','tap it to go to a page','<path d="M6 14h36" stroke-width="5"/><path d="M6 23h36"/>'),
+('Input box','a place to type','<rect x="3" y="7" width="42" height="18"/><path d="M10 11v10"/>'),
+('Footer','the bottom of the page','<rect x="1" y="1" width="46" height="30"/><path d="M1 21h46M12 26h24"/>'),
+('Hero section','the big welcome area','<rect x="2" y="2" width="44" height="28" stroke-dasharray="5 3"/><path d="M12 10h24" stroke-width="4"/><path d="M15 17h18"/><rect x="18" y="21" width="12" height="5" fill="#000"/>')]
+LABEL=('<p><b>Write a word from the word bank on each line.</b></p>'+wireframe()+'<h3>Word bank</h3><div class="bank">'+
+ "".join(f'<div>{icon(i)}<span><b>{w}</b><br>{d}</span></div>' for w,d,i in [BANK[k] for k in (7,2,10,4,0,9,11,3,8,1,6,5)])+
+ '</div><p class="ans">Answers: '+", ".join(f"{n} {w}" for n,(w,_,_) in enumerate(BANK,1))+'.</p>')
 ST=[
 dict(k='simon',n='Simon Says',sub='Tags and selectors',col='#ff6b6b',img='simon',alt='Four kids play Simon Says.',
  idea='Code is like a game of Simon Says. The computer does just what the code says, right where it says.',
@@ -16,7 +60,7 @@ dict(k='parts',n='Shop Window',sub='Parts you can see',col='#f0c93b',img='bshop'
  learn=['<b>Heading</b>: a big title.','<b>Text</b>: words to read.','<b>Image</b>: a picture.','<b>Button</b>: tap it to do a task.','<b>Link</b>: tap it to go to a page.','<b>Input box</b>: a place to type.'],
  syntax=[c([('b','<h1>'),('g','Bot Store'),('r','</h1>'),('n',''),('b','<a '),('p','href'),('r','='),('o','"/parts"'),('b','>'),('g','Parts'),('r','</a>')]),'<p>The tag name tells what kind of part it is. <b>h1</b> is a big heading. <b>a</b> is a link.</p>'],
  src=[MDN('Glossary/UI','MDN: UI'),MDN('Web/HTML','MDN: HTML')],
- paper=('Label the store page','<div class="mock"><p class="big">Bot Store</p><p>Build your own bot.</p><div class="box">( picture of a bot )</div><p><span class="box">Buy</span> &nbsp; <u>See parts</u></p><p><span class="box">Name your bot</span></p></div><p>Write a word next to each part: heading, text, image, button, link, input box.</p>')),
+ paper=('Label the store page',LABEL)),
 dict(k='html',n='Build Table',sub='HTML: how it is put together',col='#6ea8ff',img='bhtml',alt='Hands snap a block robot together in order.',
  idea='HTML is like the build steps for a block bot. It says which blocks there are, what fits inside what, and in what order.',
  learn=['HTML names each part.','Parts can fit inside other parts.','Parts show up in the order you write them.'],
@@ -63,5 +107,5 @@ open('index.html','w').write(HEAD('How Code Works','code.css?v=3')+f'<body><head
 sheets=f'<div class="sheet"><h1>How Code Works</h1><p class="name">Name: ____________________</p><h2>What is code?</h2><p>{DEF}</p><p>Write 3 steps to stack three blocks. A partner follows just what you wrote.</p><ol class="lines"><li></li><li></li><li></li></ol></div>'
 for i,s in enumerate(ST,1):
     t,body=s['paper']
-    sheets+=f'<div class="sheet"><p>Room {i} · {s["sub"]}</p><h2>{t}</h2><p>{s["idea"]}</p>{body}</div>'
-open('worksheets.html','w').write(HEAD('How Code Works: paper activities','paper.css?v=1')+f'<body><div class="tools"><a href="index.html">Back to the store</a> <a href="how-code-works-worksheets.pdf">Get the PDF</a> <button type="button" onclick="print()">Print</button></div>{sheets}<p class="tools">Grown-ups: facts from {MDN("Web","MDN Web Docs")} and {PY}.</p></body></html>')
+    sheets+=f'<div class="sheet {s["k"]}"><p>Room {i} · {s["sub"]}</p><h2>{t}</h2><p>{s["idea"]}</p>{body}</div>'
+open('worksheets.html','w').write(HEAD('How Code Works: paper activities','paper.css?v=2')+f'<body><div class="tools"><a href="index.html">Back to the store</a> <a href="how-code-works-worksheets.pdf">Get the PDF</a> <button type="button" onclick="print()">Print</button></div>{sheets}<p class="tools">Grown-ups: facts from {MDN("Web","MDN Web Docs")} and {PY}.</p></body></html>')
