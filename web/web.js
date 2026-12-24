@@ -84,23 +84,62 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
  town();}
 
 /* try it: pick, send, see */
-{const pages={menu:['Snack Menu','Mango cups: $2'],hours:['Open Hours','After school, 3 to 5']};
+{const pages={menu:['Snack Menu','Mango cups: $2'],toy:['Build a Toy','Snap blocks to build a seahorse.'],video:['Short Videos','Play a video. Then tap Next.'],music:['Music Player','Tap a song to hear it.']};
  let color='#f1e5b4',pick='';
+ const toy={body:'#3fb6a8',fin:'#ffd23f',top:'spikes',tail:'curly'};let vid=0,playing=false;const loved=new Set();let last=-1,audio=null;
+ const hush=()=>{if(audio){audio.close();audio=null}};
+ all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{hush();playing=false;all('.screen').forEach(x=>x.classList.remove('play'))}));
  const game=$('game');
  const bar=k=>all('#stepbar li').forEach((l,i)=>l.setAttribute('aria-current',i===k));
  const big=(t,fn,cls='btn')=>btn(t,fn,cls+' big');
- function choose(){bar(0);const r=el('div','','choices');
-  [['menu','The snack menu'],['hours','The open hours'],['pizza','A pizza page']].forEach(([k,t])=>r.append(big(t,()=>{pick=k;travel(0)},'chip')));
+ function choose(){hush();bar(0);const r=el('div','','choices');
+  [['menu','The snack menu'],['toy','Build a toy'],['video','Short videos'],['music','Music player']].forEach(([k,t])=>r.append(big(t,()=>{pick=k;travel(0)},'chip')));
   game.replaceChildren(el('p','What page do you want? Tap one.'),r)}
- function travel(k){bar(1);const has=pick in pages;
-  const S=[[0,'Your tablet asks for the page.','Send it on'],[1,'The router sends your ask to the right place.','Go to the server'],[2,has?'The server finds the page in its folders.':'The server looks. There is no pizza page.','Send it back'],[0,has?'The page comes back in small parts. Your tablet puts them together.':'The server sends back “404.” That means not found.','Show me']];
+ function travel(k){hush();bar(1);
+  const S=[[0,'Your tablet asks for the page.','Send it on'],[1,'The router sends your ask to the right place.','Go to the server'],[2,'The server finds the page in its folders.','Send it back'],[0,'The page comes back in small parts. Your tablet puts them together.','Show me']];
   const [where,say,next]=S[k],row=el('div','','trip');
   [['browser','Tablet'],['router','Router'],['server','Server']].forEach(([img,name],i)=>{const d=el('div','',i===where?'stop here':'stop'),im=el('img');im.src=`img/${img}.jpg?v=4`;im.alt='';d.append(im,el('b',name));row.append(d)});
   game.replaceChildren(row,el('p',say,'clue'),big(next,()=>k<3?travel(k+1):see()))}
- function see(){bar(2);const has=pick in pages,pg=el('div','','mini');if(has){pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]))}else pg.append(el('h4','404'),el('p','Page not found.'));
-  const r=el('div','','choices');r.append(big('Get another page',choose));if(has)r.append(big('Change this page',change,'chip'));
-  game.replaceChildren(el('p',has?'You got the page. Nice work.':'No page this time. That is OK. Try another one.'),pg,r)}
- function change(){bar(2);const inp=el('input'),lab=el('label','New words for this page');inp.id=lab.htmlFor='newWords';inp.value=pages[pick][1];inp.maxLength=60;
+ const picks=(label,list,key,draw)=>{const row=el('div','','row');row.append(el('b',label));list.forEach(([v,name])=>{const b=btn(name,()=>{toy[key]=v;[...row.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});b.setAttribute('aria-pressed',toy[key]===v);row.append(b)});return row};
+ const widget={
+  menu(pg){const im=el('img','','snack');im.src='img/popcorn.png';im.alt='Popcorn';const out=el('p');pg.append(im,btn('Pick popcorn',()=>out.textContent='Yum. You picked popcorn.','plain'),out)},
+  toy(pg){const NS='http://www.w3.org/2000/svg',box=el('div'),say=el('p');
+   const mk=(t,a,to)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);to.append(e);return e};
+   /* each letter is one block space: C top, H head, E eye, B body, Y belly, F fin, T tail */
+   const TOP={spikes:['.....C.C...','....CCCC...'],crown:['....C.C.C..','....CCCCC..']};
+   const MID=['...HHHHH...','..HHEHHH...','HHHHHHHH...','......BBB..','.....YBBBF.','....YYBBBFF','....YYBBBFF','....YYBBBF.','.....YBBB..'];
+   const TAIL={curly:['......TTT..','.......TT..','...TT..TT..','..TT...TT..','..TTTTTTT..'],long:['......TTT..','......TT...','.....TT....','....TT.....','...TT......']};
+   const draw=drop=>{const col={C:toy.fin,H:toy.body,E:'#ffffff',B:toy.body,Y:'#ffe9a8',F:toy.fin,T:toy.body};
+    say.textContent=`Your seahorse has ${toy.top==='crown'?'a crown':'spikes'} and a ${toy.tail} tail.`;
+    const rows=[...TOP[toy.top],...MID,...TAIL[toy.tail]],svg=mk('svg',{viewBox:'0 0 264 384',class:'toy'+(drop?' drop':''),role:'img','aria-label':say.textContent},box.replaceChildren()||box);
+    rows.forEach((r,y)=>{for(let x=0;x<r.length;){const k=r[x];if(k==='.'){x++;continue}let n=1;while(r[x+n]===k&&n<3&&k!=='E')n++;
+      const g=mk('g',{},svg),X=x*24,Y=y*24+6;g.style.animationDelay=`${(rows.length-y)*.07}s`;
+      for(let c=0;c<n;c++)if(!y||rows[y-1][x+c]==='.')mk('rect',{x:X+c*24+5,y:Y-5,width:14,height:7,rx:2,fill:col[k],stroke:'#14041f','stroke-width':1.5},g);
+      mk('rect',{x:X,y:Y,width:n*24,height:24,rx:4,fill:col[k],stroke:'#14041f','stroke-width':1.5},g);
+      mk('rect',{x:X+1.5,y:Y+17,width:n*24-3,height:5.5,rx:2,fill:'#000',opacity:.18},g);
+      for(let c=0;c<n;c++){const cx=X+c*24+12;mk('circle',{cx,cy:Y+11,r:6.5,fill:'#000',opacity:.14},g);mk('circle',{cx:cx-1,cy:Y+10,r:5.5,fill:col[k]},g);mk('circle',{cx:cx-2.5,cy:Y+8.5,r:2,fill:'#fff',opacity:.55},g)}
+      if(k==='E')mk('circle',{cx:X+11,cy:Y+11,r:6,fill:'#14041f'},g);
+      x+=n}})};
+   const set=()=>draw(false);
+   pg.append(box,say,btn('Snap it together again',()=>draw(true),'plain'),picks('Color',[['#3fb6a8','Teal'],['#f08a4b','Orange'],['#9b7ae0','Purple']],'body',set),picks('Fin',[['#ffd23f','Yellow'],['#ff6fae','Pink']],'fin',set),picks('Top',[['spikes','Spikes'],['crown','Crown']],'top',set),picks('Tail',[['curly','Curly'],['long','Long']],'tail',set));draw(true)},
+  video(pg){const V=[['dance','Rooftop dance'],['puppy','Puppy and bubble'],['robot','Robot waters a plant']];
+   const screen=el('div','','screen'),im=el('img'),cap=el('b'),row=el('div','','row');screen.append(im,cap);
+   const play=btn('',()=>{playing=!playing;draw()},'plain'),heart=btn('',()=>{loved.has(vid)?loved.delete(vid):loved.add(vid);draw()},'plain');
+   function draw(){const [f,name]=V[vid];im.src=`img/vid_${f}.jpg`;im.alt=name;cap.textContent=name;screen.className=`screen ${f}${playing?' play':''}`;play.textContent=playing?'Pause':'Play';heart.textContent=loved.has(vid)?'♥ Liked':'♡ Like';heart.setAttribute('aria-pressed',loved.has(vid))}
+   row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;draw()},'plain'));pg.append(screen,row,el('p','These are moving pictures made for play.'));playing=false;draw()},
+  music(pg){const M=[['Sleepy Moon','calm',[262,330,392,330,294,349,330,262],.5],['Soft Rain','calm',[392,330,294,262,294,330,294,262],.5],['Frog Hop','bouncy',[262,392,262,440,330,523,392,523],.22],['Sunny Skip','bouncy',[330,392,440,523,440,392,330,392],.22]];
+   const now=el('p','No song is playing.'),rec=el('div','','rec');now.setAttribute('aria-live','polite');
+   function start(i){hush();last=i;const [name,mood,notes,len]=M[i];now.textContent=`Playing: ${name}. It is a ${mood} song.`;
+    try{audio=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((f,n)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+n*len;o.type=mood==='calm'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len*.95);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)})}catch(e){}
+    suggest()}
+   function suggest(){rec.replaceChildren();if(last<0)return;const [,mood]=M[last],j=M.findIndex((m,i)=>i!==last&&m[1]===mood);
+    rec.append(el('h4','You may also like'),btn(`♪ ${M[j][0]}`,()=>start(j),'plain'),el('p',`Why? You picked a ${mood} song. This one is ${mood} too.`))}
+   pg.append(now);const list=el('div','','songs');M.forEach(([name],i)=>list.append(btn(`♪ ${name}`,()=>start(i),'plain')));
+   pg.append(list,btn('Stop',()=>{hush();now.textContent='No song is playing.'},'plain'),rec);suggest()}};
+ function see(){bar(2);const pg=el('div','','mini page');pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]));widget[pick](pg);
+  const r=el('div','','choices');r.append(big('Get another page',choose),big('Change this page',change,'chip'));
+  game.replaceChildren(el('p','You got the page. Nice work.'),pg,r)}
+ function change(){hush();bar(2);const inp=el('input'),lab=el('label','New words for this page');inp.id=lab.htmlFor='newWords';inp.value=pages[pick][1];inp.maxLength=60;
   const sw=el('div','','row');[['#f1e5b4','Yellow'],['#cfead6','Green'],['#d6def7','Blue'],['#f6d5dd','Pink']].forEach(([c,name])=>{const s=btn(name,()=>{color=c;[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===s))});s.setAttribute('aria-pressed',c===color);sw.append(s)});
   game.replaceChildren(el('p','Now you work on the server. Change the words or the color. Then ask for the page again.'),lab,inp,el('p','Page color'),sw,big('Save and ask again',()=>{pages[pick][1]=inp.value.trim()||pages[pick][1];travel(0)}))}
  choose();}
