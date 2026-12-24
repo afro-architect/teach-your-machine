@@ -59,3 +59,20 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pink)!im
 .mini h4{margin:0 0 4px;font-size:1.3em}
 .mini .plain{min-height:48px;padding:8px 14px;color:#1c1430;background:#e9e6f2;border:2px solid #1c1430;border-radius:10px;cursor:pointer}
 .mini.styled .plain{background:#ff3d9a}
+
+/* games */
+.clue{font-weight:bold;font-size:1.1em;background:#251a57;border-radius:12px;padding:12px}
+.done{border-color:var(--green)!important;cursor:default}#pieces{margin-top:12px}#path:not(:empty){margin-bottom:4px}
+.map{width:100%;height:auto;background:#0c0722;border:2px solid #4a3796;border-radius:14px;margin-bottom:10px}
+.road{cursor:pointer}.road .hit{stroke:transparent;stroke-width:34}.road .line{stroke:#8f7ae0;stroke-width:9;stroke-linecap:round}
+.road.used .line{stroke:var(--green)}.road.closed .line{stroke:#4a3f6b;stroke-dasharray:3 14}.road .x{display:none;fill:var(--red);font:bold 26px system-ui;text-anchor:middle}.road.closed .x{display:block}
+.place{fill:#1d1447;stroke:var(--blue);stroke-width:2.5}.name{fill:#f6f1ff;font:bold 16px system-ui;text-anchor:middle;pointer-events:none}.dot{fill:var(--yellow)}
+.town{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.building,.door{min-width:0;border:2px solid #5b46b0;cursor:pointer;overflow-wrap:anywhere;font-size:.85em;font-weight:bold;padding:8px 4px}
+.building{min-height:120px;border-radius:8px 8px 0 0;background:#1d1447 repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,225,77,.55) 12px 22px,transparent 22px 30px) center 14px/100% 30px no-repeat;display:flex;align-items:flex-end;justify-content:center}
+.door{min-height:130px;border-radius:40px 40px 0 0;background:#3a2670;border-color:var(--yellow)}
+.stepbar{display:flex;gap:6px;list-style:none;padding:0}.stepbar li{flex:1;text-align:center;border:2px solid #5b46b0;border-radius:10px;padding:6px;font-weight:bold}.stepbar li[aria-current=true]{background:var(--yellow);border-color:var(--yellow);color:#14041f}
+.choices{display:grid;gap:10px}.big{width:100%;min-height:60px;font-size:1.1em;font-weight:bold;margin-top:4px}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stop{text-align:center;border:3px solid transparent;border-radius:14px;padding:4px;opacity:.45}.stop img{width:100%;height:auto;border-radius:10px}.stop.here{opacity:1;border-color:var(--yellow)}
+#game .mini{margin-bottom:10px}
+.building{white-space:pre-line;text-align:center;font-size:1em;line-height:1.2}
