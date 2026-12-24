@@ -58,19 +58,3 @@ dialog h3:focus{outline:none}
 .word[hidden]{display:none}#topics{margin-top:8px}
 .tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:420px}.tiles i{aspect-ratio:1;background:#e4e0ef;border-radius:3px}.tiles i.on{background:var(--a)}.tiles.small4{grid-template-columns:repeat(8,1fr);max-width:240px;margin-bottom:10px}input[type=range]{width:100%;min-height:44px}
 
-/* dark eco theme, same colors as the web lesson */
-:root{color-scheme:dark;--bg:#07150f;--ink:#e6f4ea;--line:#2f5c48;--a:#5fe3c0;--on:#04140e;--card:#0f241b;--soft:#153126;--warm:#2e2614;--ok:#3fbf8f}
-header{background:#0b2a1f;color:#e6f4ea}a{color:var(--a)}
-nav,.card,nav button,.chip,.tile,.word,.ring,.fcard,.role,.meter,textarea,input[type=text],input[type=number],select,.seq .name,.seq .r>span,.seq .r button:not(.name),.pix button,dialog{background:var(--card);color:var(--ink)}
-nav button[aria-selected=true],.btn,.chip[aria-pressed=true],.seq .r button[aria-pressed=true]:not(.name){background:var(--a);color:var(--on);border-color:var(--a)}
-.btn.alt{background:var(--card);color:var(--a)}
-.small{color:#a9c9b8}
-.card.move,.move{background:var(--warm);border-color:#8a6a2c}.card.help,.help,.fcard.sos{border-color:#ff8a80}
-.fold{border-color:#000;background:linear-gradient(90deg,var(--soft) 0 48%,#0a1d15 50%,var(--soft) 52% 100%)}
-.pix button{border-color:#5d8a75}.pix button[aria-pressed=true]{background:var(--ink)}
-.seq .name.off{color:#8fb0a0;background:var(--soft)}.seq .r button.bt,.seq .r button.alt2:not([aria-pressed=true]),.tiles i{background:var(--soft)}.tiles i.on{background:var(--a)}
-.seq .r button.bt{border-left-color:#8fb0a0}.seq .r.head i.in{background:#5a451c}.seq .r.head i.now{background:#ffc15e;color:var(--on)}.seq .r button.now{border-color:#ffc15e}
-.sw{border-color:#8fb0a0}.meter{border-color:#8fb0a0}.bridge{background:var(--soft)}
-dialog::backdrop{background:rgba(0,0,0,.75)}
-#net text{fill:var(--ink);stroke:var(--card)}#net circle{stroke:#a9c9b8}
-#net circle[fill="#eee"]{fill:var(--soft)}

@@ -106,6 +106,7 @@ All work is from December 21 and 22, 2026.
 34. Lowered the Teen Lab text to about a 4th grade reading level. Grade levels come from a rough formula, not a test with readers. Science words, safety numbers and sources were kept. Put both lessons in a preview folder for review.
 35. The web lesson and Chips pictures came out as flat drawings that did not match the 3D style of the other lessons. All 25 were redrawn in the 3D style with a dark eco-futurist palette (Nano Banana 3), and the web lesson got a matching dark theme. The page the pretend server sends keeps its own light color.
 36. Changed the whole Teen Lab to the same dark eco theme as the web lesson, and checked text contrast on every tab and pop-up with a script.
+37. Misread the request: the GPU lesson was meant to be its own dark Teen Lab. Moved it, its word cards and its pictures to the gpu folder, and put the first Teen Lab back in light mode without the Chips tab (undoes the placement in 32 and the theme in 36).
 20. Removed the separate "You" and "What's Next" tabs and braided their content into the AI tabs as "You + AI" activities.
 21. Moved 988 help and the teen brain information into footer pop-up cards, and added a third card on success beyond this tool.
 22. Added a pretend camera classifier under computer vision. Students change light, view, background and hand skin tone, add training photos and compare test scores. It uses drawings and made-up scores, not a real camera or model.
