@@ -113,3 +113,5 @@ header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:10
 .board.cake{grid-template-columns:1fr;gap:4px}
 .board.cake i{aspect-ratio:auto;justify-content:flex-start;gap:6px;padding:5px 6px;min-height:44px;font-size:14px;border-radius:8px}
 .board.cake i svg{width:28px;height:28px;flex:none}.board.cake i b{font-size:14px}.board.cake i em{font-style:normal;font-size:11px;margin-left:auto;white-space:nowrap}
+
+.clues{width:100%;border-collapse:collapse;font-size:.8em;text-align:center}.clues th,.clues td{border:1px solid var(--line);padding:6px 3px}.clues tr>:first-child{text-align:left}
