@@ -45,11 +45,12 @@ all('video.loop').forEach(v=>{v.muted=true;seen.observe(v);v.onclick=()=>{if(v.p
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)all('video.loop').forEach(v=>{v.dataset.off=1;v.removeAttribute('autoplay');v.pause()});
 /* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
 const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
-const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'48 95%']};
+const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'30 30%']};
 const base=art.join('').split('').map(c=>look[c]);let add=90,now,pick=null;
 const px=$('px'),adds=[...document.querySelectorAll('#adds .chip')];
 base.forEach((_,i)=>{const c=mk('button');c.type='button';c.onclick=()=>{$('pxOut').textContent=`This pixel’s brightness is ${now[i]}.`};px.append(c)});
-function paintPx(){[...px.children].forEach((c,i)=>{c.style.background=`hsl(${base[i][1]} ${Math.round(now[i]/255*100)}%)`;c.className=i===pick?'pick':'';c.setAttribute('aria-label',`Pixel ${i+1}, brightness ${now[i]}`)})}
+function paintPx(){[...px.children].forEach((c,i)=>{c.style.background=`hsl(${base[i][1]} ${Math.round(now[i]/255*100)}%)`;c.className=i===pick?'pick':'';c.setAttribute('aria-label',`Pixel ${i+1}, brightness ${now[i]}${i===53||i===54?', part of the key':''}`)});
+ const l=Math.round((now[53]+now[54])/5.1);all('#keyIcon .gold').forEach(g=>g.style.stroke=`hsl(48 95% ${Math.min(88,l+4)}%)`)}
 function darken(){now=base.map(b=>b[0]);pick=null;paintPx();$('pxOut').textContent='Too dark. Can you spot the key? Tap a pixel to read its number.'}
 let next=0;const order=[53,54,44,6];
 const run=i=>now[i]=Math.min(255,base[i][0]+add);
