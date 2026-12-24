@@ -95,11 +95,16 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
  function choose(){hush();bar(0);const r=el('div','','choices');
   [['menu','The snack menu'],['toy','Build a toy'],['video','Short videos'],['music','Music player']].forEach(([k,t])=>r.append(big(t,()=>{pick=k;travel(0)},'chip')));
   game.replaceChildren(el('p','What page do you want? Tap one.'),r)}
- function travel(k){hush();bar(1);
-  const S=[[0,'Your tablet asks for the page.','Send it on'],[1,'The router sends your ask to the right place.','Go to the server'],[2,'The server finds the page in its folders.','Send it back'],[0,'The page comes back in small parts. Your tablet puts them together.','Show me']];
-  const [where,say,next]=S[k],row=el('div','','trip');
-  [['browser','Tablet'],['router','Router'],['server','Server']].forEach(([img,name],i)=>{const d=el('div','',i===where?'stop here':'stop'),im=el('img');im.src=`img/${img}.jpg?v=4`;im.alt='';d.append(im,el('b',name));row.append(d)});
-  game.replaceChildren(row,el('p',say,'clue'),big(next,()=>k<3?travel(k+1):see()))}
+ /* one video per click: the packet of light goes tablet, router, server, then back */
+ function travel(k){hush();bar(k?1:0);
+  const S=[['tap','browser','Tablet to router','You tapped. Your ask turns into a packet of light. It flies to the router.','Send'],['route','router','Router to server','The router catches the light. It sends your ask on to the server.','Send it back'],['serve','server','Server to tablet','The server finds the page. It sends it back to your tablet.','Show me']];
+  const [clip,still,label,say,next]=S[k],screen=el('div','','screen trip-screen'),v=el('video');
+  v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.poster=`img/${still}.jpg?v=4`;v.src=`img/clip_${clip}.mp4`;v.setAttribute('aria-label',label);
+  screen.append(v,el('b',label));
+  const go=big(next,()=>k<2?travel(k+1):see()),again=btn('Watch again',()=>play(),'chip');
+  const ready=()=>{go.disabled=false};v.onended=ready;v.onerror=ready;
+  function play(){v.currentTime=0;const p=v.play();if(p)p.catch(ready)}
+  go.disabled=true;game.replaceChildren(screen,el('p',say,'clue'),go,again);play();setTimeout(ready,8000);$('stepbar').scrollIntoView({block:'start'})}
  const picks=(label,list,key,draw)=>{const row=el('div','','row');row.append(el('b',label));list.forEach(([v,name])=>{const b=btn(name,()=>{toy[key]=v;[...row.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});b.setAttribute('aria-pressed',toy[key]===v);row.append(b)});return row};
  const widget={
   menu(pg){const screen=el('div','','screen'),v=el('video'),out=el('p');
@@ -143,10 +148,17 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
     rec.append(el('h4','You may also like'),btn(`♪ ${M[j][0]}`,()=>start(j),'plain'),el('p',`Why? You picked a ${mood} song. This one is ${mood} too.`))}
    pg.append(now);const list=el('div','','songs');M.forEach(([name],i)=>list.append(btn(`♪ ${name}`,()=>start(i),'plain')));
    pg.append(list,btn('Stop',()=>{hush();now.textContent='No song is playing.'},'plain'),rec);suggest()}};
- function see(){bar(2);const pg=el('div','','mini page');pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]));widget[pick](pg);
-  const r=el('div','','choices');r.append(big('Get another page',choose),big('Change this page',change,'chip'));
+ function see(){bar(2);const pg=el('div','','mini page arrive');pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]));widget[pick](pg);
+  const r=el('div','','choices');r.append(big('Get another page',choose),big('Change and save',change,'chip'));
   game.replaceChildren(el('p','You got the page. Nice work.'),pg,r)}
- function change(){hush();bar(2);const inp=el('input'),lab=el('label','New words for this page');inp.id=lab.htmlFor='newWords';inp.value=pages[pick][1];inp.maxLength=60;
-  const sw=el('div','','row');[['#f1e5b4','Yellow'],['#cfead6','Green'],['#d6def7','Blue'],['#f6d5dd','Pink']].forEach(([c,name])=>{const s=btn(name,()=>{color=c;[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===s))});s.setAttribute('aria-pressed',c===color);sw.append(s)});
-  game.replaceChildren(el('p','Now you work on the server. Change the words or the color. Then ask for the page again.'),lab,inp,el('p','Page color'),sw,big('Save and ask again',()=>{pages[pick][1]=inp.value.trim()||pages[pick][1];travel(0)}))}
+ function change(){hush();bar(3);const inp=el('input'),lab=el('label','New words for this page');inp.id=lab.htmlFor='newWords';inp.value=pages[pick][1];inp.maxLength=60;
+  let next=color;
+  const sw=el('div','','row');[['#f1e5b4','Yellow'],['#cfead6','Green'],['#d6def7','Blue'],['#f6d5dd','Pink']].forEach(([c,name])=>{const b=btn(name,()=>{next=c;[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===b));unsaved()});b.setAttribute('aria-pressed',c===next);sw.append(b)});
+  const folder=el('div','','saved'),file=el('div','','saved-file'),words=el('p'),note=el('p','','clue');folder.append(el('b','Server folder'),file);file.append(el('small',`${pick}.html`),words);
+  const show=()=>{words.textContent=pages[pick][1];file.style.background=color};
+  const save=big('Save',()=>{pages[pick][1]=inp.value.trim()||pages[pick][1];color=next;show();file.classList.remove('flash');void file.offsetWidth;file.classList.add('flash');note.textContent='Saved. Look in the server folder. It has your changes.';send.hidden=false});
+  const send=big('Send the new page',()=>travel(0),'chip');send.hidden=true;
+  function unsaved(){note.textContent='Not saved yet. Tap Save.';send.hidden=true}
+  inp.oninput=unsaved;show();note.textContent='Change the words or the color. Then tap Save.';note.setAttribute('aria-live','polite');
+  game.replaceChildren(el('p','Now you work on the server.'),lab,inp,el('p','Page color'),sw,folder,note,save,send)}
  choose();}
