@@ -14,11 +14,11 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
 [['Who asks for the page?','Browser'],['Who keeps the page?','Server'],['Who shows you the page?','Browser'],['Who sends the page?','Server']].forEach(([q,a])=>{
  const out=el('span'),row=el('div','', 'row');['Browser','Server'].forEach(c=>row.append(btn(c,()=>out.textContent=c===a?'Yes.':'Try again.')));row.append(out);$('quiz').append(el('p',q),row)});
 /* address parts */
-[['https://','This keeps your trip safe from peeking. It does not mean the site is good.'],['snacks.example','The name of the site.'],['/menu.html','The page you want on that site.']].forEach(([p,t])=>$('url').append(btn(p,b=>{all('#url .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('urlOut').textContent=t})));
-[['snacks.example','192.0.2.10'],['library.example','192.0.2.25'],['soccer.example','192.0.2.44']].forEach(([n,ip])=>$('dns').append(btn(n,()=>$('dnsOut').textContent=`The number for ${n} is ${ip}.`)));
+[['https://','This keeps your visit private on the way. It does not mean the site is good.'],['example.com','The domain name. It is like the name on the building.'],['/menu.html','The page. It is like one door in the building.']].forEach(([p,t])=>$('url').append(btn(p,b=>{all('#url .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('urlOut').textContent=t})));
+[['example.com','192.0.2.10'],['example.org','192.0.2.25'],['example.edu','192.0.2.44']].forEach(([n,ip])=>$('dns').append(btn(n,()=>$('dnsOut').textContent=`The number for ${n} is ${ip}.`)));
 /* path */
 [['browser','Your tablet','You ask for a page here.'],['wifi','Wi-Fi','Your ask goes through the air.'],['router','Router','This box sends it the right way.'],['cable','Long wires','It can go far. Even under the sea.'],['datacenter','Data center','A big building full of computers.'],['server','Server','It finds the page and sends it back.']].forEach(([img,name,text],i)=>{
- const b=btn('',()=>{$('pathOut').textContent=`Stop ${i+1}, ${name}: ${text}`;all('#path .word').forEach(x=>x.setAttribute('aria-current',x===b))},'word'),im=el('img');im.src=`img/${img}.jpg?v=2`;im.alt='';b.append(im,el('b',`${i+1}. ${name}`));$('path').append(b)});
+ const b=btn('',()=>{$('pathOut').textContent=`Stop ${i+1}, ${name}: ${text}`;all('#path .word').forEach(x=>x.setAttribute('aria-current',x===b))},'word'),im=el('img');im.src=`img/${img}.jpg?v=4`;im.alt='';b.append(im,el('b',`${i+1}. ${name}`));$('path').append(b)});
 /* request simulation */
 const files={'menu.html':'<h1>Snack Menu</h1>\n<p>Mango cups: $2</p>\n<p>Popcorn: $1</p>','hours.html':'<h1>Hours</h1>\n<p>Open after school, 3 to 5.</p>'};
 let color='#fff3d6',step=0;
@@ -32,6 +32,6 @@ $('next').onclick=()=>{const f=$('addr').value,ok=f in files;
  $('steps').append(el('li',S[step]));
  if(step===4&&ok)[2,3,1].forEach(n=>$('packs').append(el('span',`Part ${n} of 3`,'pack')));
  if(step===5){$('packs').replaceChildren(...(ok?[1,2,3].map(n=>el('span',`Part ${n} of 3`,'pack')):[]));
-  $('bar').textContent='https://snacks.example/'+f;
+  $('bar').textContent='https://example.com/'+f;
   $('view').srcdoc=`<body style="font-family:sans-serif;background:${ok?color:'#eee'}">${ok?files[f]:'<h1>404</h1><p>Page not found.</p>'}`;$('next').disabled=true}
  step++};

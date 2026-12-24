@@ -29,3 +29,5 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--blue)!im
 .btn{background:var(--green)!important;border-color:var(--green)!important;color:#04140e!important}
 .btn.alt{background:#0f241b!important;border-color:var(--red)!important;color:var(--red)!important}
 input,select,textarea,.bar,#dnsOut{color:var(--orange)}.pack{border-color:var(--orange);color:var(--orange)}
+
+.ends li{margin:8px 0}

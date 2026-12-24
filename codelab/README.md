@@ -1,0 +1,13 @@
+# How Code Works (tween lesson)
+
+A sneaker workshop with six rooms: tags and selectors, page parts, HTML, CSS, JavaScript, and Python.
+
+- `python3 build.py` (run in this folder) makes `index.html` and `worksheets.html` from one list of rooms.
+- `how-code-works-worksheets.pdf` is printed from `worksheets.html`, for places with few computers or no Wi-Fi.
+- The reading level is aimed at 2nd grade. It has not been tested with children yet.
+- Python is a play copy made with JavaScript. It does not run real Python.
+
+## Fixes so far
+
+- The first picture batch for the last seven scenes failed because too many were requested at once. They were made in a second batch.
+- The "When" and "Do this" menus sat on one crowded line on a phone. Each now has its own line.

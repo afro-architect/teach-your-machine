@@ -1,0 +1,11 @@
+body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#111;background:#fff}
+.sheet,.tools{max-width:7in;margin:0 auto;padding:20px}.sheet{border-bottom:2px dashed #888}
+h1,h2{margin:6px 0}pre{font:16px/1.6 ui-monospace,monospace;border:2px solid #111;padding:10px;white-space:pre-wrap}
+.cut{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}.cut.wide{grid-template-columns:1fr}
+.cut span{border:2px dashed #111;padding:18px 8px;text-align:center;font:700 17px ui-monospace,monospace;overflow-wrap:anywhere}
+.mock{border:3px solid #111;padding:10px 16px}.big{font-size:28px;font-weight:800;margin:4px 0}.box{display:inline-block;border:2px solid #111;padding:8px 16px}div.box{display:block;height:70px;width:60%}
+.draw{border:2px solid #111;height:2.4in}.draw.two{height:2in;background:linear-gradient(#111,#111) center/2px 100% no-repeat}
+.shoes,.slots{display:flex;gap:10px;margin:14px 0}.shoes span,.slots span{flex:1;border:3px solid #111;height:100px;text-align:center}.shoes span{border-radius:60px 60px 12px 12px;line-height:150px}
+.lines li{border-bottom:1px solid #111;height:48px}.ans{font-size:13px;transform:rotate(180deg)}
+@media print{.tools{display:none}.sheet{border:0;padding:0;break-after:page}.sheet:last-of-type{break-after:auto}}
+@page{margin:.6in}
