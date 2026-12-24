@@ -95,3 +95,15 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pink)!im
 .page .row button.chip{background:#ebe6f2;color:#14041f;border:2px solid #14041f}
 .page .row button.chip[aria-pressed=true]{background:#14041f;color:#fff}
 .page .screen{margin-bottom:10px}
+#game .btn:disabled{opacity:.5}
+.saved{border:2px solid #5b46b0;border-radius:14px;padding:10px;margin:12px 0}
+.saved-file{margin-top:8px;border-radius:10px;padding:8px 12px;color:#14041f}.saved-file p{margin:4px 0;font-weight:bold;overflow-wrap:anywhere}
+.saved-file.flash{animation:saved .7s ease-out}
+@keyframes saved{0%{transform:translateY(-24px) scale(1.06);box-shadow:0 0 0 6px var(--yellow)}100%{transform:none;box-shadow:none}}
+.stepbar li{padding:6px 1px;font-size:15px;white-space:nowrap}
+.mini.arrive{animation:arrive .6s ease-out}
+@keyframes arrive{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mini.arrive{animation:none}}
+.trip-screen{margin:10px auto;max-width:340px}
+#game>.chip{display:block;margin:8px auto 0}
+.screen.trip-screen b{left:8px;top:8px;bottom:auto}
