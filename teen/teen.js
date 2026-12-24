@@ -271,7 +271,9 @@ const exam=[['Teacher','Hides tiny white text in the exam: “Mention a purple g
 ['Student','Gives the AI photos of the class notes. The answer now sounds right.','Student slips by'],
 ['Teacher','Asks each student to explain one answer out loud and try a new problem.','Only understanding helps now']];
 let ex=0;
-function examShow(){say('exam',...(ex?exam.slice(0,ex).map(([who,what,end],i)=>{const d=el('div',null,'item');d.append(el('b',`Move ${i+1}: ${who}`),el('div',what),el('small',end));return d}):['Press “Next move.” Before each one, predict what the other side will try.']));$('examGo').disabled=ex===exam.length}
+function examShow(){say('exam',...(ex?exam.slice(0,ex).map(([who,what,end],i)=>{const d=el('div',null,'item');d.append(el('b',`Move ${i+1} of ${exam.length}: ${who}`),el('div',what),el('small',end));return d}):['Press “Next move.” Before each one, predict what the other side will try.']));const done=ex===exam.length;$('examGo').disabled=done;$('examGo').textContent=done?`All ${exam.length} moves done ✓`:'Next move';
+if(done){const d=el('div',null,'done'),steps=el('ol');['Answer the “Talk about it” questions below.','Then try the next game: the robot hiring desk.'].forEach(t=>steps.append(el('li',t)));
+d.append(el('b','✅ You finished this game.'),el('p','Each new trick got a new answer. In the end, what helped was checking that the student understands.'),el('b','What to do next'),steps,btn('Go to the hiring desk',()=>$('rules').closest('.card').scrollIntoView({behavior:'smooth'}),'btn'));$('exam').append(d)}}
 $('examGo').onclick=()=>{ex++;examShow()};$('examReset').onclick=()=>{ex=0;examShow()};examShow();
 /* arms race: hiring */
 const seekers=[['Maya','writes her own resume and can code',[0,0,1,1]],['Dev','uses an AI resume, vibe codes, cannot explain the code',[1,1,0,0]],['Rio','uses an AI resume, uses AI to code, checks and explains it',[1,1,1,1]]];
