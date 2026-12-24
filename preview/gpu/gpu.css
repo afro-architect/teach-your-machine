@@ -93,7 +93,7 @@ input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=
 
 /* slow race and night level */
 .btn:disabled{opacity:.45;cursor:default}
-.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.teams .card{margin:0}.team video{display:block;width:100%;height:auto;aspect-ratio:478/540;border-radius:12px;margin-bottom:10px;cursor:pointer}.team p{margin:0}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.teams .card{margin:0}.team video{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:10px;cursor:pointer}.team p{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two p{margin:8px 0;line-height:1.35}
 .tick{font-size:1.4em;font-weight:bold;margin:8px 0 0}
 .board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:340px;align-content:start}
