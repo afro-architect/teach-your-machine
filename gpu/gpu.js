@@ -29,7 +29,7 @@ $('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';tic
 all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{stop();$('raceVid').pause()}));reset();
 /* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
 const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
-const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[60,'48 95%']};
+const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'48 95%']};
 const base=art.join('').split('').map(c=>look[c]);let add=90,now,pick=null;
 const px=$('px'),adds=[...document.querySelectorAll('#adds .chip')];
 base.forEach((_,i)=>{const c=mk('button');c.type='button';c.onclick=()=>{$('pxOut').textContent=`This pixel’s brightness is ${now[i]}.`};px.append(c)});
