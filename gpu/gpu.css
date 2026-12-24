@@ -103,3 +103,4 @@ input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=
 .scenepx{display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;gap:1px;background:#000;border:6px solid #000;border-radius:10px;margin:10px 0}
 .scenepx button{aspect-ratio:1;border:0;padding:0;border-radius:0;min-width:0}.scenepx button.pick{outline:3px solid #fff;outline-offset:-3px}
 .two p span{display:block;min-height:3.2em}.two div>p{font-size:.9em}
+header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:100%;max-width:860px;margin:0 auto 12px;height:auto;aspect-ratio:2/1;object-fit:cover}header h1,header p{padding:0 16px}
