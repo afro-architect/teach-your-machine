@@ -27,7 +27,7 @@
 <main>
 <!-- HOME -->
 <section role="tabpanel" id="p-home" aria-labelledby="t-home">
-  <div class="card story"><p class="stopn">Gardener Rosa’s story · Start</p><h3>Help Rosa with her garden</h3><img class="scene" src="gardener.jpg" width="1000" height="747" alt="Rosa the gardener stands in her toolshed door holding a seed packet."><p>Rosa grows flowers and peppers. She has a lot of work! A machine can help, but someone has to teach it. That is you.</p><ol><li>Build a model to sort flowers.</li><li>Open a toolshed for garden files.</li><li>Train a model to name flowers.</li><li>Check that the examples are fair.</li></ol><button type="button" class="btn" data-go="t-build">Start Rosa’s story</button></div>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Start</p><h3>Help Rosa with her garden</h3><img class="scene" src="gardener.jpg" width="1000" height="747" alt="Rosa the gardener stands in her toolshed door holding a seed packet."><p>Rosa grows flowers and peppers. She has a lot of work! A machine can help, but someone has to teach it. That is you.</p><ol><li>Build a model to sort flowers.</li><li>Open a shed for her files.</li><li>Train a model to name flowers.</li><li>Make sure it is fair.</li></ol><button type="button" class="btn" data-go="t-build">Start Rosa’s story</button></div>
   <div class="card">
     <h2>Hi! What is this site?</h2>
     <p class="big">This site shows you how to teach your machine. It is a lot like growing a garden!</p>
@@ -40,7 +40,7 @@
       <button class="tile" data-go="t-build"><div class="ico">🌱</div><h3>1. Build a Model</h3><p>Plant some seeds. Watch it grow!</p></button>
       <button class="tile" data-go="t-server"><img class="shed" src="toolshed.svg" alt=""><h3>2. Local Server</h3><p>Open your own toolshed, where the seeds are kept.</p></button>
       <button class="tile" data-go="t-train"><div class="ico">🌸</div><h3>3. Train a Model</h3><p>Teach your machine to know flowers.</p></button>
-      <button class="tile" data-go="t-bias"><div class="ico">🫑</div><h3>4. Fair Data</h3><p>What if the computer only sees some examples?</p></button>
+      <button class="tile" data-go="t-bias"><div class="ico">🫑</div><h3>4. Fair Data</h3><p>What if it only sees one kind?</p></button>
     </div>
   </div>
   <div class="card">
@@ -137,23 +137,23 @@
 
 <!-- SERVER -->
 <section role="tabpanel" id="p-server" aria-labelledby="t-server" hidden>
-  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 2 of 4</p><h3>Where do the files go?</h3><p>Rosa needs one safe spot for her garden files, like her toolshed for seeds. <b>Your job:</b> open a toolshed on your computer with a grown-up.</p></div>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 2 of 4</p><h3>Where do the files go?</h3><p>Rosa needs a safe spot for her files. Her shed keeps seeds. Your computer can keep files. <b>Your job:</b> open a file shed. Ask a grown-up to help.</p></div>
   <div class="card">
     <h2>2. Local Server</h2>
     <img class="scene" src="gardener.jpg" width="1000" height="747" alt="Cartoon picture: a woman gardener in a straw hat and denim apron stands in the toolshed door holding a seed packet. Tools and pots are inside.">
-    <p class="big">A gardener fills a toolshed with seeds and tools. Later, the gardener uses them when the garden needs them.</p>
-    <p>A website keeps its things on a <span class="word">server</span>. A server is a machine that stores information, like instructions, code, and files. Those are like the seeds and tools.</p>
+    <p class="big">A gardener puts seeds and tools in a shed. Later, she gets them out to use.</p>
+    <p>A website keeps its things on a <span class="word">server</span>. A server is a machine that keeps things. It keeps files and code. These are like seeds and tools.</p>
     <p class="helper">🛖 The <b>server</b> is like the <b>toolshed</b>.<br>
     🌱 The stored <b>files and code</b> are like the <b>seeds and tools</b>.<br>
     🧑‍🌾 The <b>website's instructions</b> are like the <b>gardener</b>.</p>
-    <p>The server is where the gardener gets things from the shed and puts things back. Our little practice server only hands things out.</p>
-    <p>A <b>local</b> server is a toolshed inside <b>your own</b> computer. With <code>localhost</code>, you visit it from this computer.</p>
+    <p>A server can give things out. It can take things in, too. Our small one only gives things out.</p>
+    <p><b>Local</b> means close to you. A local server is a shed inside <b>your own</b> computer. Type <code>localhost</code> to visit it.</p>
     <div class="bar" role="progressbar" aria-label="Lesson 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="server"></div></div>
   </div>
   <div class="card">
     <p class="helper">📱 <b>On a phone or iPad?</b> You can read the lesson and take the quiz. The code only runs on a laptop or desktop. Ask a grown-up to help you send it there.</p>
     <p class="helper">👩‍🏫 Do these steps with a grown-up. You will type in a special window called the <span class="word">terminal</span>. On a Mac it is called Terminal. On Windows it is called PowerShell.</p>
-    <div class="step"><input type="checkbox" id="s1" data-l="server"><label for="s1"><b>Check for Python.</b> Python is a language the computer understands. Type this and press Enter:</label></div>
+    <div class="step"><input type="checkbox" id="s1" data-l="server"><label for="s1"><b>Look for Python.</b> Python is a code language. The computer can read it. Type this. Then press Enter:</label></div>
     <pre><button class="copy">Copy</button><code>python3 --version</code></pre>
     <p>You should see a number like 3.12. If not, ask your grown-up to get Python from python.org.</p>
     <div class="step"><input type="checkbox" id="s2" data-l="server"><label for="s2"><b>Open the toolshed.</b> Go to the folder with this site. Then type:</label></div>
@@ -197,7 +197,7 @@
     <p class="helper">🌿 <b>Basil</b> is thirsty. It likes soil that stays a little damp.<br>
     🌵 A <b>succulent</b> can handle dry days. It stores water in its thick leaves. Its soil should dry out before you water again. Too much water can rot its roots.</p>
     <p><b>The test:</b> show the machine a plant it did not practice with. Does it pick the right amount of water?</p>
-    <p>If the machine only practiced with basil, it might give a succulent way too much water. So we add more kinds of plants, train again, and test again.</p>
+    <p>What if the machine only saw basil? It might give a succulent too much water. So we add more kinds of plants. Then we train and test again.</p>
     <p><b>Talk about it:</b> What other plants should the machine practice with?</p>
   </div>
   <div class="card">
@@ -207,24 +207,24 @@
       <li><b>Study bed</b> (most flowers): the computer learns from these.</li>
       <li><b>Test bed</b> (a few flowers): the computer has never seen these. We check its guesses.</li>
     </ul>
-    <p>Why? If the computer sees the test flowers first, it can just remember their names. That is not real learning!</p>
+    <p>Why? What if the computer sees the test flowers first? Then it can just keep their names in mind. That is not real learning!</p>
   </div>
   <div class="card">
     <h3>Meet the iris flower</h3>
     <figure class="iris"><div><img src="iris.jpg" width="900" height="900" alt="A purple iris. Three petals stand up and three sepals hang down." loading="lazy"><span style="left:74%;top:25%">Petal</span><span style="left:50%;top:75%">Sepal</span></div></figure>
-    <p>A <b>petal</b> is a colorful part of a flower. A <b>sepal</b> is an outer part that covers the flower bud. On an iris, the petals stand up and the sepals hang down. Sepals look a lot like petals!</p>
-    <p>Someone measured how <b>long</b> and how <b>wide</b> they are, in <b>centimeters</b> (cm). A centimeter is about as wide as a fingernail. Here are 3 of the 150 flowers:</p>
+    <p>A <b>petal</b> is a bright part of a flower. A <b>sepal</b> is a part that holds the bud shut. On an iris, petals stand up. Sepals hang down. They look a lot alike!</p>
+    <p>People measured each part. How <b>long</b> is it? How <b>wide</b> is it? They used <b>centimeters</b> (cm). One cm is about as wide as your fingernail. Here are 3 flowers. Each is a different kind, with a long name.</p>
     <table class="rows"><tr><th>Size (cm)</th><th>setosa</th><th>versicolor</th><th>virginica</th></tr><tr><th>Petal long</th><td>1.4</td><td>4.7</td><td>6.0</td></tr><tr><th>Petal wide</th><td>0.2</td><td>1.4</td><td>2.5</td></tr><tr><th>Sepal long</th><td>5.1</td><td>7.0</td><td>6.3</td></tr><tr><th>Sepal wide</th><td>3.5</td><td>3.2</td><td>3.3</td></tr></table>
-    <p><b>Look:</b> which number is very different for setosa?</p>
-    <p class="small">The picture shows a garden iris. The 3 kinds in the data look a bit different. Grown-ups: facts from the <a href="https://www.fs.usda.gov/wildflowers/beauty/iris/flower.shtml">U.S. Forest Service</a> and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn</a>.</p>
+    <p><b>Look</b> at setosa. Which numbers are much smaller?</p>
+    <p class="small">This picture is a garden iris. The 3 kinds in our list look a bit different. Grown-ups: facts from the <a href="https://www.fs.usda.gov/wildflowers/beauty/iris/flower.shtml">U.S. Forest Service</a> and <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html">scikit-learn</a>.</p>
   </div>
   <div class="card">
     <h3>What does the code do?</h3>
-    <p><b>Code</b> is a list of steps for the computer. We use a code language called <b>Python</b>. Read the 5 parts before you run it. A line that starts with <b>#</b> is a note for people. The computer skips it.</p>
+    <p><b>Code</b> is a list of steps for a computer. Our code is in <b>Python</b>. Read all 5 parts first. Then run it. A line with <b>#</b> at the start is a note. It is for people. The computer skips it.</p>
 <div class="part"><h4>1. Get the flowers</h4><pre><code>from sklearn.datasets import load_iris
-flowers = load_iris()</code></pre><p><b>import</b> means “bring in a tool.” This opens the list of 150 flowers. The computer writes each name as a number: 0 is setosa, 1 is versicolor, 2 is virginica.</p></div><div class="part"><h4>2. Make two garden beds</h4><pre><code>study_x, test_x, study_y, test_y = train_test_split(
-    flowers.data, flowers.target, test_size=0.2)</code></pre><p>This mixes the flowers and splits them. <b>x</b> means the 4 sizes. <b>y</b> means the names. <b>0.2</b> means 2 out of every 10 go to the test. So 120 flowers are for study and 30 are for the test.</p></div><div class="part"><h4>3. Pick a way to learn</h4><pre><code>model = DecisionTreeClassifier()</code></pre><p>A <b>decision tree</b> sorts by asking yes-or-no questions. Here is one question it might ask:</p><div class="tree"><b>Is the petal shorter than 2.5 cm?</b><div><span>Yes: it is setosa</span><span>No: ask another question</span></div></div></div><div class="part"><h4>4. Train</h4><pre><code>model.fit(study_x, study_y)</code></pre><p><b>fit</b> means “learn.” The tree looks at the study flowers and picks its questions.</p></div><div class="part"><h4>5. Take the test</h4><pre><code>score = model.score(test_x, test_y)
-print("Right answers:", round(score * 100), "out of 100")</code></pre><p>The model names the 30 flowers it did not study. The computer counts how many are right. It turns that into a number out of 100. <b>print</b> shows it on the screen.</p></div>
+flowers = load_iris()</code></pre><p><b>import</b> means “bring in a tool.” This gets the list of 150 flowers. The computer uses a number for each name. 0 is setosa. 1 is versicolor. 2 is virginica.</p></div><div class="part"><h4>2. Make two garden beds</h4><pre><code>study_x, test_x, study_y, test_y = train_test_split(
+    flowers.data, flowers.target, test_size=0.2)</code></pre><p>This mixes up the flowers. Then it makes two groups. <b>x</b> is the 4 sizes. <b>y</b> is the names. <b>0.2</b> means 2 out of 10 are for the test. So 120 are for study. 30 are for the test.</p></div><div class="part"><h4>3. Pick a way to learn</h4><pre><code>model = DecisionTreeClassifier()</code></pre><p>A <b>decision tree</b> asks yes or no questions. That is how it sorts. It might ask this:</p><div class="tree"><b>Is the petal shorter than 2.5 cm?</b><div><span>Yes: it is setosa</span><span>No: ask another question</span></div></div></div><div class="part"><h4>4. Train</h4><pre><code>model.fit(study_x, study_y)</code></pre><p><b>fit</b> means “learn.” The tree looks at the study flowers. Then it picks what to ask.</p></div><div class="part"><h4>5. Take the test</h4><pre><code>score = model.score(test_x, test_y)
+print("Right answers:", round(score * 100), "out of 100")</code></pre><p>Now the model sees 30 new flowers. It names each one. The computer counts the right ones. It gives a score out of 100. <b>print</b> shows the score.</p></div>
   </div>
   <div class="card">
     <p class="helper">📱 <b>On a phone or iPad?</b> Tap <b>Copy code</b> to save it. The code only runs on a laptop or desktop computer.</p>
@@ -257,8 +257,8 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
     <h3>Too much, too little, just right</h3>
     <p>Think about watering a plant!</p>
     <ul>
-      <li><b>Too little water (too little learning):</b> The model only knows "flowers are purple." It guesses wrong a lot.</li>
-      <li><b>Too much water (too much remembering):</b> The model memorized every study flower. New flowers confuse it.</li>
+      <li><b>Too little water:</b> The model did not learn much. It only knows "flowers are purple." It gets many wrong.</li>
+      <li><b>Too much water:</b> The model only learned each study flower by heart. New flowers mix it up.</li>
       <li><b>Just right:</b> The plant is strong. The model learned the pattern. It does well on new flowers too.</li>
     </ul>
   </div>
@@ -272,7 +272,7 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
   <div class="card">
     <h2>4. Fair Data</h2>
     <p class="big">A computer only learns from the examples we give it.</p>
-    <p>If you teach a machine to pick only red peppers, it may not know to pick orange, yellow, or green peppers if they grow too. If we leave some examples out, the computer may not know them. This is called <span class="word">bias</span>. Bias means the model is not fair to everyone.</p>
+    <p>Say you only show a machine red peppers. It may skip the orange, yellow and green ones. It did not see them. This is called <span class="word">bias</span>. Bias means the model is not fair to all.</p>
     <div class="bar" role="progressbar" aria-label="Lesson 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div data-bar="bias"></div></div>
   </div>
   <div class="card">
@@ -292,7 +292,7 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
   </div>
   <div class="card">
     <h3>Why does this matter?</h3>
-    <p>Real computers learn from pictures of people, voices, and words. If the pictures only show some kinds of people, the computer may not work well for everyone.</p>
+    <p>Computers also learn from people's faces, voices and words. What if they only see some kinds of people? Then they may not work well for all.</p>
     <p>A camera might not see some skin colors well. A voice helper might not understand some ways of talking. That is not fair!</p>
     <div class="step"><input type="checkbox" id="f1" data-l="bias"><label for="f1"><b>Ask:</b> Who is in the examples?</label></div>
     <div class="step"><input type="checkbox" id="f2" data-l="bias"><label for="f2"><b>Ask:</b> Who is missing?</label></div>
@@ -301,7 +301,7 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
   <div class="card">
     <h3>Talk about it 💬</h3>
     <ul>
-      <li>Has a computer or app ever not worked for you?</li>
+      <li>Did an app ever not work for you?</li>
       <li>Who should help pick the examples?</li>
     </ul>
   </div>
@@ -311,6 +311,6 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
 </main>
 <footer>Your flowers are saved only on this device.<br>© 2026 Monica Leslie. Code: MIT License. Lessons and pictures: CC BY 4.0.</footer>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
