@@ -83,3 +83,6 @@ label{display:block;margin:10px 0 4px}select{width:100%}
 .sheet[hidden]{display:none}.sheet b{text-align:center;border-bottom:2px dashed #6b6552;padding-bottom:6px;margin-bottom:6px}.sheet span{font-size:18px;line-height:1.8;border-bottom:1px solid #ddd4b8}.sheet small{margin-top:8px;font-family:system-ui,sans-serif}
 .heads{display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;text-align:center}.heads b:last-child{grid-column:3}
 .pair{display:grid;grid-template-columns:1fr 24px 1fr;gap:6px;align-items:center;border:3px solid transparent;border-radius:12px;padding:2px}.pair.on{border-color:var(--green);background:rgba(61,220,132,.15)}.pair>i{font-style:normal;font-size:22px;text-align:center}.pair .art{max-width:150px;width:100%;justify-self:center}
+
+/* store jobs */
+.story{background:var(--panel);border:2px solid var(--yellow);border-radius:14px;padding:12px 14px;margin:12px 0}.story h3,.story p{margin:4px 0}.jobn{color:var(--yellow);font-weight:700;font-size:15px}.did{position:absolute;top:14px;right:42px;background:#07181a;color:#3ddc84;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}.jobdone[aria-pressed=true]{outline:3px solid #fff}
