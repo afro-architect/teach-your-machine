@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t">
+<title id="t">A toolshed cut open so you can see inside, with a potting bench</title>
+<rect width="400" height="300" fill="#fffaf2"/>
+<!-- ground -->
+<rect x="0" y="252" width="400" height="48" fill="#c9a77c"/>
+<path d="M0 252H400" stroke="#2b2b2b" stroke-width="4"/>
+<g stroke="#7a5a36" stroke-width="1.5"><path d="M14 290l22-28M54 294l24-30M320 292l24-30M362 290l22-28M150 294l20-24M230 294l20-24"/></g>
+<!-- inside wall -->
+<path d="M80 252V124L200 44L320 124V252Z" fill="#fdf0d5"/>
+<!-- cut walls, roof and floor -->
+<path d="M52 134L200 34L348 134L338 148L320 136V252H304V126L200 57L96 126V252H80V136L62 148Z" fill="#c8664a" stroke="#2b2b2b" stroke-width="4" stroke-linejoin="round"/>
+<rect x="80" y="252" width="240" height="12" fill="#8c8c8c" stroke="#2b2b2b" stroke-width="3"/>
+<!-- round window -->
+<circle cx="200" cy="103" r="19" fill="#cfe8f5" stroke="#2b2b2b" stroke-width="2.5"/>
+<path d="M181 103h38M200 84v38" stroke="#2b2b2b" stroke-width="1.5"/>
+<!-- potting bench -->
+<g fill="#6fa86b" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round">
+<path d="M105 148h8v104h-8zM217 148h8v104h-8z"/>
+<rect x="100" y="158" width="130" height="8" rx="2"/>
+<rect x="100" y="196" width="130" height="9" rx="2"/>
+<rect x="100" y="240" width="130" height="8" rx="2"/>
+</g>
+<!-- top shelf: nursery pots -->
+<g fill="#4a4a4a" stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round"><path d="M115 139h22l-3 19h-16z"/><rect x="113" y="135" width="26" height="5" rx="1"/><path d="M153 139h22l-3 19h-16z"/><rect x="151" y="135" width="26" height="5" rx="1"/><path d="M191 139h22l-3 19h-16z"/><rect x="189" y="135" width="26" height="5" rx="1"/></g>
+<!-- middle shelf: seed tray -->
+<path d="M120 183h90l-4 13h-82z" fill="#d9b98c" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M141 183v13M157 183v13M173 183v13M189 183v13" stroke="#2b2b2b" stroke-width="1.5"/>
+<g fill="#5a3b1c"><ellipse cx="133" cy="190" rx="3" ry="2.2"/><ellipse cx="149" cy="190" rx="3" ry="2.2"/><ellipse cx="165" cy="190" rx="3" ry="2.2"/><ellipse cx="181" cy="190" rx="3" ry="2.2"/><ellipse cx="197" cy="190" rx="3" ry="2.2"/></g>
+<!-- lower shelf: mulch bag -->
+<path d="M132 240l3-27l-4-5h68l-4 5l3 27z" fill="#e6dccb" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="165" y="231" text-anchor="middle" font-family="Verdana,sans-serif" font-size="13" font-weight="bold" fill="#2b2b2b">MULCH</text>
+<!-- wall-mounted hand tools -->
+<rect x="236" y="150" width="62" height="7" rx="2" fill="#b98a55" stroke="#2b2b2b" stroke-width="2"/>
+<g stroke="#2b2b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<!-- trowel -->
+<rect x="243" y="155" width="7" height="22" rx="3" fill="#c8664a"/><path d="M246.5 177v5" fill="none" stroke-width="3"/><path d="M239 182h15q0 15-7.500 24q-7.500-9-7.500-24z" fill="#b8bec4"/>
+<!-- hand fork -->
+<rect x="263" y="155" width="7" height="22" rx="3" fill="#c8664a"/><path d="M266.500 177v24M258 204v-11q8.500-8 17 0v11" fill="none" stroke-width="3"/>
+<!-- pruners -->
+<path d="M287 155v8" fill="none"/><path d="M283 182l9-19M291 182l-9-19" fill="none" stroke="#8a9096" stroke-width="4"/><path d="M283 182q-7 10-2 20M291 182q7 10 2 20" fill="none" stroke="#c8664a" stroke-width="5"/><circle cx="287" cy="174" r="2" fill="#2b2b2b"/>
+</g>
+</svg>

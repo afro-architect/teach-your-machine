@@ -74,3 +74,19 @@ nav button[aria-selected=true],.btn,.chip[aria-pressed=true],.seq .r button[aria
 dialog::backdrop{background:rgba(0,0,0,.75)}
 #net text{fill:var(--ink);stroke:var(--card)}#net circle{stroke:#a9c9b8}
 #net circle[fill="#eee"]{fill:var(--soft)}
+
+/* code annotation colors, same six as the code lessons:
+   blue names/opens, green text, red closes, purple property, orange value, yellow braces */
+:root{--blue:#6ea8ff;--green:#3ddc84;--red:#ff6b6b;--purple:#b48cff;--orange:#ffa94d;--yellow:#f0c93b}
+h1,h2,h3{color:var(--blue)}a{color:var(--blue)}
+.card{border-left:5px solid var(--yellow)}
+label,.word em{color:var(--purple)}
+main p b,main li b{color:var(--green)}
+.key{list-style:none;padding:0;margin:8px 0}.key li{margin:4px 0}.key i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:8px;vertical-align:-3px}
+.code{display:block;font:18px/2 ui-monospace,monospace;background:#050d0a;border-radius:12px;padding:10px 12px;overflow-wrap:anywhere;margin:8px 0}
+.c-b{color:var(--blue)}.c-g{color:var(--green)}.c-r{color:var(--red)}.c-p{color:var(--purple)}.c-o{color:var(--orange)}.c-y{color:var(--yellow)}
+:root{--a:#6ea8ff}.word{border-top:4px solid var(--blue)}.tile b,.tok{color:var(--blue)}
+.btn{background:var(--green);border-color:var(--green);color:#04140e}
+.btn.alt{background:#0f241b;border-color:var(--red);color:var(--red)}
+input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=range]{accent-color:var(--orange)}
+.tiles i.on{background:var(--orange)}
