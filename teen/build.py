@@ -38,10 +38,10 @@ heads={'words':'Words','see':'Seeing','chips':'Chips: CPUs and GPUs','picks':'Pi
 nav=''.join(f'<button role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{str(k=="home").lower()}" tabindex="{0 if k=="home" else -1}">{v}</button>' for k,v in tabs)
 main=''.join(f'<section role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{"" if k=="home" else " hidden"}>'+(f'<h2>{heads[k]}</h2>' if k in heads else '')+P[k]+'</section>\n' for k,_ in tabs)
 open('index.html','w').write(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teach Your Machine: Teen Lab</title><link rel="stylesheet" href="teen.css?v=18"></head><body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach Your Machine: Teen Lab</title><link rel="stylesheet" href="teen.css?v=19"></head><body>
 <header><h1>Teach Your Machine: Teen Lab</h1><p>Test it. Question it. Make it yours.</p></header>
 <nav role="tablist" aria-label="Lessons">{nav}</nav>
 <main>{main}</main>
 {HELP}
-<script src="lame.min.js"></script><script src="teen.js?v=16"></script><script src="chips.js?v=2"></script></body></html>''')
+<script src="lame.min.js"></script><script src="teen.js?v=17"></script><script src="chips.js?v=2"></script></body></html>''')
