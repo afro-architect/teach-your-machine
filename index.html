@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teach Your Machine! – Learn How Machines Learn</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="cover">
@@ -27,6 +27,7 @@
 <main>
 <!-- HOME -->
 <section role="tabpanel" id="p-home" aria-labelledby="t-home">
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Start</p><h3>Help Rosa with her garden</h3><img class="scene" src="gardener.jpg" width="1000" height="747" alt="Rosa the gardener stands in her toolshed door holding a seed packet."><p>Rosa grows flowers and peppers. She has a lot of work! A machine can help, but someone has to teach it. That is you.</p><ol><li>Build a model to sort flowers.</li><li>Open a toolshed for garden files.</li><li>Train a model to name flowers.</li><li>Check that the examples are fair.</li></ol><button type="button" class="btn" data-go="t-build">Start Rosa’s story</button></div>
   <div class="card">
     <h2>Hi! What is this site?</h2>
     <p class="big">This site shows you how to teach your machine. It is a lot like growing a garden!</p>
@@ -61,6 +62,7 @@
 
 <!-- BUILD -->
 <section role="tabpanel" id="p-build" aria-labelledby="t-build" hidden>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 1 of 4</p><h3>Too many flowers</h3><p>Rosa has red flowers and blue flowers all mixed up. <b>Your job:</b> help the machine tell them apart. On this page, each dot stands for one flower.</p></div>
   <div class="card">
     <h2>1. Build a Model</h2>
     <p class="big">A model is like a plant. Examples are the seeds. The computer grows a guess rule from them.</p>
@@ -130,10 +132,12 @@
     <p class="helper">You learn like this too! When you practice something new, you try, check, and try again. A machine does it with numbers.</p>
   </div>
   <div class="card" id="quiz-build"></div>
+  <p style="text-align:center"><button type="button" class="btn" data-go="t-server">Next: Rosa’s toolshed</button></p>
 </section>
 
 <!-- SERVER -->
 <section role="tabpanel" id="p-server" aria-labelledby="t-server" hidden>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 2 of 4</p><h3>Where do the files go?</h3><p>Rosa needs one safe spot for her garden files, like her toolshed for seeds. <b>Your job:</b> open a toolshed on your computer with a grown-up.</p></div>
   <div class="card">
     <h2>2. Local Server</h2>
     <img class="scene" src="gardener.jpg" width="1000" height="747" alt="Cartoon picture: a woman gardener in a straw hat and denim apron stands in the toolshed door holding a seed packet. Tools and pots are inside.">
@@ -168,10 +172,12 @@
     </ul>
   </div>
   <div class="card" id="quiz-server"></div>
+  <p style="text-align:center"><button type="button" class="btn" data-go="t-train">Next: name the flowers</button></p>
 </section>
 
 <!-- TRAIN -->
 <section role="tabpanel" id="p-train" aria-labelledby="t-train" hidden>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 3 of 4</p><h3>What is this flower?</h3><p>Rosa found iris flowers. There are 3 kinds, and they look a lot alike. <b>Your job:</b> train a model to name them. Then test it, so Rosa knows how often it is right.</p></div>
   <div class="card">
     <h2>3. Train a Model</h2>
     <p class="big">Now you teach your machine to know 3 kinds of iris flowers.</p>
@@ -240,10 +246,12 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
     </ul>
   </div>
   <div class="card" id="quiz-train"></div>
+  <p style="text-align:center"><button type="button" class="btn" data-go="t-bias">Next: harvest day</button></p>
 </section>
 
 <!-- BIAS -->
 <section role="tabpanel" id="p-bias" aria-labelledby="t-bias" hidden>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 4 of 4</p><h3>Harvest day</h3><p>Rosa asks her robot to pick the ripe peppers. It picks the red ones and walks right past the orange ones. <b>Your job:</b> find out why, and help Rosa fix the examples.</p></div>
   <div class="card">
     <h2>4. Fair Data</h2>
     <p class="big">A computer only learns from the examples we give it.</p>
@@ -281,6 +289,7 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
     </ul>
   </div>
   <div class="card" id="quiz-bias"></div>
+  <div class="card story"><h3>The end of Rosa’s story</h3><p>You helped Rosa go from a first model to fair data. She still checks the machine’s guesses, because people are in charge.</p><button type="button" class="btn alt" data-go="t-home">Back to the start</button></div>
 </section>
 </main>
 <footer>Your flowers are saved only on this device.<br>© 2026 Monica Leslie. Code: MIT License. Lessons and pictures: CC BY 4.0.</footer>

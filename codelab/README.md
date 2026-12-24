@@ -17,3 +17,5 @@ A build-a-bot store with six rooms: tags and selectors, page parts, HTML, CSS, J
 - Problem: "head" meant both the robot part and the page's `<head>`. Wheels and arms were confusing as stacked bars.
 - Change: robot parts are now face, chest, arms, wheels. A head-or-body sorting activity explains the page parts. Parts are rounded and shaded, and arms sit inside the chest.
 - Not yet tried with children.
+
+- Story added: each room is one job needed to open the Build a Bot Store. Done marks last only while the page is open.

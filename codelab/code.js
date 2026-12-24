@@ -77,3 +77,11 @@ cmd('every','Print the inventory list','for part in shelf:\n    print(part)',asy
  for(let i=0;i<shelf.length;i++){draw(i);sheet(shelf.slice(0,i+1),'Printing…');await new Promise(r=>setTimeout(r,800));if(id!==loopId)return}
  draw();sheet(shelf,'End of list. Python showed every part, in order.')});
 $('reset').onclick=()=>{loopId++;sheet();all('.cmd').forEach(x=>x.classList.remove('on'));shelf=[];draw();says('','Nothing printed yet.');$('appendNote').textContent=''};$('reset').click();
+
+/* store jobs: kept only while the page is open */
+const done=new Set();
+all('.jobdone').forEach(b=>b.onclick=()=>{const k=b.dataset.job;done.has(k)?done.delete(k):done.add(k);const on=done.has(k),n=done.size;
+ b.setAttribute('aria-pressed',on);b.textContent=on?'Job done':'I did this job';
+ all('.jobsay').forEach(p=>p.textContent='');b.nextElementSibling.textContent=n===6?'All 6 jobs are done. The store is open.':`Jobs done: ${n} of 6.`;
+ document.querySelector('.r-'+k+' .did').hidden=!on;
+ document.getElementById('jobs').innerHTML=n===6?'<b>All 6 jobs are done. The store is open.</b>':`<b>Jobs done: ${n} of 6</b>`});

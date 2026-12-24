@@ -165,3 +165,6 @@ This project has two open licenses:
 | Lesson text, this README, and pictures | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Use, change, and share them, including for pay, with credit to Monica Leslie and a note of any changes |
 
 Much of this project was drafted by AI. Copyright may not cover material with no human authorship, so these licenses apply to whatever rights Monica Leslie holds.
+
+- Story added: Gardener Rosa goes from a first model to fair data, one tab at a time.
+- Story added to How the Web Works: each tab follows one order, from Jo asking for a popcorn page to the finished page.

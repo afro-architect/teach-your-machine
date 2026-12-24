@@ -61,3 +61,6 @@ img{height:auto}
 /* Cover picture at the top of the home page */
 #cover{background:#ffe8b8}
 .cover{display:block;width:100%;max-width:1000px;margin:0 auto}
+
+/* Rosa's story */
+.story{border-color:#8cbf7a;background:#f3faee}.stopn{margin:0;font-size:.85em;font-weight:bold;color:#2f6b25}
