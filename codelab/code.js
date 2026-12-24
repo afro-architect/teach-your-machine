@@ -18,21 +18,34 @@ let started=false;
 /* 2 parts */
 const tips={Heading:'a big title',Text:'words to read',Image:'a picture',Button:'tap it to do a task',Link:'tap it to go to a page','Input box':'a place to type'};
 all('#shop [data-p]').forEach(x=>{x.tabIndex=0;const f=ev=>{if(x.tagName==='A')ev.preventDefault();const [n,t]=x.dataset.p.split('|');all('#shop [data-p]').forEach(y=>y.classList.toggle('on',y===x));$('partOut').textContent=`${n}: ${tips[n]}. Its tag is <${t}>.`};x.onclick=f;x.onfocus=f});
-/* bot blocks */
-const block=name=>{const d=el('div',null,'block '+name);d.setAttribute('aria-label',name);return d};
-const bot=names=>{const d=el('div',null,'bot');d.append(...names.map(block));return d};
-const FULL=['head','body','wheels'];
+/* head or body: is it on the page? */
+[['A picture',1],['The tab name',0],['A button',1],['A link to the colors file',0],['A title in big words',1],['A note on which letters to use',0]].forEach(([t,onPage])=>{
+ const out=el('span'),row=el('div',null,'sortrow');
+ const pick=v=>out.textContent=v===onPage?(onPage?'Yes. You see it, so it goes in <body>.':'Yes. It is not on the page, so it goes in <head>.'):'Try again.';
+ const r=el('div',null,'row');r.append(btn('head',()=>pick(0)),btn('body',()=>pick(1)));row.append(el('b',t),r,out);$('sort').append(row)});
+/* bot parts */
+const block=name=>{const d=el('div',null,'block '+name);d.setAttribute('role','img');d.setAttribute('aria-label',name);return d};
+const bot=names=>{const d=el('div',null,'bot');let mid;
+ names.forEach(n=>{if(n==='arms'){const l=block('arms'),r=block('arms');l.classList.add('arm','left');r.classList.add('arm','right');mid.prepend(l);mid.append(r)}
+  else if(n==='chest'){mid=el('div',null,'mid');mid.append(block('chest'));d.append(mid)}else d.append(block(n))});return d};
+const FULL=['face','chest','arms','wheels'];
 /* 3 html */
 let built=[];
-function drawHtml(){const code=[['b','<div '],['p','class'],['r','='],['o','"bot"'],['b','>'],['n']];
- built.forEach(n=>code.push(['b','  <div '],['p','class'],['r','='],['o',`"${n}"`],['b','>'],['r','</div>'],['n']));code.push(['r','</div>']);paint($('htmlCode'),code);
- $('htmlView').replaceChildren(built.length?bot(built):document.createTextNode('Your bot shows here.'))}
-[['Head','head'],['Body','body'],['Arms','arms'],['Wheels','wheels']].forEach(([label,n])=>$('add').append(btn('+ '+label,()=>{if(built.length<6)built.push(n);drawHtml()})));$('clear').onclick=()=>{built=[];drawHtml()};drawHtml();
+function drawHtml(note){const code=[['b','<head>'],['n'],['b','  <title>'],['g','My Bot'],['r','</title>'],['n'],['r','</head>'],['n'],['b','<body>'],['n'],['b','  <div '],['p','class'],['r','='],['o','"bot"'],['b','>'],['n']];
+ const div=(pad,n)=>[['b',pad+'<div '],['p','class'],['r','='],['o',`"${n}"`],['b','>']];
+ built.filter(n=>n!=='arms').forEach(n=>{if(n==='chest'&&built.includes('arms'))code.push(...div('    ',n),['n'],...div('      ','arms'),['r','</div>'],['n'],['r','    </div>'],['n']);else code.push(...div('    ',n),['r','</div>'],['n'])});
+ code.push(['r','  </div>'],['n'],['r','</body>']);paint($('htmlCode'),code);
+ $('htmlView').replaceChildren(built.length?bot(built):document.createTextNode('Your bot shows here.'));
+ all('#add button').forEach(b=>b.disabled=built.includes(b.dataset.n));
+ const order=built.filter(n=>n!=='arms').join(),full=built.length===4;
+ $('htmlNote').textContent=note||(full&&order==='face,chest,wheels'?'You built the bot. The order in the code is the order you see.':order&&!'face,chest,wheels'.startsWith(order)?'Look at the order. HTML shows parts in the order you write them. Tap Take it apart to try again.':'')}
+[['Face','face'],['Chest','chest'],['Arms','arms'],['Wheels','wheels']].forEach(([label,n])=>{const b=btn('+ '+label,()=>{if(n==='arms'&&!built.includes('chest'))return drawHtml('Arms go inside the chest. Add the chest first.');built.push(n);drawHtml()});b.dataset.n=n;$('add').append(b)});
+$('clear').onclick=()=>{built=[];drawHtml()};drawHtml();
 /* 4 css */
-const css={background:'#ff6b6b','border-radius':'8px',width:'90px'};
-$('cssView').append(bot(['head','body','arms','wheels']));
+const css={background:'#e8eef7','border-radius':'40px',width:'110px'};
+$('cssView').append(bot(FULL));
 function drawCss(){const code=[['b','.block'],['y',' {'],['n']];for(const [p,v] of Object.entries(css)){all('#cssView .block').forEach(x=>x.style.setProperty(p==='background'?'background-color':p,v));code.push(['p','  '+p],['r',': '],['o',v],['y',';'],['n'])}code.push(['y','}']);paint($('cssCode'),code)}
-[['background',[['Red','#ff6b6b'],['Green','#3ddc84'],['Blue','#6ea8ff'],['Gold','#f0c93b']]],['border-radius',[['Square','4px'],['Round','22px']]],['width',[['Slim','70px'],['Wide','140px']]]].forEach(([p,list])=>list.forEach(([name,v])=>$('paint').append(btn(name,()=>{css[p]=v;drawCss()}))));drawCss();
+[['background',[['White','#e8eef7'],['Red','#ff6b6b'],['Green','#3ddc84'],['Blue','#6ea8ff'],['Gold','#f0c93b']]],['border-radius',[['Square','6px'],['Round','40px']]],['width',[['Slim','80px'],['Wide','150px']]]].forEach(([p,list])=>list.forEach(([name,v])=>$('paint').append(btn(name,()=>{css[p]=v;drawCss()}))));drawCss();
 /* 5 js */
 let prog=[],runId=0;
 $('jsView').append(bot(FULL.concat()));
@@ -46,7 +59,7 @@ drawJs();
 let shelf=[];
 const boxes=(hit=-1)=>$('shelf').replaceChildren(...Array.from({length:4},(_,i)=>el('span',`${i}: ${shelf[i]||'empty'}`,i===hit?'on':'')));
 const py=(line,out)=>{$('pyCode').textContent=line;$('pyOut').textContent=out};
-['head','body','arm','wheel'].forEach(c=>$('stash').append(btn('Stash '+c,()=>{if(shelf.length>3)return py($('pyCode').textContent,'This play shelf is full.');shelf.push(c);boxes(shelf.length-1);py(`shelf.append("${c}")\nprint(shelf)`,'['+shelf.map(x=>`'${x}'`).join(', ')+']')})));
+['face','chest','arm','wheel'].forEach(c=>$('stash').append(btn('Stash '+c,()=>{if(shelf.length>3)return py($('pyCode').textContent,'This play shelf is full.');shelf.push(c);boxes(shelf.length-1);py(`shelf.append("${c}")\nprint(shelf)`,'['+shelf.map(x=>`'${x}'`).join(', ')+']')})));
 $('getFirst').onclick=()=>{boxes(0);py('print(shelf[0])',shelf.length?shelf[0]:'IndexError: list index out of range\n(The box is empty. Stash a part first.)')};
 $('loop').onclick=()=>py('for part in shelf:\n    print(part)',shelf.join('\n')||'(nothing to show)');
 $('reset').onclick=()=>{shelf=[];boxes();py('shelf = []','')};$('reset').click();

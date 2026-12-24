@@ -12,3 +12,8 @@ A build-a-bot store with six rooms: tags and selectors, page parts, HTML, CSS, J
 - The first picture batch for the last seven scenes failed because too many were requested at once. They were made in a second batch.
 - The "When" and "Do this" menus sat on one crowded line on a phone. Each now has its own line.
 - The first theme was a sneaker workshop. It was changed to a build-a-bot store so the block-building idea carries through HTML, CSS, JavaScript and Python. No toy brand is named or copied.
+
+## Build Table fix, Dec 24
+- Problem: "head" meant both the robot part and the page's `<head>`. Wheels and arms were confusing as stacked bars.
+- Change: robot parts are now face, chest, arms, wheels. A head-or-body sorting activity explains the page parts. Parts are rounded and shaded, and arms sit inside the chest.
+- Not yet tried with children.
