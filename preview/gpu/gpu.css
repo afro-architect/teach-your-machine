@@ -93,7 +93,7 @@ input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=
 
 /* slow race and night level */
 .btn:disabled{opacity:.45;cursor:default}
-#raceVid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.teams .card{margin:0}.team video{display:block;width:100%;height:auto;aspect-ratio:478/540;border-radius:12px;margin-bottom:10px;cursor:pointer}.team p{margin:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two p{margin:8px 0;line-height:1.35}
 .tick{font-size:1.4em;font-weight:bold;margin:8px 0 0}
 .board{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:340px;align-content:start}
@@ -104,3 +104,7 @@ input,select,#cpuT,#gpuT,#coresV,#lanesV,#budget{color:var(--orange)}input[type=
 .scenepx button{aspect-ratio:1;border:0;padding:0;border-radius:0;min-width:0}.scenepx button.pick{outline:3px solid #fff;outline-offset:-3px}
 .two p span{display:block;min-height:3.2em}.two div>p{font-size:.9em}
 header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:100%;max-width:860px;margin:0 auto 12px;height:auto;aspect-ratio:2/1;object-fit:cover}header h1,header p{padding:0 16px}
+/* cupcake race boards */
+.board:not(.cake){gap:2px 1px}
+.board:not(.cake) i,.board:not(.cake) i.on{aspect-ratio:20/23;border:0;border-radius:4px;background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;color:#fff;align-items:flex-end;padding-bottom:1px;font-size:10px}
+.board:not(.cake) i.new{background-color:rgba(255,255,255,.28);box-shadow:0 0 0 1px #fff}

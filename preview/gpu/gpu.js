@@ -4,7 +4,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-go]')
 function find(){const q=document.getElementById('find').value.trim().toLowerCase(),c=all('.word');let n=0;c.forEach(w=>{w.hidden=!w.textContent.toLowerCase().includes(q);if(!w.hidden)n++});document.getElementById('found').textContent=n?`Showing ${n} of ${c.length} words.`:'No word found. Tap Show all words.'}
 document.getElementById('find').oninput=find;document.getElementById('findAll').onclick=()=>{document.getElementById('find').value='';find()};find();
 (()=>{const $=id=>document.getElementById(id),mk=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e},press=(all,one)=>all.forEach(b=>b.setAttribute('aria-pressed',b===one));
-let job='paint',t=0,timer=null;
+let job='chain',t=0,timer=null;
 const jobs=[...document.querySelectorAll('#jobs .chip')];
 /* pretend time: a CPU baker takes 1 tick per cupcake, a GPU baker takes 3. A cake step needs the one before it. */
 const size=()=>job==='paint'?64:8;
@@ -13,20 +13,29 @@ const per=k=>job==='chain'?1:team[k].n;
 const done=(k,at)=>Math.min(size(),Math.floor(at/team[k].ticks)*per(k));
 const end=k=>Math.ceil(size()/per(k))*team[k].ticks;
 const last=()=>Math.max(end('cpu'),end('gpu'));
+/* a cupcake drawing; no color means not frosted yet */
+const frosting=['#ff8ab5','#6fe3b0','#ffd84a','#7fa8ff','#c39bff','#ff8f5e'];
+const cupcake=color=>{const top=color?`<path fill='${color}' d='M1.5 12C0 9 3 7 5 7.2C4.5 4.5 7 3 9 3.6C9 1.8 10.5 .6 11.5 .5C11.300 2 14.5 2.6 14.5 5C17.5 4.8 18.5 7.500 17 8.5C19.5 9 20 11 18.500 12Z'/>`:`<path fill='#c99a5b' d='M2.5 12C3 7.5 17 7.500 17.500 12Z'/>`;
+ return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 23'>${top}<path fill='${color?'#6b4030':'#4f5e55'}' d='M2 12H18L16 22.500H4Z'/></svg>`)}")`};
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play slowly'}
 function draw(){for(const k of ['cpu','gpu']){const d=done(k,t),before=done(k,Math.max(0,t-1)),g=$(k+'G');
- [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';c.textContent=on?(Math.floor(i/per(k))+1)*team[k].ticks:''});
+ [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';const round=Math.floor(i/per(k));c.textContent=on?(round+1)*team[k].ticks:'';c.style.backgroundImage=job==='paint'?cupcake(on?frosting[((round+1)*team[k].ticks-1)%frosting.length]:null):''});
  $(k+'T').textContent=d===size()?`Done at tick ${end(k)}`:t===0?`0 of ${size()}`:d>before?`+${d-before} now: ${d} of ${size()}`:`Working: ${d} of ${size()}`}
  $('tick').textContent=`Tick ${t}`;
- $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins.`;
+ $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins. Now try Frost 64 cupcakes.`;
  $('step').disabled=$('play').disabled=t>=last()}
 function reset(){stop();t=0;['cpuG','gpuG'].forEach(g=>{$(g).className='board'+(job==='chain'?' cake':'');$(g).replaceChildren(...Array.from({length:size()},()=>mk('i')))});
- $('jobInfo').textContent=job==='paint'?'Any baker can frost any cupcake at any time.':'Mix, pour, bake, cool and so on. Each square is one step, and it must wait for the step before it.';draw()}
+ $('jobInfo').textContent=job==='paint'?'Each little cupcake is one job. Any baker can frost any cupcake at any time.':'Each square is one step: mix, pour, bake, cool and so on. A step must wait for the step before it.';
+ $('boardKey').textContent=job==='paint'?'A number shows the tick when it was finished. Each tick brings a new frosting color. A glowing box means just finished.':'A number shows the tick when that step was finished. Orange means just finished.';draw()}
 const tickOnce=()=>{if(t<last()){t++;draw()}if(t>=last())stop()};
 jobs.forEach(b=>b.onclick=()=>{job=b.dataset.job;press(jobs,b);reset()});
 $('step').onclick=()=>{stop();tickOnce()};$('again').onclick=reset;
 $('play').onclick=()=>{if(timer){stop();return}$('play').textContent='Pause';tickOnce();if(t<last())timer=setInterval(tickOnce,1400)};
-all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',()=>{stop();$('raceVid').pause()}));reset();
+all('[data-tab],[data-go]').forEach(b=>b.addEventListener('click',stop));reset();
+/* the two team clips play by themselves while on screen; a tap pauses one */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.dataset.off)v.play().catch(()=>{});else v.pause()}),{threshold:.25});
+all('video.loop').forEach(v=>{v.muted=true;seen.observe(v);v.onclick=()=>{if(v.paused){delete v.dataset.off;v.play()}else{v.dataset.off=1;v.pause()}}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)all('video.loop').forEach(v=>{v.dataset.off=1;v.removeAttribute('autoplay');v.pause()});
 /* night level: m moon, s sky, t tree, g ground, p path, k key. Numbers are starting brightness. */
 const art=['ssssssms','ssssssss','stssssss','tttsssss','ttttssts','ggtgpggg','gggppkkg','ggppgggg'];
 const look={s:[25,'225 45%'],x:[25,'225 45%'],m:[120,'48 80%'],t:[18,'140 45%'],g:[30,'110 35%'],p:[45,'30 30%'],k:[34,'48 95%']};
