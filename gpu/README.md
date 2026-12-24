@@ -23,3 +23,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - The cake job now comes first: students see steps that must wait, then 64 jobs that can happen at once.
 - Added a "Why does AI use GPUs?" card under the race, because the faster CPU worker can make the choice seem backwards.
 - The CPU animation drifted: bakers reached into the middle and crossed tools. It was remade with each baker at a separate board, then cut before an extra cheer.
+- GPU team redone in 3D with exactly 32 bakers, matching the boards. Each has a different frosting color but does the same job, which is how a GPU works on many pieces of data.
