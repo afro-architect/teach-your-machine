@@ -66,8 +66,8 @@ function draw(hit=-1){
 const says=(out,mean)=>{$('pyOut').textContent=out;$('benchSay').textContent=mean};
 const cmd=(box,label,code,fn,part)=>{const b=btn('',()=>{loopId++;all('.cmd').forEach(x=>x.classList.toggle('on',x===b));fn()},'cmd');if(part)b.append(pic(part));b.append(el('b',label),el('code',code));$(box).append(b)};
 Object.keys(PARTS).forEach(n=>cmd('stash',`Append the ${n}`,`shelf.append("${n}")`,()=>{
- if(shelf.length>3){draw();return says('','All 4 spots are full. Tap Start over.')}
- shelf.push(n);draw(shelf.length-1);says('',`"${n}" is now at index ${shelf.length-1}. The screen is blank because you did not print.`)},n));
+ if(shelf.length>3){draw();return $('appendNote').textContent='All 4 spots are full. Tap Start over.'}
+ shelf.push(n);draw(shelf.length-1);says('','');$('appendNote').textContent=`"${n}" is now at index ${shelf.length-1}. Nothing printed yet.`},n));
 [0,1,2,3].forEach(i=>cmd('gets',`Print index ${i}`,`print(shelf[${i}])`,()=>{draw(i);const n=shelf[i];
  if(!n)return says('IndexError',`The list has nothing at index ${i} yet. Append a part first.`);
  says(n,`Python read index ${i} on the list and showed it. Nothing moved.`)}));
@@ -76,4 +76,4 @@ cmd('every','Print the inventory list','for part in shelf:\n    print(part)',asy
  says('','Your inventory list is printing under step 3.');
  for(let i=0;i<shelf.length;i++){draw(i);sheet(shelf.slice(0,i+1),'Printing…');await new Promise(r=>setTimeout(r,800));if(id!==loopId)return}
  draw();sheet(shelf,'End of list. Python showed every part, in order.')});
-$('reset').onclick=()=>{loopId++;sheet();all('.cmd').forEach(x=>x.classList.remove('on'));shelf=[];draw();says('','The list is empty.')};$('reset').click();
+$('reset').onclick=()=>{loopId++;sheet();all('.cmd').forEach(x=>x.classList.remove('on'));shelf=[];draw();says('','Nothing printed yet.');$('appendNote').textContent=''};$('reset').click();
