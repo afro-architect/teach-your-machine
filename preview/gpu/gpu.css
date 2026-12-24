@@ -108,3 +108,8 @@ header{padding-top:0;padding-left:0;padding-right:0}.hero{display:block;width:10
 .board:not(.cake){gap:2px 1px}
 .board:not(.cake) i,.board:not(.cake) i.on{aspect-ratio:20/23;border:0;border-radius:4px;background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;color:#fff;align-items:flex-end;padding-bottom:1px;font-size:10px}
 .board:not(.cake) i.new{background-color:rgba(255,255,255,.28);box-shadow:0 0 0 1px #fff}
+
+/* cake steps with drawings */
+.board.cake{grid-template-columns:1fr;gap:4px}
+.board.cake i{aspect-ratio:auto;justify-content:flex-start;gap:6px;padding:5px 6px;min-height:44px;font-size:14px;border-radius:8px}
+.board.cake i svg{width:28px;height:28px;flex:none}.board.cake i b{font-size:14px}.board.cake i em{font-style:normal;font-size:11px;margin-left:auto;white-space:nowrap}
