@@ -37,7 +37,7 @@
   <div class="card">
     <h2>Pick a lesson</h2>
     <div class="grid">
-      <button class="tile" data-go="t-build"><div class="ico">🌱</div><h3>1. Build a Model</h3><p>Plant some dots. Watch it grow!</p></button>
+      <button class="tile" data-go="t-build"><div class="ico">🌱</div><h3>1. Build a Model</h3><p>Plant some seeds. Watch it grow!</p></button>
       <button class="tile" data-go="t-server"><img class="shed" src="toolshed.svg" alt=""><h3>2. Local Server</h3><p>Open your own toolshed, where the seeds are kept.</p></button>
       <button class="tile" data-go="t-train"><div class="ico">🌸</div><h3>3. Train a Model</h3><p>Teach your machine to know flowers.</p></button>
       <button class="tile" data-go="t-bias"><div class="ico">🫑</div><h3>4. Fair Data</h3><p>What if the computer only sees some examples?</p></button>
@@ -62,7 +62,7 @@
 
 <!-- BUILD -->
 <section role="tabpanel" id="p-build" aria-labelledby="t-build" hidden>
-  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 1 of 4</p><h3>Too many flowers</h3><p>Rosa has red flowers and blue flowers all mixed up. <b>Your job:</b> help the machine tell them apart. On this page, each dot stands for one flower.</p></div>
+  <div class="card story"><p class="stopn">Gardener Rosa’s story · Part 1 of 4</p><h3>Too many flowers</h3><p>Rosa has red flowers and blue flowers all mixed up. <b>Your job:</b> help the machine tell them apart. On this page, each seed stands for one flower.</p></div>
   <div class="card">
     <h2>1. Build a Model</h2>
     <p class="big">A model is like a plant. Examples are the seeds. The computer grows a guess rule from them.</p>
@@ -90,20 +90,20 @@
     <p>This garden has <b>so many</b> flowers. Sorting them all by hand would take a long, long time.</p>
     <p>A machine that has learned can help sort them fast. Machines can also help spot a sick plant, or read words out loud for someone.</p>
     <p class="helper">People are still in charge. We pick the examples and check the machine's guesses.</p>
-    <p><b>Your goal:</b> teach your machine to tell red dots from blue dots.</p>
+    <p><b>Your goal:</b> teach your machine to tell red seeds from blue seeds.</p>
   </div>
   <div class="card">
     <h3>Try it! Teach the line</h3>
     <ol>
       <li>Pick a color.</li>
-      <li>Tap the box to plant dot seeds.</li>
+      <li>Tap the box to plant seeds.</li>
       <li>Press <b>Learn!</b> and watch.</li>
     </ol>
     <div style="text-align:center">
-      <button class="btn red" id="cRed" aria-pressed="true">Red dots</button>
-      <button class="btn blue" id="cBlue" aria-pressed="false">Blue dots</button>
+      <button class="btn red" id="cRed" aria-pressed="true">Red seeds</button>
+      <button class="btn blue" id="cBlue" aria-pressed="false">Blue seeds</button>
     </div>
-    <canvas id="cv" width="520" height="520" aria-label="Tap to add dots. The computer draws a line to split red from blue."></canvas>
+    <canvas id="cv" width="520" height="520" aria-label="Tap to add seeds. The computer draws a line to split red from blue."></canvas>
     <div class="legend"><span><span class="dot" style="background:#f6c9c5"></span>computer thinks red</span><span><span class="dot" style="background:#c9d8f6"></span>computer thinks blue</span></div>
     <div role="group" aria-label="How big are the steps?" style="text-align:center">
       <p style="margin:8px 0 0">How big are the steps?</p>
@@ -113,17 +113,17 @@
     </div>
     <div style="text-align:center">
       <button class="btn" id="learn">Learn!</button>
-      <button class="btn alt" id="sample">Add sample dots</button>
+      <button class="btn alt" id="sample">Add sample seeds</button>
       <button class="btn alt" id="clear">Clear</button>
     </div>
     <p id="score" aria-live="polite" style="text-align:center;font-weight:bold"></p>
-    <p class="helper">💡 Try this: put a red dot deep in the blue side. Can the line get every dot right? Sometimes it can't. That's okay. Models make mistakes too.</p>
+    <p class="helper">💡 Try this: put a red seed deep in the blue side. Can the line get every seed right? Sometimes it can't. That's okay. Models make mistakes too.</p>
   </div>
   <div class="card">
     <h3>How does a machine learn?</h3>
     <img class="scene" src="how-learn.jpg" width="1200" height="670" alt="Cartoon picture: the same four kids at a potting table. One plants seeds, one waters sprouts, one looks through a magnifying glass, and one holds a small friendly robot.">
     <ol>
-      <li><b>Look</b> at the examples. (the dots)</li>
+      <li><b>Look</b> at the examples. (the seeds)</li>
       <li><b>Guess.</b> (Which side is red?)</li>
       <li><b>Check.</b> Which guesses were wrong?</li>
       <li><b>Change</b> a little. (The line moves.)</li>
@@ -294,6 +294,6 @@ print("Right answers:", round(score * 100), "out of 100")</code></pre>
 </main>
 <footer>Your flowers are saved only on this device.<br>© 2026 Monica Leslie. Code: MIT License. Lessons and pictures: CC BY 4.0.</footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

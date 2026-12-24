@@ -15,7 +15,7 @@ A separate version for teens: [open it](https://afro-architect.github.io/teach-y
 | Tab | What students do |
 |---|---|
 | Home | Read what the site is for, pick a lesson, see their flowers (progress) |
-| 1. Build a Model | Learn why and how machines learn, follow 5 steps, plant red and blue dots, watch the computer learn a line, take a quiz |
+| 1. Build a Model | Learn why and how machines learn, follow 5 steps, plant red and blue seeds, watch the computer learn a line, take a quiz |
 | 2. Local Server | Run a small server on their own computer, take a quiz |
 | 3. Train a Model | Learn why we train and test (basil and a succulent), teach your machine to name 3 kinds of iris flowers with Python, take a quiz |
 | 4. Fair Data | Teach the Pepper Picking Robot, notice what it misses, talk about bias, take a quiz |

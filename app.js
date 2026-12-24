@@ -65,9 +65,9 @@ const sig=z=>1/(1+Math.exp(-z));const pr=(x,y)=>sig(w[0]*x+w[1]*y+w[2]);
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();pts.push([(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1,col]);draw()});
 function draw(){const W=cv.width,s=10;for(let i=0;i<W;i+=s)for(let j=0;j<W;j+=s){const p=pr(i/W*2-1,j/W*2-1);cx.fillStyle=(w[0]||w[1]||w[2])?(p>.5?'#f6c9c5':'#c9d8f6'):'#fff';cx.fillRect(i,j,s,s)}
 pts.forEach(([x,y,c])=>{cx.beginPath();cx.arc((x+1)/2*W,(y+1)/2*W,11,0,7);cx.fillStyle=c?'#d6453d':'#2f6fd6';cx.fill();cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke()})}
-document.getElementById('learn').onclick=()=>{if(pts.length<2||!pts.some(p=>p[2])||!pts.some(p=>!p[2])){document.getElementById('score').textContent='Add some red dots AND some blue dots first!';return}
+document.getElementById('learn').onclick=()=>{if(pts.length<2||!pts.some(p=>p[2])||!pts.some(p=>!p[2])){document.getElementById('score').textContent='Add some red seeds AND some blue seeds first!';return}
 clearInterval(timer);let n=0;timer=setInterval(()=>{const lr=rates[speed];for(let k=0;k<5;k++){let g=[0,0,0];pts.forEach(([x,y,c])=>{const e=pr(x,y)-c;g[0]+=e*x;g[1]+=e*y;g[2]+=e});w=w.map((v,i)=>v-lr*g[i]/pts.length*4)}
-draw();const ok=pts.filter(([x,y,c])=>(pr(x,y)>.5)==c).length;document.getElementById('score').textContent=`The computer got ${ok} of ${pts.length} dots right.`;if(++n>60)clearInterval(timer)},60)};
+draw();const ok=pts.filter(([x,y,c])=>(pr(x,y)>.5)==c).length;document.getElementById('score').textContent=`The computer got ${ok} of ${pts.length} seeds right.`;if(++n>60)clearInterval(timer)},60)};
 document.getElementById('clear').onclick=()=>{clearInterval(timer);pts=[];w=[0,0,0];document.getElementById('score').textContent='';draw()};
 document.getElementById('sample').onclick=()=>{for(let i=0;i<8;i++){pts.push([-.6+Math.random()*.5,-.6+Math.random()*.6,1]);pts.push([.15+Math.random()*.5,0+Math.random()*.6,0])}draw()};
 draw();update();
