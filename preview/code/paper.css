@@ -15,3 +15,5 @@ h1,h2{margin:6px 0}pre{font:16px/1.6 ui-monospace,monospace;border:2px solid #11
 .bank div{display:flex;gap:8px;align-items:center;padding:3px 6px;border:1px solid #000;font-size:12px;line-height:1.25}.bank svg{width:40px;flex:none}
 .parts .ans{font-size:11px}
 @media(max-width:520px){.bank{grid-template-columns:1fr 1fr}}
+.step{border-top:1px solid #999;margin-top:6px;break-inside:avoid}.step h3{margin:6px 0 2px;font-size:16px}.step pre{margin:2px 0;padding:4px 8px}.step p{margin:2px 0}
+.python p{margin:8px 0}.mat{break-before:page;margin-top:24px}.mat .slots span{height:2.2in;font:700 18px system-ui,sans-serif;padding-top:8px}.mat .cut span{padding:34px 8px}
