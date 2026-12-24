@@ -7,7 +7,14 @@ document.getElementById('find').oninput=find;document.getElementById('findAll').
 let job='chain',t=0,timer=null;
 const jobs=[...document.querySelectorAll('#jobs .chip')];
 /* pretend time: a CPU baker takes 1 tick per cupcake, a GPU baker takes 3. A cake step needs the one before it. */
-const size=()=>job==='paint'?64:8;
+const size=()=>job==='paint'?64:5;
+/* a small drawing and a word for each cake step */
+const icon=(d)=>`<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const steps=[['Mix',icon('<path d="M4 17h24c0 7-5 11-12 11S4 24 4 17z"/><path d="M17 17l9-13M12 17c0-5 3-7 7-6"/>')],
+ ['Pour',icon('<path d="M6 5l13 3-4 11-11-4zM19 8l4 1"/><path d="M21 12c3 3 2 6 1 9M14 24h15l-2 5H16z"/>')],
+ ['Bake',icon('<rect x="4" y="4" width="24" height="24" rx="3"/><path d="M4 11h24M10 7.5h.1M16 7.5h.1"/><rect x="9" y="15" width="14" height="9" rx="1"/>')],
+ ['Cool',icon('<path d="M16 3v26M5 9.500l22 13M27 9.500l-22 13M12 5l4 3 4-3M12 27l4-3 4 3"/>')],
+ ['Frost',icon('<path d="M8 18h16l-2 11H10z"/><path d="M6 18c-1-4 3-5 5-5 0-4 3-4 5-9 2 3 6 5 5 9 3 0 6 2 5 5z"/>')]];
 const team={cpu:{n:4,ticks:1,name:'CPU'},gpu:{n:32,ticks:3,name:'GPU'}};
 const per=k=>job==='chain'?1:team[k].n;
 const done=(k,at)=>Math.min(size(),Math.floor(at/team[k].ticks)*per(k));
@@ -19,13 +26,13 @@ const cupcake=color=>{const top=color?`<path fill='${color}' d='M1.5 12C0 9 3 7 
  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 23'>${top}<path fill='${color?'#6b4030':'#4f5e55'}' d='M2 12H18L16 22.500H4Z'/></svg>`)}")`};
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play slowly'}
 function draw(){for(const k of ['cpu','gpu']){const d=done(k,t),before=done(k,Math.max(0,t-1)),g=$(k+'G');
- [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';const round=Math.floor(i/per(k));c.textContent=on?(round+1)*team[k].ticks:'';c.style.backgroundImage=job==='paint'?cupcake(on?frosting[((round+1)*team[k].ticks-1)%frosting.length]:null):''});
+ [...g.children].forEach((c,i)=>{const on=i<d;c.className=on?(i>=before?'on new':'on'):'';const round=Math.floor(i/per(k));if(job==='paint')c.textContent=on?(round+1)*team[k].ticks:'';else c.innerHTML=`${steps[i][1]}<b>${steps[i][0]}</b><em>${on?'tick '+(round+1)*team[k].ticks:''}</em>`;c.style.backgroundImage=job==='paint'?cupcake(on?frosting[((round+1)*team[k].ticks-1)%frosting.length]:null):''});
  $(k+'T').textContent=d===size()?`Done at tick ${end(k)}`:t===0?`0 of ${size()}`:d>before?`+${d-before} now: ${d} of ${size()}`:`Working: ${d} of ${size()}`}
  $('tick').textContent=`Tick ${t}`;
  $('raceOut').textContent=t<last()?'':job==='paint'?`The GPU wins: ${end('gpu')} ticks to ${end('cpu')}. Each cupcake is its own job, so many bakers can work at once.`:`The CPU wins: ${end('cpu')} ticks to ${end('gpu')}. Each step waits for the one before, so only 1 baker can work. So the faster baker wins. Now try Frost 64 cupcakes.`;
  $('step').disabled=$('play').disabled=t>=last()}
 function reset(){stop();t=0;['cpuG','gpuG'].forEach(g=>{$(g).className='board'+(job==='chain'?' cake':'');$(g).replaceChildren(...Array.from({length:size()},()=>mk('i')))});
- $('jobInfo').textContent=job==='paint'?'Each little cupcake is one job. Any baker can frost any cupcake at any time.':'Each square is one step: mix, pour, bake, cool and so on. A step must wait for the step before it.';
+ $('jobInfo').textContent=job==='paint'?'Each little cupcake is one job. Any baker can frost any cupcake at any time.':'Each square is one step: mix, pour, bake, cool and frost. A step must wait for the step before it.';
  $('boardKey').textContent=job==='paint'?'A number shows the tick when it was finished. Each tick brings a new frosting color. A glowing box means just finished.':'A number shows the tick when that step was finished. Orange means just finished.';draw()}
 const tickOnce=()=>{if(t<last()){t++;draw()}if(t>=last())stop()};
 jobs.forEach(b=>b.onclick=()=>{job=b.dataset.job;press(jobs,b);reset()});
