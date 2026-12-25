@@ -110,3 +110,5 @@ nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--pink)!im
 
 /* Jo's order */
 .story .orderhead{display:flex;gap:12px;align-items:center}.story .orderhead img{width:112px;height:80px;object-fit:cover;object-position:60% 40%;border-radius:12px;flex:none}.story .orderhead p{margin:0}.story h3{margin:0}.track{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}.track li{border:2px solid var(--blue);border-radius:999px;padding:2px 10px;font-size:.8em}.track li.done{background:color-mix(in srgb,var(--green) 22%,transparent);border-color:var(--green)}.track li.now{background:var(--yellow);border-color:var(--yellow);color:#14102b;font-weight:bold}
+
+.stems{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.stems h4{grid-column:1/-1;margin:4px 0}.stems button[aria-pressed=true]{background:#4dffa6;font-weight:bold}.stems button[aria-pressed=false]{background:transparent;border-style:dashed}

@@ -139,15 +139,34 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
    v.onended=()=>play.textContent='Play again';
    function load(){const [f,name]=V[vid];v.pause();v.poster=`img/vid_${f}.jpg`;v.src=`img/clip_${f}.mp4`;v.setAttribute('aria-label',name);cap.textContent=name;screen.className='screen';play.textContent='Play';like()}
    row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;load()},'plain'));pg.append(screen,row,el('p','Tap Play to watch. Tap Next for a new video.'));load()},
-  music(pg){const M=[['Sleepy Moon','calm',[262,330,392,330,294,349,330,262],.5],['Soft Rain','calm',[392,330,294,262,294,330,294,262],.5],['Frog Hop','bouncy',[262,392,262,440,330,523,392,523],.22],['Sunny Skip','bouncy',[330,392,440,523,440,392,330,392],.22]];
-   const now=el('p','No song is playing.'),rec=el('div','','rec');now.setAttribute('aria-live','polite');
-   function start(i){hush();last=i;const [name,mood,notes,len]=M[i];now.textContent=`Playing: ${name}. It is a ${mood} song.`;
-    try{audio=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((f,n)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+n*len;o.type=mood==='calm'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len*.95);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)})}catch(e){}
+  music(pg){/* stems live in music/<song>/drums.mp3, bass.mp3, chords.mp3, tune.mp3. Replace a file to change the sound. */
+   const S=['drums','bass','chords','tune'],W={drums:'Drums',bass:'Bass',chords:'Chords',tune:'Tune'};
+   /* folder, name, style, stems on at the start, remix name, stems on in the remix, why */
+   const M=[['amapiano',S,['drums','chords','tune'],'We took out the bass.'],
+    ['moombahton',S,['drums','bass','chords'],'We took out the tune.'],
+    ['indie_folk',['bass','chords','tune'],S,'We added drums.'],
+    ['chicago_house',S,['bass','chords','tune'],'We took out the drums.'],
+    ['jersey_club',S,['drums','bass'],'We took out the chords and the tune.'],
+    ['whimsy',['bass','chords','tune'],S,'We added drums.']].map(([n,a,b,why])=>[n,n,'',a,n+' remix',b,why]);
+   const now=el('p','No song is playing.'),rec=el('div','','rec'),mix=el('div','','stems');now.setAttribute('aria-live','polite');
+   let cur=-1,on=new Set(),gains={},have=new Set(S);
+   const same=a=>a.length===on.size&&a.every(k=>on.has(k));
+   function show(){const m=M[cur];const name=same(m[3])?m[1]:same(m[5])?m[4]:'Your mix of '+m[1];
+    now.textContent=on.size?`Playing: ${name}.`:'All parts are off. Turn one on.';
+    mix.replaceChildren(el('h4','Add or take out parts'),...S.map(k=>{const b=btn(`${W[k]}: ${on.has(k)?'on':'off'}`,()=>{on.has(k)?on.delete(k):on.add(k);if(gains[k])gains[k].gain.value=on.has(k)?1:0;show();mix.querySelector(`[data-stem=${k}]`).focus()},'plain');b.dataset.stem=k;b.setAttribute('aria-pressed',on.has(k));b.disabled=!have.has(k);return b}));
     suggest()}
-   function suggest(){rec.replaceChildren();if(last<0)return;const [,mood]=M[last],j=M.findIndex((m,i)=>i!==last&&m[1]===mood);
-    rec.append(el('h4','You may also like'),btn(`♪ ${M[j][0]}`,()=>start(j),'plain'),el('p',`Why? You picked a ${mood} song. This one is ${mood} too.`))}
-   pg.append(now);const list=el('div','','songs');M.forEach(([name],i)=>list.append(btn(`♪ ${name}`,()=>start(i),'plain')));
-   pg.append(list,btn('Stop',()=>{hush();now.textContent='No song is playing.'},'plain'),rec);suggest()}};
+   function suggest(){const m=M[cur],back=!same(m[3]),want=back?m[3]:m[5],i=cur;
+    rec.replaceChildren(el('h4','You may also like'),btn(`♪ ${back?m[1]:m[4]}`,()=>start(i,want),'plain'),el('p',`Why? It is made from the song you picked. ${back?'It is the first mix of this song.':m[6]}`))}
+   async function start(i,parts){hush();cur=last=i;on=new Set(parts);gains={};have=new Set(S);show();
+    try{const ctx=audio=new (window.AudioContext||window.webkitAudioContext)();
+     const bufs=await Promise.all(S.map(async k=>{try{const r=await fetch(`music/${M[i][0]}/${k}.mp3`);if(!r.ok)return null;return await ctx.decodeAudioData(await r.arrayBuffer())}catch(e){return null}}));
+     if(audio!==ctx)return;const got=bufs.filter(Boolean);have=new Set(S.filter((k,n)=>bufs[n]));
+     if(!got.length){now.textContent='That song did not load. Tap it again.';return}
+     const end=Math.min(...got.map(b=>b.duration)),t=ctx.currentTime+.1;show();
+     S.forEach((k,n)=>{if(!bufs[n])return;const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=bufs[n];src.loop=true;src.loopEnd=end;g.gain.value=on.has(k)?1:0;gains[k]=g;src.connect(g).connect(ctx.destination);src.start(t)})}
+    catch(e){now.textContent='That song did not load. Tap it again.'}}
+   pg.append(el('p','These are practice sounds. New music is coming.','small'),now);const list=el('div','','songs');M.forEach((m,i)=>list.append(btn(`♪ ${m[1]}`,()=>start(i,m[3]),'plain')));
+   pg.append(list,mix,btn('Stop',()=>{hush();now.textContent='No song is playing.';mix.replaceChildren();rec.replaceChildren()},'plain'),rec)}};
  function see(){bar(2);const pg=el('div','','mini page arrive');pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]));widget[pick](pg);
   const r=el('div','','choices');r.append(big('Get another page',choose),big('Change and save',change,'chip'));
   game.replaceChildren(el('p','You got the page. Nice work.'),pg,r)}
