@@ -146,3 +146,4 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 
 - Sheila Tobias example: "short on courage" was replaced. It now credits her with "not short on brains" and fear coming from bad math experiences. The point about missed basics is now credited to her "Dropped Stitch" section, chapter 2, pages 55 to 56, checked against a copy of the chapter. The worry and confusion line is the lesson's plain-words link.
 - "Pick a person" (Story ranking): each person now has their own illustrated picture, on the button and in the tray. The Shop is a storefront, not a person.
+- "Check in after you scroll": each thing you tap now gets one step to try today, like snack time, water or a short nap. Nap and sleep numbers come from CDC and Nationwide Children's.
