@@ -148,3 +148,4 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 - "Pick a person" (Story ranking): each person now has their own illustrated picture, on the button and in the tray. The Shop is a storefront, not a person.
 - "Check in after you scroll": each thing you tap now gets one step to try today, like snack time, water or a short nap. Nap and sleep numbers come from CDC and Nationwide Children's.
 - Exam arms race: each of the five moves now has its own picture, with the same teacher and student all the way through.
+- "Open ways to create" moved into the Make tab's "Move it" card. Each activity now names the lesson idea it connects to.
