@@ -39,9 +39,9 @@ nav=''.join(f'<button role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected=
 main=''.join(f'<section role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{"" if k=="home" else " hidden"}>'+(f'<h2>{heads[k]}</h2>' if k in heads else '')+P[k]+'</section>\n' for k,_ in tabs)
 open('index.html','w').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teach Your Machine: Teen Lab</title><link rel="stylesheet" href="teen.css?v=25"></head><body>
+<title>Teach Your Machine: Teen Lab</title><link rel="stylesheet" href="teen.css?v=26"></head><body>
 <header><h1>Teach Your Machine: Teen Lab</h1><p>Test it on the bench, try it in life.</p></header>
 <nav role="tablist" aria-label="Lessons">{nav}</nav>
 <main>{main}</main>
 {HELP}
-<script src="lame.min.js"></script><script src="teen.js?v=26"></script></body></html>''')
+<script src="lame.min.js"></script><script src="teen.js?v=27"></script></body></html>''')

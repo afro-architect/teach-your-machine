@@ -71,14 +71,15 @@ reels.forEach(([n],i)=>{const b=btn(n+'  ♡',()=>{hearts.has(i)?hearts.delete(i
 /* story ranking */
 const people=[['Ari','best friend',8],['Jo','teammate',5],['Lee','cousin',2],['Sam','classmate',1],['Shop','a brand',0]],moves=[['Message or reply',5],['Search or visit profile',3],['Like or vote in a poll',2],['Watch all the way',1],['Tagged or Close Friends',2],['Skip',-2]];
 let score,pick=0,over=false;
+const face=i=>{const m=el('img',null,'av');m.src=`img/who/${people[i][0].toLowerCase()}.webp`;m.alt='';m.width=m.height=56;return m};
 function stories(){const order=people.map((p,i)=>i).sort((a,b)=>score[b]-score[a]||people[a][2]-people[b][2]);
 [...$('who').children].forEach((b,i)=>press(b,i===pick));
-$('tray').replaceChildren(...order.map(i=>{const d=el('div',null,'ring');d.append(el('b',people[i][0]),el('small',`${score[i]} pts`),el('small',`${people[i][2]} hr ago`));return d}));
+$('tray').replaceChildren(...order.map(i=>{const d=el('div',null,'ring');d.append(face(i),el('b',people[i][0]),el('small',`${score[i]} pts`),el('small',`${people[i][2]} hr ago`));return d}));
 /* viewer list: people[i][2] also stands for how long ago they viewed */
 const v=people.map((p,i)=>i).filter(i=>i<4).sort((a,b)=>over?score[b]-score[a]:[30,2,11,1][a]-[30,2,11,1][b]);
 press($('v1'),!over);press($('v2'),over);
 say('viewers',el('b',over?'Theory: closest first':'Newest viewer first'),...v.map(i=>`${people[i][0]}, viewed ${[30,2,11,1][i]} min ago`))}
-people.forEach(([n,r],i)=>$('who').append(btn(`${n} (${r})`,()=>{pick=i;stories()})));
+people.forEach(([n,r],i)=>{const b=btn(`${n} (${r})`,()=>{pick=i;stories()});b.prepend(face(i));$('who').append(b)});
 moves.forEach(([n,p])=>$('acts').append(btn(`${n} ${p>0?'+':''}${p}`,()=>{score[pick]=Math.max(0,score[pick]+p);stories()},'btn alt')));
 function stReset(){score=[4,3,2,1,0];pick=0;over=false;stories()}
 $('v1').onclick=()=>{over=false;stories()};$('v2').onclick=()=>{over=true;stories()};$('stReset').onclick=stReset;stReset();
