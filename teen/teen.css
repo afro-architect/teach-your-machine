@@ -76,3 +76,5 @@ dialog::backdrop{background:rgba(10,45,32,.6)}
 .move h4{margin:0 0 2px}.move .item p{margin:4px 0}
 
 .tips{list-style:none;padding:0}.tips li{margin-bottom:18px}
+
+.fn{border-top:2px solid var(--line);margin:12px 0;padding-top:6px;scroll-margin-top:90px}.fn p{margin:6px 0}sup a{padding:4px 6px;font-weight:bold}
