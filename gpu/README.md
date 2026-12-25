@@ -33,3 +33,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - Chip Designer and Tested or built? had no context or pictures. They now follow the town lights story, with a chip diagram, two pictures and reasons for each answer.
 
 - The key in the dark picture was two yellow squares and did not read as a key. A drawn key icon was tried first. It is now a zoomed box from a detailed picture of the locked gate. 64 pixels turned the real key into a blur, so the zoom uses 256 pixels (16 by 16).
+- "Circuit, board or chip?" moved from Start to the Paint Race tab, above the race. It now follows Nia: power on, look inside her game player, then meet the CPU and GPU teams. It uses the three word bank pictures.
