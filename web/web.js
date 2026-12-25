@@ -139,14 +139,24 @@ all('#topics .chip').forEach(b=>b.onclick=()=>{topic=topic===b.dataset.f?'':b.da
    v.onended=()=>play.textContent='Play again';
    function load(){const [f,name]=V[vid];v.pause();v.poster=`img/vid_${f}.jpg`;v.src=`img/clip_${f}.mp4`;v.setAttribute('aria-label',name);cap.textContent=name;screen.className='screen';play.textContent='Play';like()}
    row.append(play,heart,btn('Next',()=>{vid=(vid+1)%V.length;load()},'plain'));pg.append(screen,row,el('p','Tap Play to watch. Tap Next for a new video.'));load()},
-  music(pg){const M=[['Sleepy Moon','calm',[262,330,392,330,294,349,330,262],.5],['Soft Rain','calm',[392,330,294,262,294,330,294,262],.5],['Frog Hop','bouncy',[262,392,262,440,330,523,392,523],.22],['Sunny Skip','bouncy',[330,392,440,523,440,392,330,392],.22]];
+  music(pg){/* six songs, each with one remix made by taking parts out or adding parts */
+   const M=[['amapiano','Log Drum Lounge','chill amapiano','Porch Keys','We took out the log drum and the clicks.'],
+    ['moombahton','Shy No More','moombahton','Just the Bounce','We took out the tune and the voices.'],
+    ['folk','Sunday Ride Home','indie folk','Open Road','We added a soft drum beat.'],
+    ['house','Safe Floor','Chicago house','Safe Floor, Late Night','We took out the drums.'],
+    ['jersey','Jersey Pop Flip','Jersey club','Bass and Bounce','We took out the tune and the chords.'],
+    ['silk','Silk and Stars','aerial silk song','Silk Spin','We added a light beat.']];
    const now=el('p','No song is playing.'),rec=el('div','','rec');now.setAttribute('aria-live','polite');
-   function start(i){hush();last=i;const [name,mood,notes,len]=M[i];now.textContent=`Playing: ${name}. It is a ${mood} song.`;
-    try{audio=new (window.AudioContext||window.webkitAudioContext)();notes.forEach((f,n)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+n*len;o.type=mood==='calm'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len*.95);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+len)})}catch(e){}
-    suggest()}
-   function suggest(){rec.replaceChildren();if(last<0)return;const [,mood]=M[last],j=M.findIndex((m,i)=>i!==last&&m[1]===mood);
-    rec.append(el('h4','You may also like'),btn(`♪ ${M[j][0]}`,()=>start(j),'plain'),el('p',`Why? You picked a ${mood} song. This one is ${mood} too.`))}
-   pg.append(now);const list=el('div','','songs');M.forEach(([name],i)=>list.append(btn(`♪ ${name}`,()=>start(i),'plain')));
+   const name=(i,r)=>M[i][r?3:1];
+   async function start(i,r){hush();last=i*2+(r?1:0);now.textContent=`Playing: ${name(i,r)}. It is ${r?'a remix':M[i][2]}.`;suggest();
+    try{const ctx=audio=new (window.AudioContext||window.webkitAudioContext)();
+     const res=await fetch(`music/${M[i][0]}${r?'_remix':''}.mp3`),buf=await ctx.decodeAudioData(await res.arrayBuffer());
+     if(audio!==ctx)return;const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(ctx.destination);src.start()}
+    catch(e){if(audio)now.textContent='That song did not load. Tap it again.'}}
+   function suggest(){rec.replaceChildren();if(last<0)return;const i=last>>1,r=!(last&1);
+    rec.append(el('h4','You may also like'),btn(`♪ ${name(i,r)}`,()=>start(i,r),'plain'),
+     el('p',`Why? It is made from the song you picked. ${r?M[i][4]:'It is the first way this song was made.'}`))}
+   pg.append(now);const list=el('div','','songs');M.forEach((m,i)=>list.append(btn(`♪ ${m[1]} · ${m[2]}`,()=>start(i,false),'plain')));
    pg.append(list,btn('Stop',()=>{hush();now.textContent='No song is playing.'},'plain'),rec);suggest()}};
  function see(){bar(2);const pg=el('div','','mini page arrive');pg.style.background=color;pg.append(el('h4',pages[pick][0]),el('p',pages[pick][1]));widget[pick](pg);
   const r=el('div','','choices');r.append(big('Get another page',choose),big('Change and save',change,'chip'));
