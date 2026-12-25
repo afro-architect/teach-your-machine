@@ -1,4 +1,5 @@
-"""Six original loops for the Music Player, made from scratch with numpy. Run: python3 make_music.py"""
+"""Placeholder stems for the Music Player, made with numpy. Run: python3 make_music.py
+It never writes over a file that is already there, so uploaded music is safe."""
 import numpy as np, subprocess, wave, os
 from scipy.signal import butter, sosfilt, fftconvolve
 SR=44100; rng=np.random.default_rng(7)
@@ -42,7 +43,9 @@ def vox(m,d=.25,vowel=(800,1150)):
 def whoosh(d): x=t(d); return filt(noise(d),[500,3000],'bandpass')*(x/d)**2*adsr(len(x),.01,.02)
 
 # Stems: each sound remembers which instrument made it, so a remix can take parts out or add them.
-LAST=None; MUTE=set(); ADD=False
+LAST=None
+STEM={**{k:'drums' for k in 'kick clap snare hat shaker rim whoosh'.split()},**{k:'bass' for k in 'logdrum sub'.split()},
+      **{k:'chords' for k in 'pad organ pluck'.split()},**{k:'tune' for k in 'saw fiddle xylo vox epiano'.split()}}
 def tag(fn):
     def w(*a,**k):
         global LAST
@@ -52,32 +55,38 @@ for _n in 'kick clap snare hat shaker rim pad epiano organ logdrum sub pluck fid
 class Loop:
     def __init__(s,bpm,bars,beats=4,swing=0):
         s.beat=60/bpm; s.bar=s.beat*beats; s.n=int(round(s.bar*bars*SR)); s.bars=bars; s.sw=swing
-        s.dry=np.zeros((2,s.n)); s.send=np.zeros((2,s.n)); s.duck=np.ones(s.n); s.ducked=np.zeros((2,s.n))
+        s.duck=np.ones(s.n); s.st={k:np.zeros((3,2,s.n)) for k in ('drums','bass','chords','tune')}  # dry, ducked, reverb send
     def at(s,bar,step):  # step counts 16th notes
         sw=s.sw*s.beat/4 if int(step)%2 else 0
         return bar*s.bar+step*s.beat/4+sw
-    def add(s,sig,time,g=1,pan=0,rv=0,duck=False):
-        if LAST in MUTE: return
+    def add(s,sig,time,g=1,pan=0,rv=0,duck=False,stem=None):
         i=int(time*SR)%s.n; idx=(i+np.arange(len(sig)))%s.n  # tails wrap so the loop is seamless
+        buf=s.st[stem or STEM[LAST]]
         for c,p in enumerate((1-max(0,pan),1+min(0,pan))):
-            np.add.at((s.ducked if duck else s.dry)[c],idx,sig*g*p); np.add.at(s.send[c],idx,sig*g*p*rv)
+            np.add.at(buf[1 if duck else 0][c],idx,sig*g*p); np.add.at(buf[2][c],idx,sig*g*p*rv)
     def pump(s,time,depth=.6,rel=.22):
-        if 'kick' in MUTE: return
         i=int(time*SR); n=int(rel*SR); idx=(i+np.arange(n))%s.n; s.duck[idx]=np.minimum(s.duck[idx],1-depth*(1-np.linspace(0,1,n)**2))
     def save(s,name,room=1.4,wet=.25,level=-13):
-        tilt=name not in ('folk','silk'); name+='_remix' if (MUTE or ADD) else ''
-        x=t(room); out=s.dry+s.ducked*s.duck
-        for c in range(2):
-            ir=filt(rng.standard_normal(len(x))*np.exp(-x*5/room),5000); ir/=np.sqrt((ir**2).sum())
-            tail=fftconvolve(s.send[c],ir); w=tail[:s.n].copy(); w[:len(tail)-s.n]+=tail[s.n:]; out[c]+=w*wet*2
-        out=np.array([filt(np.tile(c,2),28,'highpass')[s.n:] for c in out])
-        if (out**2).mean() and tilt:  # tilt for phone speakers: less deep bass, more snap
+        x=t(room); stems={}
+        irs=[filt(rng.standard_normal(len(x))*np.exp(-x*5/room),5000) for c in range(2)]
+        for k,(dry,ducked,send) in s.st.items():
+            out=dry+ducked*s.duck
             for c in range(2):
-                d=np.tile(out[c],2); out[c]=(d-.5*filt(d,110)+.6*filt(d,[250,900],'bandpass')+1.6*filt(d,2500,'highpass'))[s.n:]
-        out*=10**(level/20)/np.sqrt((out**2).mean()); out=np.tanh(out*1.05)/1.05; out*=min(1,.95/np.abs(out).max())
-        with wave.open('/tmp/m.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out.T*32767).astype('<i2').tobytes())
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/m.wav','-b:a','160k',f'music/{name}.mp3'],check=True)
-        print(name,round(s.n/SR,1),'s')
+                tail=fftconvolve(send[c],irs[c]/np.sqrt((irs[c]**2).sum())); w=tail[:s.n].copy(); w[:len(tail)-s.n]+=tail[s.n:]; out[c]+=w*wet*2
+            for c in range(2):
+                d=filt(np.tile(out[c],2),28,'highpass')
+                if name not in ('indie_folk','whimsy'):  # tilt for phone speakers: less deep bass, more snap
+                    d=d-.5*filt(d,110)+.6*filt(d,[250,900],'bandpass')+1.6*filt(d,2500,'highpass')
+                out[c]=d[s.n:]
+            stems[k]=out
+        mix=sum(stems.values()); gain=10**(level/20)/np.sqrt((mix**2).mean()); gain*=min(1,.95/np.abs(mix*gain).max())
+        os.makedirs(f'music/{name}',exist_ok=True)
+        for k,out in stems.items():
+            path=f'music/{name}/{k}.mp3'
+            if os.path.exists(path): print('kept',path); continue
+            with wave.open('/tmp/m.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(out*gain,-1,1).T*32767).astype('<i2').tobytes())
+            subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/m.wav','-b:a','128k',path],check=True)
+            print(path,round(s.n/SR,1),'s',round(float(np.sqrt(((out*gain)**2).mean())),3))
 
 def amapiano():
     L=Loop(112,12,swing=.18); ch=[[57,60,64,67,71],[53,57,60,64,67],[50,53,57,60,64],[52,55,59,62,66]]; roots=[33,29,38,40]
@@ -95,6 +104,7 @@ def moombahton():
     L=Loop(112,12); roots=[38,38,34,36]; lead=[74,74,77,74,81,79,77,72]
     for b in range(12):
         c=b%4; build=b==7
+        L.add(pad([roots[c]+24,roots[c]+(27 if c<2 else 28),roots[c]+31],L.bar,1600,.05,.2),L.at(b,0),.2,rv=.3,duck=True)
         for s in (0,4,8,12): L.add(kick(.34,170,46,2.4),L.at(b,s),.95); L.pump(L.at(b,s),.8,.25)
         for s in (3,6,11,14): L.add(snare(),L.at(b,s),.55,rv=.15); L.add(clap(),L.at(b,s),.3,rv=.2)
         for s in range(0,16,2): L.add(hat(),L.at(b,s),.25 if s%4 else .12,.25)
@@ -118,12 +128,12 @@ def folk():
         for s,n,l in line: L.add(fiddle(n,l*L.beat/4),L.at(b,s),.13,.3,.8)
     for b in (6,7,8,9):
         for i,s in enumerate(range(1,16,2)): L.add(pluck(ch[order[b]][3+i%3]+12,.5,1,.99),L.at(b,s),.09,.55,.3)
-    if ADD:  # remix: add a soft road beat
+    if True:  # soft road beat (off when the song starts)
         for b in range(10):
             for st in (0,8): L.add(kick(.3,100,50,1),L.at(b,st),.4)
             for st in (4,12): L.add(clap(),L.at(b,st),.22,rv=.3)
             for st in range(0,16,2): L.add(shaker(),L.at(b,st),.14,.3)
-    L.save('folk',2.0,.3,-17)
+    L.save('indie_folk',2.0,.3,-17)
 def house():
     L=Loop(126,16,swing=.1); ch=[[57,60,64,67],[62,65,69,72],[55,59,62,65],[60,64,67,71]]; roots=[33,38,31,36]
     for b in range(16):
@@ -139,7 +149,7 @@ def house():
         if b>=8:
             for s,n,d,v in ((0,ch[c][2]+12,.55,(800,1150)),(7,ch[c][3]+12,.2,(450,800)),(10,ch[c][1]+12,.5,(700,1100))): L.add(vox(n,d,v),L.at(b,s),.26,.15,.7,True)
         if brk: L.add(whoosh(L.bar),L.at(b,0),.45)
-    L.save('house',2.2,.32,-12)
+    L.save('chicago_house',2.2,.32,-12)
 def jersey():
     L=Loop(140,16); ch=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]]; roots=[36,31,33,29]
     hook=[[(0,76),(3,76),(6,79),(10,76),(12,74)],[(0,74),(3,74),(6,71),(10,74)],[(0,72),(3,72),(6,76),(10,72),(12,71)],[(0,69),(4,72),(8,74),(12,76)]]
@@ -157,29 +167,23 @@ def jersey():
             L.add(vox(n-12,.22,(750,1200) if i%2 else (400,2000)),L.at(b,s),.45,rv=.35); L.add(epiano(n,.4),L.at(b,s),.14,.2,.3)
         if b%4==3:
             for s in (12,13,14,15): L.add(vox(hook[c][-1][1]-12,.07),L.at(b,s),.35,(-1)**s*.4)
-    L.save('jersey',1.0,.2,-10.5)
+    L.save('jersey_club',1.0,.2,-10.5)
 def silk():
     L=Loop(96,16,beats=3); ch=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]
     mel=[[76,79,84],[83,81,76],[81,77,84],[83,79,74],[84,88,86],[84,81,76],[77,81,89],[86,83,79]]
     for b in range(16):
         c=b%4
         L.add(pad(ch[c],L.bar+.5,900,.7,.9),L.at(b,0),.18,rv=.9)
-        L.add(pluck(ch[c][0]-12,2,.2),L.at(b,0),.3,-.2,.4)
+        L.add(pluck(ch[c][0]-12,2,.2),L.at(b,0),.3,-.2,.4,stem='bass')
         for s in (4,8): L.add(pluck(ch[c][1],1.2,.3),L.at(b,s),.14,.2,.5); L.add(pluck(ch[c][2],1.2,.3),L.at(b,s)+.02,.14,.3,.5)
         for i,n in enumerate(mel[b%8]): L.add(xylo(n),L.at(b,i*4),.26 if i else .34,-.3+i*.3,.55)
         if b%4==3:
             for i,n in enumerate((72,76,79,84,88,91)): L.add(xylo(n+(2 if c==3 else 0)-(1 if n+2==93 else 0),.5),L.at(b,8)+i*.07,.13,-.6+i*.24,.8)
-    if ADD:  # remix: add a light spinning beat
+    if True:  # light spinning beat (off when the song starts)
         for b in range(16):
             L.add(kick(.3,90,48,1),L.at(b,0),.35)
             for st in (4,8): L.add(shaker(.12),L.at(b,st),.2,.3,.3)
             for st in (2,6,10): L.add(hat(),L.at(b,st),.08,-.3,.3)
-    L.save('silk',2.8,.4,-17)
-# remix of each song: (parts taken out, add new parts?)
-REMIX={amapiano:({'logdrum','rim'},False),moombahton:({'saw','vox','whoosh'},False),folk:(set(),True),
- house:({'kick','clap','hat','whoosh'},False),jersey:({'vox','epiano','pad'},False),silk:(set(),True)}
+    L.save('whimsy',2.8,.4,-17)
 if __name__=='__main__':
-    os.makedirs('music',exist_ok=True)
-    for f,(out,add) in REMIX.items():
-        for MUTE,ADD in ((set(),False),(out,add)):
-            rng=np.random.default_rng(7); f()
+    for f in (amapiano,moombahton,folk,house,jersey,silk): f()
