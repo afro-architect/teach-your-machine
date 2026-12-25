@@ -71,14 +71,15 @@ reels.forEach(([n],i)=>{const b=btn(n+'  ♡',()=>{hearts.has(i)?hearts.delete(i
 /* story ranking */
 const people=[['Ari','best friend',8],['Jo','teammate',5],['Lee','cousin',2],['Sam','classmate',1],['Shop','a brand',0]],moves=[['Message or reply',5],['Search or visit profile',3],['Like or vote in a poll',2],['Watch all the way',1],['Tagged or Close Friends',2],['Skip',-2]];
 let score,pick=0,over=false;
+const face=i=>{const m=el('img',null,'av');m.src=`img/who/${people[i][0].toLowerCase()}.webp`;m.alt='';m.width=m.height=56;return m};
 function stories(){const order=people.map((p,i)=>i).sort((a,b)=>score[b]-score[a]||people[a][2]-people[b][2]);
 [...$('who').children].forEach((b,i)=>press(b,i===pick));
-$('tray').replaceChildren(...order.map(i=>{const d=el('div',null,'ring');d.append(el('b',people[i][0]),el('small',`${score[i]} pts`),el('small',`${people[i][2]} hr ago`));return d}));
+$('tray').replaceChildren(...order.map(i=>{const d=el('div',null,'ring');d.append(face(i),el('b',people[i][0]),el('small',`${score[i]} pts`),el('small',`${people[i][2]} hr ago`));return d}));
 /* viewer list: people[i][2] also stands for how long ago they viewed */
 const v=people.map((p,i)=>i).filter(i=>i<4).sort((a,b)=>over?score[b]-score[a]:[30,2,11,1][a]-[30,2,11,1][b]);
 press($('v1'),!over);press($('v2'),over);
 say('viewers',el('b',over?'Theory: closest first':'Newest viewer first'),...v.map(i=>`${people[i][0]}, viewed ${[30,2,11,1][i]} min ago`))}
-people.forEach(([n,r],i)=>$('who').append(btn(`${n} (${r})`,()=>{pick=i;stories()})));
+people.forEach(([n,r],i)=>{const b=btn(`${n} (${r})`,()=>{pick=i;stories()});b.prepend(face(i));$('who').append(b)});
 moves.forEach(([n,p])=>$('acts').append(btn(`${n} ${p>0?'+':''}${p}`,()=>{score[pick]=Math.max(0,score[pick]+p);stories()},'btn alt')));
 function stReset(){score=[4,3,2,1,0];pick=0;over=false;stories()}
 $('v1').onclick=()=>{over=false;stories()};$('v2').onclick=()=>{over=true;stories()};$('stReset').onclick=stReset;stReset();
@@ -252,7 +253,17 @@ row.append(el('span',big,'btn'),el('small',tiny));screen.append(el('b',text),row
 d.append(el('p',`Screen ${i+1}`),screen,btn('Name the trick, then tap',b=>{ans.hidden=!ans.hidden;press(b,!ans.hidden)}),ans);press(d.querySelector('button'),false);$('ui').append(d)});
 /* signs */
 const signs={'Overwhelm':[['Everything feels like too much','I snap or shut down','Hard to start anything'],'Shrink it. Pick one small task. Tell someone “I’m at my limit. Can you help me sort this?”'],'Doing too much for everyone':[['I fix everyone’s problems','I can’t say no','Resting makes me feel guilty'],'Hand one thing back. Ask who else can help. Try: “I can do this part, not all of it.”'],'Self-neglect':[['Skipping meals or water','Very little sleep','Dropping hygiene or things I enjoy'],'Start with one basic: food, water, sleep, or washing up. Ask an adult to do it with you. If it keeps going, see a doctor or counselor.']},picked={};
-Object.entries(signs).forEach(([k,[list,tip]])=>{const r=el('div',null,'row');list.forEach(s=>{const b=btn(s,()=>{picked[s]=picked[s]?0:k;press(b,!!picked[s]);const ks=[...new Set(Object.values(picked).filter(Boolean))];say('plan',...(ks.length?ks.map(x=>`${x}: ${signs[x][1]}`).concat('You deserve support. Share this with a trusted adult.'):['Nothing picked. Checking in still counts.']))});press(b,false);r.append(b)});$('signs').append(el('b',k),r)});say('plan','Tap anything that fits.');
+/* one step you can do today for each thing tapped */
+const nextSteps={'Everything feels like too much':['Hydrate','Drink a glass of water. Take 3 slow breaths. Write it all down and circle just one thing.'],
+'I snap or shut down':['Snack time','Step away. Have a snack and some water. Come back and say, “I needed a minute.”'],
+'Hard to start anything':['Start small','Set a timer for 5 minutes. Do only the first tiny step. You may stop when it rings.'],
+'I fix everyone’s problems':['Ask first','Ask, “Do you want help, or do you want me to listen?”'],
+'I can’t say no':['Buy time','Practice this line: “Let me think about it and tell you later.”'],
+'Resting makes me feel guilty':['Rest time','Put a 15 minute break on your plan, like any other job. Stretch, sit outside or play one song.'],
+'Skipping meals or water':['Snack time and hydrate','Eat something now, like fruit, yogurt, crackers or a sandwich. Fill a water bottle and keep it by you. If food is hard to get, tell a school counselor.'],
+'Very little sleep':['Nap time','Set an alarm and nap for 15 to 20 minutes in the early afternoon. Tonight, charge your phone away from your bed. Teens need 8 to 10 hours of sleep.'],
+'Dropping hygiene or things I enjoy':['Reset time','Wash your face, brush your teeth or shower. Then spend 10 minutes on something you like.']};
+Object.entries(signs).forEach(([k,[list,tip]])=>{const r=el('div',null,'row');list.forEach(s=>{const b=btn(s,()=>{picked[s]=picked[s]?0:k;press(b,!!picked[s]);const ks=[...new Set(Object.values(picked).filter(Boolean))];say('plan',...(ks.length?[el('b','Try this today'),...Object.keys(picked).filter(x=>picked[x]).map(x=>{const d=el('div',null,'item');d.append(el('b',`${nextSteps[x][0]}: `),el('span',nextSteps[x][1]),el('small',` (You tapped “${x}.”)`));return d}),el('b','Next'),...ks.map(x=>el('div',`${x}: ${signs[x][1]}`)),'You deserve support. Share this with a trusted adult.']:['Nothing picked. Checking in still counts.']))});press(b,false);r.append(b)});$('signs').append(el('b',k),r)});say('plan','Tap anything that fits.');
 /* bid */
 const parts=[['Timing',['Do you have 10 minutes today?','Can we talk after dinner?','I need you now.']],['Feeling',['I feel overwhelmed.','I feel lonely.','I’m scared about something.']],['Need',['Please just listen first.','Please help me make a plan.','Please help me find someone to talk to.']]];
 const sel=parts.map(([n,o])=>{const l=el('label',n),s=el('select');o.forEach(v=>s.append(el('option',v)));s.onchange=bid;l.append(s);$('bid').append(l);return s});
