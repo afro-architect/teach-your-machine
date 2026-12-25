@@ -70,3 +70,7 @@ dialog::backdrop{background:rgba(10,45,32,.6)}
 .fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fit{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid #b5d3c2;border-radius:14px;padding:8px;text-align:center}.fit button{width:100%;margin:0}.fit b{flex:1}.fitpic{width:100%;max-width:170px;height:auto;background:#fff;border-radius:10px}.fitres{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;align-items:center;margin:10px 0}.fitres .fitpic{grid-row:span 2}
 
 #who button{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 0 92px;padding:8px 6px}.av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}.ring .av{width:44px;height:44px}
+
+.move-art{display:block;width:100%;max-width:480px;height:auto;border-radius:12px;margin:8px 0}
+
+.move h4{margin:0 0 2px}.move .item p{margin:4px 0}
