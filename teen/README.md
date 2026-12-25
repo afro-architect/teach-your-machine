@@ -143,3 +143,5 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 - Seeing tab: moved the confidence rating card to after the camera classifier, so students try the classifier first.
 
 - Drip sorter: students were naming outfits from words only. Added a picture for each of the 6 examples and 3 test pieces.
+
+- Sheila Tobias example: "short on courage" was replaced. It now credits her with "not short on brains" and fear coming from bad math experiences. The point about missed basics is the lesson's own wording, not a quote from her.
