@@ -52,10 +52,12 @@ const A='Chill',B='Dressed up';
 const fits=[['Gray hoodie',[9,1,1]],['Satin shirt',[4,9,5]],['Joggers',[9,2,2]],['Blazer',[3,2,9]],['Beat-up sneakers',[8,1,3]],['Shiny loafers',[3,8,8]]];
 const tests=[['Fleece pajama pants',[10,1,1]],['Sequin blazer',[2,10,9]],['Velvet tracksuit (edge case)',[8,7,3]]];
 let labels={};
-function drip(){$('train').replaceChildren();labels={};fits.forEach(([n],i)=>{const r=el('div',null,'row item');r.append(el('b',n),...[A,B].map(l=>btn(l,b=>{labels[i]=l;[...r.querySelectorAll('button')].forEach(x=>press(x,x===b));say('vis',`Examples labeled: ${Object.keys(labels).length} of ${fits.length}`)})));$('train').append(r)});say('vis','Label some fits to train me.')}
+const fitPics=['hoodie','satin','joggers','blazer','sneakers','loafers'],testPics=['pajamas','sequin','velvet'];
+const fitPic=(n,alt)=>{const i=el('img',null,'fitpic');i.src=`img/fits/${n}.webp`;i.alt=alt;i.width=i.height=300;return i};
+function drip(){$('train').replaceChildren();labels={};fits.forEach(([n],i)=>{const r=el('div',null,'fit');r.append(fitPic(fitPics[i],n),el('b',n),...[A,B].map(l=>btn(l,b=>{labels[i]=l;[...r.querySelectorAll('button')].forEach(x=>press(x,x===b));say('vis',`Examples labeled: ${Object.keys(labels).length} of ${fits.length}`)})));$('train').append(r)});say('vis','Label some fits to train me.')}
 $('visTest').onclick=()=>{const c={};[A,B].forEach(l=>{const g=fits.filter((_,i)=>labels[i]===l);if(g.length)c[l]=[0,1,2].map(k=>g.reduce((s,f)=>s+f[1][k],0)/g.length)});
 if(!c[A]||!c[B])return say('vis','I need one example of each group.');
-say('vis',...tests.map(([n,f])=>{const d=l=>Math.hypot(...f.map((v,k)=>v-c[l][k])),a=d(A),b=d(B),p=Math.round(Math.max(a,b)/(a+b)*100),g=a<b?A:B;const w=el('div');w.append(el('div',p<60?`${n}: not sure. You decide.`:`${n}: ${g}`),conf(p));return w}),'Does this match your style? Change your names and test again.')};
+say('vis',...tests.map(([n,f],i)=>{const d=l=>Math.hypot(...f.map((v,k)=>v-c[l][k])),a=d(A),b=d(B),p=Math.round(Math.max(a,b)/(a+b)*100),g=a<b?A:B;const w=el('div',null,'fitres');w.append(fitPic(testPics[i],n),el('div',p<60?`${n}: not sure. You decide.`:`${n}: ${g}`),conf(p));return w}),'Does this match your style? Change your names and test again.')};
 $('visReset').onclick=drip;drip();
 /* social feed recommender */
 const reels=[['🧵 Thrift flip jacket','style'],['👟 Sneaker restock tips','style'],['🏀 Three-point drill','sports'],['⚽ Wild goal replay','sports'],['🍜 Spicy noodle test','food'],['🌭 Glizzy taste ranking','food'],['🎹 Beat from kitchen sounds','music'],['🎤 Fan concert clip','music'],['🐶 Puppy in a tiny hat','pets'],['🐈 Cat vs. cucumber box','pets']];

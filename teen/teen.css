@@ -67,3 +67,4 @@ header{background:linear-gradient(120deg,#d3eedd,#d2f1ee);color:#12261d}h2,h3{co
 dialog::backdrop{background:rgba(10,45,32,.6)}
 .kicks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.kicks figure{margin:0;text-align:center;font-weight:700}.kicks img{display:block;width:100%;height:auto}
 .done{border:3px solid currentColor;border-radius:14px;padding:14px;margin-top:12px}.done p{margin:8px 0}.done ol{margin:6px 0 12px;padding-left:22px}
+.fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fit{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid #b5d3c2;border-radius:14px;padding:8px;text-align:center}.fit button{width:100%;margin:0}.fit b{flex:1}.fitpic{width:100%;max-width:170px;height:auto;background:#fff;border-radius:10px}.fitres{display:grid;grid-template-columns:90px 1fr;gap:4px 10px;align-items:center;margin:10px 0}.fitres .fitpic{grid-row:span 2}
