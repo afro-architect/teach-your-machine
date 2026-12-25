@@ -36,3 +36,4 @@ Added the six code annotation colors from the earlier code lessons to the button
 - "Circuit, board or chip?" moved from Start to the Paint Race tab, above the race. It now follows Nia: power on, look inside her game player, then meet the CPU and GPU teams. It uses the three word bank pictures.
 - "Tested or built?": the two pictures were too small side by side on a phone. They now stack, one above the other.
 - Chip designer: the plain window shapes are now houses that light up, and the worker squares are now electricians in hard hats. Waiting workers turn gray with an orange line. The town shows 8 houses in a row so they are big enough to see on a phone.
+- The top picture now moves (a short silent clip, tap to pause). The first try drew steam coming off the graphics card near the end, so only the first 3 seconds are used, played forward and back. It stays still for people who turn on reduced motion.
