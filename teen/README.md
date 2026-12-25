@@ -139,3 +139,5 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 - GAN game: the two plain color squares are now two sneakers, so students can see what the maker is copying. Only the color changes.
 
 - Exam arms race: after move 5 nothing said the game was over. Added "Move 1 of 5" counts, a finished box with what to do next, and a button to the hiring desk.
+
+- Seeing tab: moved the confidence rating card to after the camera classifier, so students try the classifier first.
