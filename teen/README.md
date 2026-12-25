@@ -149,3 +149,4 @@ Much of this project was drafted by AI. Copyright may not cover material with no
 - "Check in after you scroll": each thing you tap now gets one step to try today, like snack time, water or a short nap. Nap and sleep numbers come from CDC and Nationwide Children's.
 - Exam arms race: each of the five moves now has its own picture, with the same teacher and student all the way through.
 - "Open ways to create" moved into the Make tab's "Move it" card. Each activity now names the lesson idea it connects to.
+- New "Your Brain" tab after Agents & Fairness. "Your growing brain", "Check in after you scroll" and "Beyond this tool" moved there, with three new activities: Pause before you tap, a recharge plan and Brain brakes. The footer now keeps only "Need help now?".

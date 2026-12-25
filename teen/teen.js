@@ -341,10 +341,17 @@ $('camTest').onclick=()=>{const base={light:0,view:0,bg:0,hand:0},sets=[['Like t
 let n=0;const lines=sets.map(([name,ch])=>{const k=[0,1,2,3].filter(o=>camGuess({...base,...ch,obj:o}).ok).length;n+=k;return `${name}: ${k} of 4`});
 say('camScore',el('b',`Test score: ${n} of 20`),...lines)};
 $('camReset').onclick=camReset;camReset();
+/* your brain tab */
+quiz('pause',[['A video says, “Try this dare right now.”',[['Do it now','Slow down. “Right now” is a push. A dare can hurt you.'],['Pause','Good brake. Ask who could get hurt. Skip it and tell an adult if it looks unsafe.']]],['You are mad and typing a mean reply.',[['Send it','It may feel good for a moment. It is hard to take back.'],['Pause','Good brake. Save it, breathe or walk, then decide.']]],['It is 11 pm and the next video starts by itself.',[['One more','One more can turn into many. Sleep helps your brain learn.'],['Pause','Good brake. Stop autoplay and put the phone away from your bed.']]]]);
+const rcSel=[['My body',['eat a snack','fill my water bottle','take a short nap']],['My mind',['walk for 10 minutes','stretch to one song','draw or make music']],['My people',['text a friend','talk to an adult at home','see a school counselor']]].map(([n,o])=>{const l=el('label',n),s=el('select');o.forEach(v=>s.append(el('option',v)));s.onchange=rcShow;l.append(s);$('rc').append(l);return s});
+function rcText(){const [a,b,c]=rcSel.map(s=>s.value);return `Today I will ${a}, ${b} and ${c}.`}
+function rcShow(){say('rcOut',rcText())}rcShow();
+$('rcCopy').onclick=()=>{const t=rcText(),fail=()=>say('rcOut',t,'Press and hold the words to copy.');navigator.clipboard?navigator.clipboard.writeText(t).then(()=>say('rcOut',t,'Copied.'),fail):fail()};
+
 /* footer cards */
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);d.showModal();d.scrollTop=0});
 document.querySelectorAll('dialog').forEach(d=>{d.onclick=e=>{if(e.target===d||e.target.closest('.close'))d.close()}});
-document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const [tab,title]=b.dataset.jump.split('|');b.closest('dialog').close();show($('t-'+tab));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const [tab,title]=b.dataset.jump.split('|');b.closest('dialog')?.close();show($('t-'+tab));
 const h=[...$('p-'+tab).querySelectorAll('h3')].find(x=>x.textContent===title);h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView()});
 
 /* word bank filter */
